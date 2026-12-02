@@ -2802,12 +2802,14 @@ function relApply(rel){
   if(ld)ld.textContent=ld.textContent.replace(/("softwareVersion"\s*:\s*")[^"]+(")/,'$1'+version+'$2');
   setLang(lang);
 }
-function relPrev(prev){
+function relPrev(prev, first){
   if(!prev||!prev.tag_name)return;
   var pv=String(prev.tag_name).replace(/^v/i,'');
   if(!relVer(pv))return;
+  var sv=first&&first.tag_name?String(first.tag_name).replace(/^v/i,''):'1.0.0';
+  if(!relVer(sv))sv='1.0.0';
   var r=document.getElementById('clPrevRange');
-  if(r)r.textContent='v1.0.0 — v'+pv;
+  if(r)r.textContent='v'+sv+' — v'+pv;
   var m=prev.published_at?relMonth(prev.published_at):null;
   if(m)D['cl.dold']=['июль — '+m[0],'July - '+m[1]];
 }
@@ -2816,7 +2818,7 @@ function relApplyAll(rels){
   var list=rels.filter(function(r){return r&&r.tag_name&&!r.draft&&!r.prerelease});
   if(!list.length)return;
   list.sort(function(a,b){return relCmp(b.tag_name,a.tag_name)});
-  relPrev(list[1]);
+  relPrev(list[1], list[list.length-1]);
   relApply(list[0]);
 }
 function relRead(){
