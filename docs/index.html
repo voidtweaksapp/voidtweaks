@@ -1218,7 +1218,7 @@ html[lang="en"] .about-en{display:none}
         </ul>
       </div>
       <div class="centry" data-reveal>
-        <div class="chead"><span class="cver">v1.0.0 — v1.0.5</span><span class="cdate" data-i18n="cl.dold">июль — октябрь 2026</span></div>
+        <div class="chead"><span class="cver" id="clPrevRange">v1.0.0 — v1.0.5</span><span class="cdate" data-i18n="cl.dold">июль — ноябрь 2026</span></div>
         <p class="cdesc"><span data-i18n="cl.old">Ранние релизы: твики, мониторинг, автозагрузка, Game Configs и откат. Полные списки изменений —</span> <a href="https://github.com/voidtweaksapp/voidtweaks/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
       </div>
     </div>
@@ -2726,7 +2726,7 @@ setLang(lang);
 payBoot();
 
 /* ================= latest release ================= */
-var REL_REPO='voidtweaksapp/voidtweaks',REL_CACHE='vt-release-v1',REL_TTL=30*60*1000;
+var REL_REPO='voidtweaksapp/voidtweaks',REL_CACHE='vt-release-v2',REL_TTL=30*60*1000;
 function relVer(v){
   var m=String(v||'').match(/^v?(\d+)\.(\d+)\.(\d+)$/i);
   return m?[+m[1],+m[2],+m[3]]:null;
@@ -2747,6 +2747,17 @@ function relDate(iso){
     var d=new Date(iso);
     if(isNaN(d.getTime()))return null;
     var o={day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Yekaterinburg'};
+    return [
+      new Intl.DateTimeFormat('ru-RU',o).format(d).replace(/\s*г\.$/,''),
+      new Intl.DateTimeFormat('en-US',o).format(d)
+    ];
+  }catch(e){return null}
+}
+function relMonth(iso){
+  try{
+    var d=new Date(iso);
+    if(isNaN(d.getTime()))return null;
+    var o={month:'long',year:'numeric',timeZone:'Asia/Yekaterinburg'};
     return [
       new Intl.DateTimeFormat('ru-RU',o).format(d).replace(/\s*г\.$/,''),
       new Intl.DateTimeFormat('en-US',o).format(d)
@@ -2791,27 +2802,44 @@ function relApply(rel){
   if(ld)ld.textContent=ld.textContent.replace(/("softwareVersion"\s*:\s*")[^"]+(")/,'$1'+version+'$2');
   setLang(lang);
 }
+function relPrev(prev){
+  if(!prev||!prev.tag_name)return;
+  var pv=String(prev.tag_name).replace(/^v/i,'');
+  if(!relVer(pv))return;
+  var r=document.getElementById('clPrevRange');
+  if(r)r.textContent='v1.0.0 — v'+pv;
+  var m=prev.published_at?relMonth(prev.published_at):null;
+  if(m)D['cl.dold']=['июль — '+m[0],'July - '+m[1]];
+}
+function relApplyAll(rels){
+  if(!Array.isArray(rels))return;
+  var list=rels.filter(function(r){return r&&r.tag_name&&!r.draft&&!r.prerelease});
+  if(!list.length)return;
+  list.sort(function(a,b){return relCmp(b.tag_name,a.tag_name)});
+  relPrev(list[1]);
+  relApply(list[0]);
+}
 function relRead(){
   try{
     var raw=localStorage.getItem(REL_CACHE);
     if(!raw)return null;
     var c=JSON.parse(raw);
-    if(!c||!c.rel||!c.t)return null;
+    if(!c||!Array.isArray(c.rels)||!c.t)return null;
     return c;
   }catch(e){return null}
 }
-function relWrite(rel){
-  try{localStorage.setItem(REL_CACHE,JSON.stringify({t:Date.now(),rel:rel}))}catch(e){}
+function relWrite(rels){
+  try{localStorage.setItem(REL_CACHE,JSON.stringify({t:Date.now(),rels:rels}))}catch(e){}
 }
 function relFetch(){
   if(!window.fetch)return;
-  fetch('https://api.github.com/repos/'+REL_REPO+'/releases/latest',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+  fetch('https://api.github.com/repos/'+REL_REPO+'/releases?per_page=10',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-    .then(function(rel){relWrite(rel);relApply(rel)})
+    .then(function(rels){relWrite(rels);relApplyAll(rels)})
     .catch(function(){});
 }
 var relCache=relRead();
-if(relCache)relApply(relCache.rel);
+if(relCache)relApplyAll(relCache.rels);
 if(!relCache||Date.now()-relCache.t>REL_TTL)relFetch();
 })();
 </script>
