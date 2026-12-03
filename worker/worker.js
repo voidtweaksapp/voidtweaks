@@ -155,7 +155,7 @@ export default {
     const out = new Headers(res.headers);
     for (const key of [...out.keys()]) {
       const lower = key.toLowerCase();
-      if (lower.startsWith('access-control-') || lower === 'server' || lower === 'x-powered-by') {
+      if (lower.startsWith('access-control-') || lower === 'server' || lower === 'x-powered-by' || lower.startsWith('x-render-')) {
         out.delete(key);
       }
     }
