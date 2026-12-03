@@ -1,4 +1,5 @@
 # Сайт, документация и воркер не участвуют в статистике языков GitHub
 docs/** linguist-documentation
+docs/vendor/supabase.js text eol=lf
 worker/** -linguist-detectable
 *.md linguist-documentation
