@@ -213,6 +213,7 @@ h2{font-size:clamp(23px,3vw,36px);font-weight:700;line-height:1.18;margin-bottom
 .icon-btn svg{width:18px;height:18px}
 #langBtn{width:auto;padding:0 12px;font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:.08em}
 #nav .btn{padding:10px 18px;font-size:13.5px}
+#navAccountBtn{min-width:116px}
 #burger{display:none;flex-direction:column;gap:5px;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--brd);background:rgba(255,255,255,.04)}
 #burger span{width:17px;height:2px;background:#fff;border-radius:2px;transition:.25s var(--ease)}
 #burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -898,16 +899,15 @@ html[lang="en"] .about-en{display:none}
       <a href="#features" data-nav="features" data-i18n="nav.features">Возможности</a>
       <a href="#pricing" data-nav="pricing" data-i18n="nav.pricing">Тарифы</a>
       <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
-      <a href="account.html" data-open-account data-i18n="nav.profile">Профиль</a>
     </nav>
     <div class="nav-right">
       <a class="icon-btn" href="https://github.com/voidtweaksapp/voidtweaks" target="_blank" rel="noopener" data-i18n-aria="nav.github" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
       </a>
       <button class="icon-btn" id="langBtn" data-i18n-aria="nav.lang" aria-label="Переключить на английский">EN</button>
-      <button class="btn btn-p magnetic" data-open-download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
-        <span data-i18n="nav.download">Скачать</span>
+      <button class="btn btn-p magnetic" id="navAccountBtn" data-open-account data-i18n-aria="nav.signin" aria-label="Войти" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.4 3.5-5.5 7-5.5s6.1 2.1 7 5.5"/></svg>
+        <span data-account-label data-i18n="nav.signin">Войти</span>
       </button>
       <button id="burger" aria-expanded="false" aria-controls="mmenu" data-i18n-aria="nav.menu" aria-label="Меню"><span></span><span></span><span></span></button>
     </div>
@@ -919,7 +919,7 @@ html[lang="en"] .about-en{display:none}
   <a class="mlink" href="#features" data-i18n="nav.features">Возможности</a>
   <a class="mlink" href="#pricing" data-i18n="nav.pricing">Тарифы</a>
   <a class="mlink" href="#faq" data-i18n="nav.faq">FAQ</a>
-  <a class="mlink" href="account.html" data-open-account data-i18n="nav.profile">Профиль</a>
+  <a class="mlink" href="account.html" data-open-account><span data-account-label data-i18n="nav.signin">Войти</span></a>
   <div class="mrow">
     <a class="btn btn-g" href="https://github.com/voidtweaksapp/voidtweaks" target="_blank" rel="noopener">GitHub</a>
     <button class="btn btn-p" data-open-download><span data-i18n="nav.download">Скачать</span></button>
@@ -1343,7 +1343,7 @@ html[lang="en"] .about-en{display:none}
         <a href="kak-povysit-fps-v-cs2.html" data-i18n="ft.fps">Поднять FPS в CS2</a>
         <a href="https://github.com/voidtweaksapp/voidtweaks/issues" target="_blank" rel="noopener" data-i18n="ft.issue">Задать вопрос</a>
         <a href="https://www.youtube.com/@VoidTweaksApp" target="_blank" rel="noopener">YouTube</a>
-        <a href="account.html" data-open-account data-i18n="nav.profile">Профиль</a>
+        <a href="account.html" data-open-account><span data-account-label data-i18n="nav.signin">Войти</span></a>
       </div>
       <div class="ft-col">
         <h4 data-i18n="ft.legal">Документы</h4>
@@ -1556,7 +1556,7 @@ var D={
 "a11y.skip":["К содержимому","Skip to content"],
 "seo.title":["VOIDTWEAKS — твикер для Windows","VOIDTWEAKS — Windows tweaker"],
 "seo.desc":["Твикер для Windows: оптимизация системы и тонкая настройка.","Windows tweaker: system optimization and fine-tuning."],
-"nav.features":["Возможности","Features"],"nav.how":["Как это работает","How it works"],"nav.pricing":["Тарифы","Pricing"],"nav.faq":["FAQ","FAQ"],"nav.profile":["Профиль","Profile"],"nav.download":["Скачать","Download"],
+"nav.features":["Возможности","Features"],"nav.how":["Как это работает","How it works"],"nav.pricing":["Тарифы","Pricing"],"nav.faq":["FAQ","FAQ"],"nav.profile":["Профиль","Profile"],"nav.signin":["Войти","Sign in"],"nav.download":["Скачать","Download"],
 "nav.menu":["Меню","Menu"],"nav.github":["GitHub репозиторий","GitHub repository"],"nav.lang":["Переключить на английский","Switch to Russian"],"nav.main":["Основная навигация","Main navigation"],"res.games":["Поддерживаемые игры","Supported games"],"pr.period":["Период PRO","PRO period"],
 "hero.badge":["версия 1.0.6","version 1.0.6"],
 "hero.title":["Чистая Windows.<br><span class='grad'>Больше FPS.</span><br>Меньше <span class='grad2'>задержек.</span>","Clean Windows.<br><span class='grad'>More FPS.</span><br>Less <span class='grad2'>latency.</span>"],
@@ -2187,6 +2187,20 @@ function payClearSession(){
   paySession=null;
   try{localStorage.removeItem(PAY_STORE)}catch(e){}
   try{localStorage.removeItem(PAY_ALT)}catch(e){}
+  payPaintAccount();
+}
+function payPaintAccount(){
+  var signed=!!(paySession&&paySession.access_token);
+  var key=signed?'nav.profile':'nav.signin';
+  $$('[data-account-label]').forEach(function(el){
+    el.setAttribute('data-i18n',key);
+    el.textContent=t(key);
+  });
+  var btn=$('#navAccountBtn');
+  if(btn){
+    btn.setAttribute('data-i18n-aria',key);
+    btn.setAttribute('aria-label',t(key));
+  }
 }
 function payStoreOrder(token){payOrderToken=token||'';try{if(token)localStorage.setItem(PAY_ORDER,token);else localStorage.removeItem(PAY_ORDER)}catch(e){}}
 function payReadOrder(){try{return localStorage.getItem(PAY_ORDER)||''}catch(e){return ''}}
@@ -2383,6 +2397,7 @@ function payCloseAccount(){
   if(payAcctOpener&&payAcctOpener.focus)try{payAcctOpener.focus()}catch(e){}
 }
 function payAfterAuth(){
+  payPaintAccount();
   var pendingOrder=payReadOrder();
   if(pendingOrder){
     payCloseAccount();
@@ -2608,6 +2623,7 @@ async function payBoot(){
     return;
   }
   await payGetSession();
+  payPaintAccount();
   var params=new URLSearchParams(location.search);
   var qOrder=params.get('order');
   if(qOrder){
