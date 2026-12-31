@@ -37,7 +37,7 @@
       "alternateName": "VOIDTWEAKS",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.0.6",
+      "softwareVersion": "1.0.7",
       "url": "https://voidtweaks.ru/",
       "downloadUrl": "https://github.com/voidtweaksapp/voidtweaks/releases/latest",
       "image": "https://voidtweaks.ru/og-editorial.png",
@@ -199,19 +199,24 @@ h2{font-size:clamp(23px,3vw,36px);font-weight:700;line-height:1.18;margin-bottom
 #nav.scrolled{background:rgba(0,0,0,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:rgba(255,255,255,.09)}
 .nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:22px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.04em}
-.logo b{color:#8a8a8a}
+.logo b{color:#b5b5b5}
 .logo-v{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 18px rgba(255,255,255,.12)}
 .logo-v img{width:100%;height:100%;object-fit:cover;display:block}
 .nav-links{display:flex;gap:4px;margin-left:8px}
 .nav-links a{position:relative;padding:8px 12px;font-size:13.5px;font-weight:500;color:var(--t2);border-radius:9px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--t1);background:rgba(255,255,255,.06)}
 .nav-links a.active{color:var(--t1)}
-.nav-links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#737373)}
+.nav-links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#4f76b2,#cfe2fb);box-shadow:0 0 14px rgba(140,184,240,.36)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--brd);background:rgba(255,255,255,.04);color:var(--t2);transition:.2s}
 .icon-btn:hover{color:#fff;border-color:rgba(255,255,255,.4);box-shadow:0 0 16px rgba(255,255,255,.1)}
 .icon-btn svg{width:18px;height:18px}
-#langBtn{width:auto;padding:0 12px;font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:.08em}
+.lang-seg{display:inline-flex;align-items:center;gap:2px;height:38px;padding:3px;border-radius:10px;border:1px solid var(--brd);background:rgba(120,160,220,.06)}
+.lang-seg .lang-opt{height:100%;min-width:36px;padding:0 8px;border:0;border-radius:7px;background:transparent;color:var(--t2);font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:.08em;line-height:1;cursor:pointer;transition:color .2s,background .2s,box-shadow .2s}
+.lang-seg .lang-opt:hover{color:var(--t1)}
+.lang-seg .lang-opt.on{color:#d6e7fc;background:rgba(132,176,238,.16);box-shadow:inset 0 0 0 1px rgba(160,198,248,.42)}
+.lang-seg .lang-opt:focus-visible{outline:2px solid rgba(154,196,248,.7);outline-offset:1px}
+.nav-sep{width:1px;height:22px;background:rgba(160,192,235,.16);flex:none}
 #nav .btn{padding:10px 18px;font-size:13.5px}
 #navAccountBtn{min-width:116px}
 #burger{display:none;flex-direction:column;gap:5px;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--brd);background:rgba(255,255,255,.04)}
@@ -232,8 +237,6 @@ h2{font-size:clamp(23px,3vw,36px);font-weight:700;line-height:1.18;margin-bottom
 .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center;width:100%}
 .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--t2);
   border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);box-shadow:0 0 22px rgba(255,255,255,.07)}
-.badge .dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8);animation:pulse 2.2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .badge b{color:#fff;font-family:var(--disp);font-size:11px;letter-spacing:.06em}
 #hero h1{font-size:clamp(28px,4.2vw,50px);font-weight:800;line-height:1.12;margin:20px 0 16px}
 .hero-sub{color:var(--t2);font-size:16px;max-width:520px;margin-bottom:26px}
@@ -708,8 +711,10 @@ html[lang="en"] .about-en{display:none}
   section{padding:72px 0}
   .nav-links{display:none}
   #nav .btn{display:none}
+  .nav-sep{display:none}
   #burger{display:flex;width:44px;height:44px}
-  #langBtn{min-width:44px;height:44px;padding:0 10px}
+  .lang-seg{height:44px}
+  .lang-seg .lang-opt{min-width:40px;padding:0 10px}
   #hero{min-height:0;padding-top:calc(var(--nav-h) + 40px)}
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .hero-sub{max-width:none}
@@ -726,6 +731,7 @@ html[lang="en"] .about-en{display:none}
   .stats{grid-template-columns:repeat(3,1fr);gap:10px}
   .stat{padding:16px 10px}
 }
+@media (max-width:380px){.lang-seg .lang-opt{min-width:34px;padding:0 6px;letter-spacing:.06em}}
 @media (max-width:640px){
   body{font-size:14.5px}
   .wrap{padding:0 16px}
@@ -872,12 +878,295 @@ html[lang="en"] .about-en{display:none}
   .ft-bottom{font-size:11px;padding-top:14px}
 }
 </style>
+
+<style id="vt-demo-css">
+/* --- Liquid Shadow background: LM Arena MAX art, Real-ESRGAN digital-art upscale,
+   native 1:1 asset per viewport via <img srcset> (1920/2560/3840), only very light unsharp, no grain --- */
+#atmosphere{background:#04070d}
+.atmo-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#atmosphere::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,7,13,.34) 0%,rgba(4,7,13,.08) 38%,rgba(4,7,13,.18) 72%,rgba(4,7,13,.48) 100%)}
+@media (max-width:640px){
+  .atmo-bg{object-position:28% 50%}
+  #atmosphere::after{background:linear-gradient(180deg,rgba(4,7,13,.44) 0%,rgba(4,7,13,.26) 34%,rgba(4,7,13,.32) 68%,rgba(4,7,13,.58) 100%)}
+}
+/* Hide the legacy 2D/aurora/grain layers from the very first paint,
+   so fast reloads never show the old constellation background. */
+#bg,#aurora,#grid3d,#grain{display:none!important}
+.bcard::after{display:none!important}
+
+/* --- features bento: 3 cols on desktop, 2 cols below 1100, equal row heights --- */
+.bento{grid-template-columns:repeat(3,1fr);align-items:stretch;grid-auto-rows:1fr}
+.bento .bcard.sp2{grid-column:span 1}
+.bento .bcard:first-child{grid-column:span 2}
+.bento .bcard p{margin-bottom:12px}
+.offlist span{opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.bcard.in .offlist span{opacity:1;transform:none}
+.bcard.in .offlist span:nth-child(1){transition-delay:.22s}
+.bcard.in .offlist span:nth-child(2){transition-delay:.34s}
+.bcard.in .offlist span:nth-child(3){transition-delay:.46s}
+@media (prefers-reduced-motion:reduce){
+  .bcard .offlist span{opacity:1!important;transform:none!important;transition:none!important}
+}
+@media (max-width:1100px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento .bcard:last-child{grid-column:span 2}
+}
+@media (max-width:640px){
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+  .bento .bcard:first-child,.bento .bcard:last-child{grid-column:span 1}
+  .offlist span{opacity:1;transform:none;transition:none}
+}
+
+/* --- hero: centered, single column, no mockup --- */
+.hero-solo{display:flex;justify-content:center;text-align:center}
+.hero-solo>div{display:flex;flex-direction:column;align-items:center;max-width:920px}
+.hero-solo h1{margin-left:auto;margin-right:auto}
+.hero-solo .hero-sub{max-width:640px;margin-left:auto;margin-right:auto}
+.hero-solo .hero-cta{justify-content:center}
+.vt-scroll-cue{display:inline-flex;align-items:center;gap:10px;margin-top:38px;
+  font-family:var(--disp);font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--t2);transition:color .2s;text-decoration:none}
+.vt-scroll-cue:hover{color:var(--t1)}
+.vt-scroll-cue svg{width:16px;height:16px;animation:vt-cue 1.9s ease-in-out infinite}
+@keyframes vt-cue{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(4px);opacity:1}}
+
+/* --- hero: cool silver-blue accent on the third headline line (glow comes from the background art) --- */
+#hero::before{display:none!important}
+#hero h1 .grad2{background-image:linear-gradient(92deg,#f7fbff,#c6dcf9 50%,#86abdc)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+
+/* --- games marquee label --- */
+.mq-label{font-size:12.5px;letter-spacing:.22em;color:var(--t2)!important}
+
+/* --- pricing --- */
+#pricing h2 .grad{background-image:linear-gradient(92deg,#f7fbff,#c6dcf9 50%,#86abdc)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+#pricing .sub{max-width:720px;text-wrap:balance}
+#pricing .ptabs button{padding:7px 6px;line-height:1.15}
+#pricing .ptabs button small{display:block;margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.01em;
+  color:var(--t3);font-variant-numeric:tabular-nums}
+#pricing .ptabs button[aria-pressed="true"] small{color:#cfe0f7}
+#pricing .plan-pro .plan-save{color:#bcd6f7}
+#pricing .plan-pro li svg{color:#bcd6f7}
+#pricing .plan-badge[hidden]{display:none}
+#pricing .plan-guide a{color:#c6d5e9}
+.pay-row{align-items:center}
+.pay-lbl{font-family:var(--disp);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--t3);margin-right:2px}
+.fineprint{font-size:12.5px;color:var(--t2)}
+.fineprint a{color:#c6d5e9}
+@media (max-width:480px){
+  #pricing .ptabs button{font-size:11px;padding:6px 2px}
+  #pricing .ptabs button small{font-size:9.5px}
+}
+
+/* --- changelog --- */
+#changelog .sub,#community .sub{max-width:720px;text-wrap:balance}
+.ctag{width:84px;min-width:84px;font-size:10px;padding:3px 6px;letter-spacing:.07em}
+.ctag.new{color:#c9defa;background:rgba(134,176,236,.11);border:1px solid rgba(150,190,244,.42)}
+.ctag.imp{color:#e5e5e5;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.24)}
+.ctag.fix{color:#a3a3a3;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.18)}
+
+/* --- community --- */
+.cm-mail{color:var(--t2)!important;margin-top:20px}
+
+/* --- faq: two columns on desktop --- */
+.faq-list{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none;align-items:start}
+.faq-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:900px){
+  .faq-list{grid-template-columns:1fr;gap:6px}
+  .faq-col{gap:6px}
+}
+
+/* --- footer --- */
+footer .ft-col a,footer .ft-col button{color:var(--t2)}
+footer .ft-brand p{color:var(--t2)}
+
+/* --- account modal --- */
+#acctModal.overlay{background:rgba(0,0,0,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.acct-dialog{max-width:500px}
+.acct-head p{color:var(--t2)}
+.acct-or{color:var(--t2)}
+.acct-tab{color:var(--t2)}
+.acct-tab[aria-selected="true"]{background:#fff;color:#000}
+.acct-field label{color:var(--t2)}
+.acct-link{font-size:12.5px;color:var(--t2)}
+.acct-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.acct-dialog .dlg-x{color:var(--t2)}
+.acct-dialog .dlg-x:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+@media (max-width:520px){.acct-dialog{padding:22px 18px}}
+
+/* --- results: silver-blue accent --- */
+#results .fps-legend .la i{background:linear-gradient(90deg,#6f93c8,#cfe3fb)!important}
+#results .fps-fill.after{background:linear-gradient(90deg,#3f5f93,#a8c9f2)!important;box-shadow:0 0 14px rgba(138,180,238,.32)!important}
+#results .fps-val{font-variant-numeric:tabular-nums}
+#results .fps-line.la .fps-val{color:#dbe9fb!important}
+#results .fps-line:not(.la) .fps-val{color:var(--t3)!important}
+#results .fps-delta{font-variant-numeric:tabular-nums;color:#cfe2fb!important;border-color:rgba(160,198,246,.42)!important;background:rgba(134,176,236,.12)!important}
+#results .fps-delta.neutral{color:var(--t2)!important;border-color:rgba(255,255,255,.16)!important;background:rgba(255,255,255,.04)!important}
+#results .fps-row.fps-row-fps{row-gap:6px;padding-bottom:11px}
+#results .fps-sub{grid-column:2 / -1;margin-top:-2px;font-size:11.5px;line-height:1.35;color:var(--t3)}
+#results .fps-honest{border-color:rgba(160,198,246,.22)!important;border-left-color:#a9c9f0!important;background:rgba(134,176,236,.055)!important}
+#results .fps-honest b{color:#dbe9fb!important}
+#results .stat .num{background:linear-gradient(92deg,#fff,#b9d5f7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;font-variant-numeric:tabular-nums}
+
+/* --- gallery --- */
+.vt-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.vt-shot{margin:0;padding:10px;display:flex;flex-direction:column;gap:10px;border-radius:18px}
+.vt-shot-wide{grid-column:span 2}
+.vt-shot-btn{display:block;width:100%;border:0;padding:0;background:#070b12;border-radius:12px;overflow:hidden;
+  cursor:zoom-in;position:relative}
+.vt-shot-btn::after{content:"";position:absolute;inset:0;border-radius:12px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none;transition:box-shadow .25s}
+.vt-shot-btn:hover::after{box-shadow:inset 0 0 0 2px rgba(154,196,248,.55)}
+.vt-shot img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:top center}
+.vt-shot figcaption{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 8px 4px}
+.vt-shot figcaption b{font-family:var(--disp);font-size:13px;font-weight:600;color:#fff;letter-spacing:.01em}
+.vt-shot figcaption span{font-size:12.5px;color:var(--t2)}
+
+/* --- lightbox --- */
+.vt-lb{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:26px}
+.vt-lb.open{display:flex}
+.vt-lb-backdrop{position:absolute;inset:0;background:rgba(2,5,10,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.vt-lb-fig{position:relative;z-index:2;margin:0;width:min(1400px,94vw,calc((100vh - 140px) * 12 / 7))}
+.vt-lb-stage{position:relative;width:100%;aspect-ratio:12/7;border-radius:16px;overflow:hidden;background:#04070c;
+  border:1px solid rgba(160,192,235,.16);box-shadow:0 40px 120px rgba(0,0,0,.75)}
+.vt-lb-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#04070c;
+  transition:transform .4s var(--ease),opacity .4s var(--ease);will-change:transform,opacity}
+.vt-lb-stage img.from-right{transform:translateX(7%);opacity:0}
+.vt-lb-stage img.from-left{transform:translateX(-7%);opacity:0}
+.vt-lb-stage img.leaving-left{transform:translateX(-7%);opacity:0}
+.vt-lb-stage img.leaving-right{transform:translateX(7%);opacity:0}
+.vt-lb-cap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px 8px 0;color:var(--t2);font-size:13px}
+.vt-lb-cap b{font-family:var(--disp);font-size:14px;font-weight:600;color:#fff}
+.vt-lb-count{margin-left:auto;font-family:var(--disp);font-size:11.5px;letter-spacing:.16em;color:var(--t3)}
+.vt-lb-x,.vt-lb-nav{position:absolute;z-index:3;border-radius:50%;border:1px solid rgba(160,192,235,.2);
+  background:rgba(8,14,24,.75);color:#fff;cursor:pointer;display:grid;place-items:center;line-height:1;padding:0;
+  transition:background .2s,border-color .2s}
+.vt-lb-x:hover,.vt-lb-nav:hover{background:rgba(14,22,36,.9);border-color:rgba(154,196,248,.45)}
+.vt-lb-x{top:16px;right:18px;width:42px;height:42px;font-size:20px}
+.vt-lb-nav{top:50%;transform:translateY(-50%);width:46px;height:46px;font-size:24px}
+.vt-lb-prev{left:12px}
+.vt-lb-next{right:12px}
+.vt-lb-nav svg{width:18px;height:18px}
+body.vt-lb-open{overflow:hidden}
+
+@media (max-width:760px){
+  .vt-shots{grid-template-columns:1fr}
+  .vt-shot-wide{grid-column:auto}
+  .vt-lb{padding:12px}
+  .vt-lb-nav{width:38px;height:38px}
+  .vt-lb-prev{left:6px}.vt-lb-next{right:6px}
+  .vt-lb-x{top:8px;right:8px;width:36px;height:36px}
+}
+
+/* ================= Liquid Shadow palette: silver-blue on obsidian ================= */
+:root{--bg0:#04070d;--bg1:#070b13;--s1:#0b111b;--s2:#111a28;
+  --t1:#f2f6fb;--t2:#a8b5c7;--t3:#6c7a8e;--brd:rgba(162,193,235,.16);--acc:#dbe9fc}
+body{background:#04070d}
+::selection{background:rgba(139,181,240,.32);color:#fff}
+#nav.scrolled{background:rgba(4,8,15,.82);border-bottom-color:rgba(150,185,230,.12)}
+footer{background:rgba(3,6,11,.82);border-top-color:rgba(150,185,230,.10)}
+.ft-bottom{border-top-color:rgba(160,192,235,.10)}
+
+.glass{background:linear-gradient(160deg,rgba(13,21,34,.78),rgba(7,11,19,.62)) padding-box,
+  linear-gradient(140deg,rgba(170,202,244,.22),rgba(150,185,235,.08) 45%,rgba(150,185,235,.03)) border-box}
+.badge{border-color:rgba(165,197,240,.26);background:rgba(130,170,225,.07);box-shadow:0 0 22px rgba(110,155,220,.10)}
+.icon-btn{background:rgba(126,165,222,.07);border-color:var(--brd)}
+.icon-btn:hover{color:#fff;border-color:rgba(162,198,247,.44);box-shadow:0 0 16px rgba(110,155,220,.14)}
+.btn-p{background:linear-gradient(180deg,#f8fbff,#dbe9fb);color:#050a14;box-shadow:0 8px 28px rgba(130,175,240,.22)}
+.btn-p:hover{background:#eef5ff;box-shadow:0 10px 36px rgba(130,175,240,.30)}
+.btn-g{border-color:var(--brd);background:rgba(120,160,220,.06)}
+.btn-g:hover{border-color:rgba(173,204,246,.42);box-shadow:0 0 22px rgba(120,165,230,.14);background:rgba(120,160,220,.11)}
+
+#hero h1 .grad2,#pricing h2 .grad{background-image:linear-gradient(92deg,#f7fbff,#c6dcf9 50%,#86abdc)!important}
+.grad{background-image:linear-gradient(92deg,#fff,#b9c8dc)}
+.gradl{background-image:linear-gradient(92deg,#fff,#cbd9ec)}
+.kicker::before{background:linear-gradient(90deg,#cfe0f8,rgba(207,224,248,0))}
+
+.lang-seg{background:rgba(120,160,220,.06);border-color:var(--brd)}
+.lang-seg .lang-opt.on{color:#d6e7fc!important;background:rgba(132,176,238,.16)!important;box-shadow:inset 0 0 0 1px rgba(160,198,248,.42)!important}
+.lang-seg .lang-opt:focus-visible{outline-color:rgba(154,196,248,.7)!important}
+.nav-sep{background:rgba(160,192,235,.16)}
+.nav-links a.active::after{background:linear-gradient(90deg,#4f76b2,#cfe2fb)!important;box-shadow:0 0 14px rgba(140,184,240,.36)!important}
+
+#pricing .plan-pro{background:linear-gradient(160deg,rgba(14,23,38,.88),rgba(7,12,21,.74)) padding-box,
+  linear-gradient(135deg,rgba(230,242,255,.95),rgba(126,164,220,.5) 48%,rgba(60,88,132,.4)) border-box;
+  box-shadow:inset 0 1px 0 rgba(210,230,255,.08),0 24px 70px rgba(0,0,0,.6),0 0 46px rgba(110,158,230,.14)}
+.plan-badge{background:linear-gradient(180deg,#f7fbff,#cfe2fa);color:#06101f;box-shadow:0 6px 20px rgba(120,170,240,.38)}
+.ptabs{background:rgba(5,10,18,.66);border-color:rgba(160,192,235,.18)}
+.ptabs button[aria-pressed="true"]{background:rgba(126,168,230,.18);color:#f2f7ff;box-shadow:inset 0 0 0 1px rgba(164,201,248,.45)}
+.ptabs button[aria-pressed="true"] small{color:#cfe0f7}
+#pricing .plan-pro .plan-save,#pricing .plan-pro li svg{color:#bcd6f7!important}
+#pricing .plan-guide a{color:#c6d5e9}
+.fineprint a{color:#c6d5e9}
+.chip{background:rgba(126,165,222,.07);border-color:var(--brd)}
+.chip.cy,.chip.lm{color:#d6e2f3;border-color:rgba(165,197,240,.26);background:rgba(130,170,225,.07)}
+.chip.pro{border-color:rgba(174,204,246,.4);background:rgba(126,168,230,.12);color:#eaf3ff}
+.offlist span{background:rgba(6,11,19,.55);border-color:rgba(160,192,235,.12)}
+
+.ctag.new{color:#c9defa;background:rgba(134,176,236,.11);border-color:rgba(150,190,244,.42)}
+#results .fps-legend .la i{background:linear-gradient(90deg,#6f93c8,#cfe3fb)!important}
+#results .fps-legend .lb i{background:#2a3648}
+#results .fps-fill.before{background:#263142}
+#results .fps-fill.after{background:linear-gradient(90deg,#3f5f93,#a8c9f2)!important;box-shadow:0 0 14px rgba(138,180,238,.32)!important}
+#results .fps-line.la .fps-val{color:#dbe9fb!important}
+#results .fps-delta{color:#cfe2fb!important;border-color:rgba(160,198,246,.42)!important;background:rgba(134,176,236,.12)!important}
+#results .fps-honest{border-color:rgba(160,198,246,.22)!important;border-left-color:#a9c9f0!important;background:rgba(134,176,236,.055)!important}
+#results .fps-honest b{color:#dbe9fb!important}
+#results .stat .num{background:linear-gradient(92deg,#fff,#b9d5f7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+
+.fq .fi{border-color:rgba(160,192,235,.16)}
+.fq[aria-expanded="true"] .fi{background:rgba(126,165,222,.12)}
+.acct-tabs{background:rgba(120,160,220,.06);border-color:var(--brd)}
+.acct-tab{color:var(--t2)}
+.acct-tab[aria-selected="true"]{background:#f2f7ff;color:#06101f}
+.acct-social-btn{background:rgba(120,160,220,.06);border-color:var(--brd)}
+.acct-social-btn:hover{background:rgba(120,160,220,.11);border-color:rgba(165,198,246,.42)}
+.acct-field input{background:rgba(120,160,220,.06)}
+.acct-field input:focus{background:rgba(120,160,220,.10);border-color:rgba(165,198,246,.5)}
+.acct-key,.acct-order{background:rgba(120,160,220,.05)}
+.acct-key-badge.ok,.acct-order .s.ok{background:#f2f7ff;color:#06101f}
+.acct-key-foot button:hover,.acct-key-foot a:hover{border-color:rgba(162,198,247,.44)}
+.toast{background:linear-gradient(160deg,rgba(13,22,36,.96),rgba(7,12,21,.94));border-color:rgba(160,192,235,.16)}
+
+.vt-shot-btn{background:#070b12}
+.vt-shot-btn:hover::after{box-shadow:inset 0 0 0 2px rgba(154,196,248,.55)}
+.vt-lb-backdrop{background:rgba(2,5,10,.9)}
+.vt-lb-stage,.vt-lb-stage img{background:#04070c}
+.vt-lb-stage{border-color:rgba(160,192,235,.16)}
+.vt-lb-x,.vt-lb-nav{background:rgba(8,14,24,.75);border-color:rgba(160,192,235,.2)}
+.vt-lb-x:hover,.vt-lb-nav:hover{background:rgba(14,22,36,.9);border-color:rgba(154,196,248,.45)}
+</style>
 </head>
 <body data-zone="mono">
+<script id="vt-demo-i18n">
+window.__VT_DEMO_I18N={"nav.gallery":["Галерея","Gallery"],"hero.scroll":["Смотреть результаты","See the results"],"hero.scrollAria":["Перейти к результатам","Go to the results"],"gal.kicker":["Интерфейс","Interface"],"gal.title":["Реальный интерфейс, <span class=\"grad\">без рендеров</span>","The real app, <span class=\"grad\">not mockups</span>"],"gal.sub":["Скриншоты VOID TWEAKS: главная, оптимизация и инструменты. Нажмите на любой, чтобы увеличить.","Screenshots of VOID TWEAKS: home, optimization and tools. Click any shot to enlarge."],"shot.home":["Главная","Home"],"shot.home.sub":["Состояние системы и быстрые действия","System status and quick actions"],"shot.optimization":["Оптимизация","Optimization"],"shot.optimization.sub":["Твики с описанием, статусом и откатом","Tweaks with descriptions, status and rollback"],"shot.tools":["Инструменты","Tools"],"shot.tools.sub":["Драйверы, игры, BIOS и обслуживание","Drivers, games, BIOS and maintenance"],"shot.home.aria":["Открыть скриншот: Главная","Open screenshot: Home"],"shot.optimization.aria":["Открыть скриншот: Оптимизация","Open screenshot: Optimization"],"shot.tools.aria":["Открыть скриншот: Инструменты","Open screenshot: Tools"],"acct.title":["Вход в аккаунт","Sign in to your account"],"acct.sub":["Ключи привязаны к аккаунту и ПК по HWID.","Keys are tied to your account and PC by HWID."],"ord.title":["Проверяем оплату…","Checking payment…"],"ord.sub":["Обычно это занимает несколько секунд. Не закрывайте страницу.","This usually takes a few seconds. Don't close the page."],"lb.label":["Просмотр скриншотов","Screenshot viewer"],"lb.close":["Закрыть","Close"],"lb.prev":["Предыдущий скриншот","Previous screenshot"],"lb.next":["Следующий скриншот","Next screenshot"],"res.r4.sub":["1% low — в пределах погрешности","1% lows — within margin of error"],"pr.tab1p":["99 ₽","99 ₽"],"pr.tab2p":["299 ₽","299 ₽"],"pr.tab3p":["499 ₽","499 ₽"],"pr.badge1":["−50%","−50%"],"pay.label":["Оплата","Payment"],"cl.kicker":["Обновления","Changelog"],"ft.changelog":["История изменений","Changelog"],"fq.q9":["Чем FREE отличается от PRO?","What's the difference between FREE and PRO?"],"fq.a9":["FREE — это 180+ твиков реестра и служб, мониторинг, автозагрузка, встроенные утилиты с Game Configs и откат: бесплатно, без ключа и регистрации. PRO открывает управление прерываниями (MSI, IRQ), разделы NVIDIA и AMD, скрытые твики, бета-версии и приоритетные обновления. Оплата разовая, без подписки.","FREE covers 180+ registry and service tweaks, monitoring, startup manager, built-in utilities with Game Configs and rollback — free, no key or sign-up required. PRO unlocks interrupt management (MSI, IRQ), NVIDIA and AMD sections, hidden tweaks, beta builds and priority updates. It's a one-time payment with no subscription."],"acct.signedOut":["Вы вышли из аккаунта","Signed out"],"fq.q10":["Нужна ли регистрация и перенос ключа на другой ПК?","Do I need an account, and can I move my key to another PC?"],"fq.a10":["Для FREE регистрация не нужна — он работает без ключа. Для PRO нужен профиль на сайте (вход через Google или по почте): ключ привязывается к аккаунту и ПК по HWID. Чтобы перенести ключ на другой ПК, напишите в поддержку: voidtweaksdev@gmail.com.","FREE needs no account at all — it works without a key. PRO requires a profile on the site (Google or email sign-in): the key is tied to your account and PC by HWID. To move the key to another PC, email support at voidtweaksdev@gmail.com."]};
+window.updateShotLang=function(l){
+  l=(l==='en')?'en':'ru';
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+    var k=el.getAttribute('data-i18n-aria');var e=window.__VT_DEMO_I18N&&window.__VT_DEMO_I18N[k];
+    if(e)el.setAttribute('aria-label',e[l==='ru'?0:1]);
+  });
+  var lba={'lb.label':'#vt-lb','lb.close':'.vt-lb-x','lb.prev':'.vt-lb-prev','lb.next':'.vt-lb-next'};
+  Object.keys(lba).forEach(function(k){
+    var el=document.querySelector(lba[k]);var e=window.__VT_DEMO_I18N[k];
+    if(el&&e)el.setAttribute('aria-label',e[l==='ru'?0:1]);
+  });
+  document.querySelectorAll('img[data-src-ru]').forEach(function(img){
+    var src=img.getAttribute('data-src-'+l)||img.getAttribute('data-src-ru');
+    if(src&&img.getAttribute('src')!==src)img.setAttribute('src',src);
+    var alt=img.getAttribute('data-alt-'+l);
+    if(alt!==null)img.setAttribute('alt',alt);
+  });
+};
+</script>
 
 <a class="skip" href="#main" data-i18n="a11y.skip">К содержимому</a>
 
 <div id="atmosphere" aria-hidden="true">
+  <img class="atmo-bg" src="void-bg-lmarena-1920.webp" srcset="void-bg-lmarena-1920.webp 1920w, void-bg-lmarena-2560.webp 2560w, void-bg-lmarena-3840.webp 3840w" sizes="100vw" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
   <canvas id="bg"></canvas>
   <div class="aurora" id="aurora">
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -896,6 +1185,7 @@ html[lang="en"] .about-en{display:none}
     </a>
     <nav class="nav-links" data-i18n-aria="nav.main" aria-label="Основная навигация">
 
+      <a href="#gallery" data-nav="gallery" data-i18n="nav.gallery">Галерея</a>
       <a href="#features" data-nav="features" data-i18n="nav.features">Возможности</a>
       <a href="#pricing" data-nav="pricing" data-i18n="nav.pricing">Тарифы</a>
       <a href="#faq" data-nav="faq" data-i18n="nav.faq">FAQ</a>
@@ -904,7 +1194,11 @@ html[lang="en"] .about-en{display:none}
       <a class="icon-btn" href="https://github.com/voidtweaksapp/voidtweaks" target="_blank" rel="noopener" data-i18n-aria="nav.github" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
       </a>
-      <button class="icon-btn" id="langBtn" data-i18n-aria="nav.lang" aria-label="Переключить на английский">EN</button>
+      <div class="lang-seg" id="langSeg" role="group" data-i18n-aria="nav.lang" aria-label="Язык интерфейса">
+        <button type="button" class="lang-opt on" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-opt" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="nav-sep" aria-hidden="true"></span>
       <button class="btn btn-p" id="navAccountBtn" data-open-account data-i18n-aria="nav.signin" aria-label="Войти" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.4 3.5-5.5 7-5.5s6.1 2.1 7 5.5"/></svg>
         <span data-account-label data-i18n="nav.signin">Войти</span>
@@ -916,6 +1210,7 @@ html[lang="en"] .about-en{display:none}
 
 <div id="mmenu" class="glass">
 
+  <a class="mlink" href="#gallery" data-i18n="nav.gallery">Галерея</a>
   <a class="mlink" href="#features" data-i18n="nav.features">Возможности</a>
   <a class="mlink" href="#pricing" data-i18n="nav.pricing">Тарифы</a>
   <a class="mlink" href="#faq" data-i18n="nav.faq">FAQ</a>
@@ -930,9 +1225,9 @@ html[lang="en"] .about-en{display:none}
 
 <!-- ============ HERO ============ -->
 <section id="hero" data-zone="mono">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-solo">
     <div>
-      <span class="badge staged" style="--d:.05s"><span class="dot"></span>VOIDTWEAKS · <b data-i18n="hero.badge">версия 1.0.6</b></span>
+      <span class="badge staged" style="--d:.05s">VOIDTWEAKS · <b data-i18n="hero.badge">версия 1.0.7</b></span>
       <h1 class="staged" style="--d:.14s" data-i18n-html="hero.title">Чистая Windows.<br><span class="grad">Больше FPS.</span><br>Меньше <span class="grad2">задержек.</span></h1>
       <p class="hero-sub staged" style="--d:.24s" data-i18n="hero.sub">VOID TWEAKS отключает телеметрию и лишние службы, настраивает систему под игры и откатывает любое изменение в один клик.</p>
       <div class="hero-cta staged" style="--d:.34s">
@@ -942,65 +1237,11 @@ html[lang="en"] .about-en{display:none}
         </button>
         <a class="btn btn-g btn-lg magnetic" href="#pricing"><span data-i18n="hero.cta2">Тарифы</span></a>
       </div>
-      <p class="hero-meta staged" style="--d:.42s" data-i18n-html="hero.meta">Бесплатная версия навсегда · <b>Windows 10 / 11 x64</b> · PRO от <b>99 ₽</b> разово</p>
-      <div class="trust staged" style="--d:.5s">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><i data-i18n="hero.tr1" style="font-style:normal">Откат в один клик</i></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><i data-i18n="hero.tr2" style="font-style:normal">Точка восстановления</i></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><i data-i18n="hero.tr3" style="font-style:normal">Не трогает файлы игр</i></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><i data-i18n="hero.tr4" style="font-style:normal">Без подписки</i></span>
-      </div>
-    </div>
+      <a class="vt-scroll-cue" href="#results" data-i18n-aria="hero.scrollAria" aria-label="Перейти к результатам"><span data-i18n="hero.scroll">Смотреть результаты</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></a>
+</div>
 
-    <div class="mock-zone staged" style="--d:.3s">
-      <div class="fchip f1" data-i18n="mock.chip1">−402 МБ ОЗУ</div>
-      <div class="fchip f2" data-i18n="mock.chip2">телеметрия: off</div>
-      <div class="mock glass tilt" id="mock">
-        <div class="mock-bar">
-          <span class="logo-v" style="width:22px;height:22px;border-radius:6px"><img src="logo-112.png" alt=""></span>
-          VOID TWEAKS
-          <span class="wbtns"><i>–</i><i>☐</i><i>✕</i></span>
-        </div>
-        <div class="mock-body">
-          <div class="mock-side">
-            <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2Z"/></svg><i data-i18n="mock.home" style="font-style:normal">Главная</i></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg><i data-i18n="mock.opt" style="font-style:normal">Оптимизация</i></span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg><i data-i18n="mock.tools" style="font-style:normal">Инструменты</i></span>
-          </div>
-          <div class="mock-main">
-            <div class="mock-head">
-              <h3 data-i18n="mock.monitor">Мониторинг</h3>
-              <span class="live"><i></i><span data-i18n="mock.live">в реальном времени</span></span>
-            </div>
-            <div class="metrics">
-              <div class="metric m-cpu"><em>CPU</em><b id="mCpu">9%</b><small>41 °C · 5.2 GHz</small></div>
-              <div class="metric m-gpu"><em>GPU</em><b id="mGpu">3%</b><small>38 °C</small></div>
-              <div class="metric m-ram"><em data-i18n="mock.ram">ОЗУ</em><b id="mRam">5.1 GB</b><small>6000 MT/s</small></div>
-              <div class="metric m-ping"><em data-i18n="mock.ping">Пинг</em><b id="mPing">14 ms</b><small>1 Gbit/s</small></div>
-            </div>
-            <canvas id="spark" height="38" aria-hidden="true"></canvas>
-            <div class="mtoggles">
-              <button class="mtrow" role="switch" aria-checked="true" data-mock="1">
-                <span class="mt-t"><b data-i18n="mock.t1">Отключить телеметрию</b><small data-i18n="mock.t1d">Службы диагностики и отчёты</small></span><span class="sw"></span>
-              </button>
-              <button class="mtrow" role="switch" aria-checked="true" data-mock="1">
-                <span class="mt-t"><b data-i18n="mock.t2">Приоритет игр</b><small data-i18n="mock.t2d">Короткие кванты с бустом активного окна 3:1</small></span><span class="sw"></span>
-              </button>
-              <button class="mtrow" role="switch" aria-checked="false" data-mock="pro">
-                <span class="mt-t"><b><span data-i18n="mock.t3">MSI-режим для видеокарты</span> <span class="chip pro">PRO</span></b><small data-i18n="mock.t3d">Ниже задержка прерываний</small></span><span class="sw"></span>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="mock-stats">
-          <div><b>180+</b><small data-i18n="mock.s1">твиков системы</small></div>
-          <div><b data-i18n="mock.s2n">1 клик</b><small data-i18n="mock.s2">откат изменений</small></div>
-          <div><b data-i18n="mock.s3n">Авто</b><small data-i18n="mock.s3">точка восстановления</small></div>
-          <div><b>0</b><small data-i18n="mock.s4">файлов игр затронуто</small></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    
+  </div></section>
 
 <!-- ============ MARQUEE ============ -->
 <div class="mq-sec" data-zone="mono">
@@ -1008,10 +1249,10 @@ html[lang="en"] .about-en{display:none}
   <div class="mq" data-i18n-aria="res.games" aria-label="Поддерживаемые игры">
     <div class="mq-track">
       <div class="mq-group">
-        <span>CS2</span><span>Dota 2</span><span>Fortnite</span><span>Valorant</span><span>Apex Legends</span><span>Rust</span><span>GTA V</span><span>Brawl Stars (LDPlayer)</span><span>Minecraft</span><span>Warzone</span>
+        <span>CS2</span><span>Dota 2</span><span>Fortnite</span><span>Valorant</span><span>Apex Legends</span><span>Rust</span><span>GTA V</span><span>PUBG</span><span>Minecraft</span><span>Warzone</span>
       </div>
       <div class="mq-group" aria-hidden="true">
-        <span>CS2</span><span>Dota 2</span><span>Fortnite</span><span>Valorant</span><span>Apex Legends</span><span>Rust</span><span>GTA V</span><span>Brawl Stars (LDPlayer)</span><span>Minecraft</span><span>Warzone</span>
+        <span>CS2</span><span>Dota 2</span><span>Fortnite</span><span>Valorant</span><span>Apex Legends</span><span>Rust</span><span>GTA V</span><span>PUBG</span><span>Minecraft</span><span>Warzone</span>
       </div>
     </div>
   </div>
@@ -1046,32 +1287,71 @@ html[lang="en"] .about-en{display:none}
         <span class="fps-delta">−31%</span>
       </div>
       <div class="fps-row">
-        <span class="fps-name" data-i18n="res.r3">ОЗУ · МБ</span>
+        <span class="fps-name" data-i18n="res.r3">ОЗУ, МБ</span>
         <div class="fps-bars">
           <div class="fps-line"><div class="fps-track"><div class="fps-fill before" style="--w:100%"></div></div><span class="fps-val" data-val="3646">3 646</span></div>
           <div class="fps-line la"><div class="fps-track"><div class="fps-fill after" style="--w:89%"></div></div><span class="fps-val" data-val="3244">3 244</span></div>
         </div>
         <span class="fps-delta" data-i18n="res.d3">−402 МБ</span>
       </div>
-      <div class="fps-row">
+      <div class="fps-row fps-row-fps">
         <span class="fps-name" data-i18n="res.r4">CS2 · FPS</span>
         <div class="fps-bars">
           <div class="fps-line"><div class="fps-track"><div class="fps-fill before" style="--w:98.3%"></div></div><span class="fps-val" data-val="283">283</span></div>
           <div class="fps-line la"><div class="fps-track"><div class="fps-fill after" style="--w:100%"></div></div><span class="fps-val" data-val="288">288</span></div>
         </div>
-        <span class="fps-delta">+1.5%</span>
+        <span class="fps-delta neutral">+1.5%</span>
+        <span class="fps-sub" data-i18n="res.r4.sub">1% low — в пределах погрешности</span>
       </div>
       <p class="fps-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
         <span data-i18n="res.note">Ryzen 5 5600 + GTX 1650, Windows 11 · метрики сняты через 3 минуты после загрузки · CS2: FPS Benchmark, Dust2, 1280×960, PresentMon, 3 прогона. Результат зависит от конфигурации.</span>
       </p>
-      <p class="fps-honest" data-i18n-html="res.honest"><b>Про FPS честно:</b> +1.5% в CS2 (283 → 288), 1% low — в пределах погрешности. Без обещаний +40%: VOID TWEAKS снижает фон и задержки системы, а не рисует лишние кадры. Методика открыта — повтори её сам.</p>
+      <p class="fps-honest" data-i18n-html="res.honest"><b>Про FPS честно:</b> +1.5% в CS2 — в пределах погрешности. VOID TWEAKS снижает фон и задержки системы, а не рисует лишние кадры.</p>
     </div>
 
     <div class="stats">
       <div class="stat glass" data-reveal style="--d:.05s"><span class="num grad" data-count="180" data-suffix="+">180+</span><small data-i18n="stat.1">твиков реестра и служб</small></div>
-      <div class="stat glass" data-reveal style="--d:.12s"><span class="num grad2" data-count="26" data-prefix="−" data-suffix="%">−26%</span><small data-i18n="stat.2">фоновых процессов</small></div>
-      <div class="stat glass" data-reveal style="--d:.19s"><span class="num gradl" data-count="402" data-prefix="−" data-suffix=" МБ" data-suffix-en=" MB">−402 МБ</span><small data-i18n="stat.3">ОЗУ после загрузки</small></div>
+      <div class="stat glass" data-reveal style="--d:.12s"><span class="num grad2" data-count="1" data-suffix=" клик" data-suffix-en=" click">1 клик</span><small data-i18n="stat.2">откат любого твика</small></div>
+      <div class="stat glass" data-reveal style="--d:.19s"><span class="num gradl" data-count="30" data-suffix="+">30+</span><small data-i18n="stat.3">инструментов очистки</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" data-zone="mono">
+  <div class="wrap">
+    <span class="kicker" data-reveal data-i18n="gal.kicker">Интерфейс</span>
+    <h2 data-reveal style="--d:.06s" data-i18n-html="gal.title">Реальный интерфейс, <span class="grad">без рендеров</span></h2>
+    <p class="sub" data-reveal style="--d:.12s" data-i18n="gal.sub">Скриншоты VOID TWEAKS: главная, оптимизация и инструменты. Нажмите на любой, чтобы увеличить.</p>
+    <div class="vt-shots">
+      <figure class="vt-shot glass vt-shot-wide" data-reveal data-shot-index="0"
+        data-cap-ru="shot.home" data-sub-ru="shot.home.sub"
+        data-cap-en="shot.home" data-sub-en="shot.home.sub">
+        <button class="vt-shot-btn" type="button" data-shot="0" data-i18n-aria="shot.home.aria" aria-label="Открыть скриншот: Главная">
+          <img src="shot-home-ru.jpg" data-src-ru="shot-home-ru.jpg" data-src-en="shot-home-en.jpg"
+               data-alt-ru="Главная VOID TWEAKS: состояние системы и быстрые действия" data-alt-en="VOID TWEAKS home: system status and quick actions" alt="Главная VOID TWEAKS: состояние системы и быстрые действия" width="2880" height="1680" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b data-i18n="shot.home">Скриншот</b><span data-i18n="shot.home.sub"></span></figcaption>
+      </figure>
+      <figure class="vt-shot glass" data-reveal data-shot-index="1"
+        data-cap-ru="shot.optimization" data-sub-ru="shot.optimization.sub"
+        data-cap-en="shot.optimization" data-sub-en="shot.optimization.sub">
+        <button class="vt-shot-btn" type="button" data-shot="1" data-i18n-aria="shot.optimization.aria" aria-label="Открыть скриншот: Оптимизация">
+          <img src="shot-optimization-ru.jpg" data-src-ru="shot-optimization-ru.jpg" data-src-en="shot-optimization-en.jpg"
+               data-alt-ru="Оптимизация VOID TWEAKS: список твиков с описанием, статусом и откатом" data-alt-en="VOID TWEAKS optimization: tweaks with descriptions, status and rollback" alt="Оптимизация VOID TWEAKS: список твиков с описанием, статусом и откатом" width="2880" height="1680" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b data-i18n="shot.optimization">Скриншот</b><span data-i18n="shot.optimization.sub"></span></figcaption>
+      </figure>
+      <figure class="vt-shot glass" data-reveal data-shot-index="2"
+        data-cap-ru="shot.tools" data-sub-ru="shot.tools.sub"
+        data-cap-en="shot.tools" data-sub-en="shot.tools.sub">
+        <button class="vt-shot-btn" type="button" data-shot="2" data-i18n-aria="shot.tools.aria" aria-label="Открыть скриншот: Инструменты">
+          <img src="shot-tools-ru.jpg" data-src-ru="shot-tools-ru.jpg" data-src-en="shot-tools-en.jpg"
+               data-alt-ru="Инструменты VOID TWEAKS: драйверы, игровые конфиги, BIOS и обслуживание" data-alt-en="VOID TWEAKS tools: drivers, game configs, BIOS and maintenance" alt="Инструменты VOID TWEAKS: драйверы, игровые конфиги, BIOS и обслуживание" width="2880" height="1680" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b data-i18n="shot.tools">Скриншот</b><span data-i18n="shot.tools.sub"></span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1087,7 +1367,7 @@ html[lang="en"] .about-en{display:none}
       <article class="bcard glass sp2 spot tilt" data-reveal>
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7c2.2 0 4.1.8 5.7 1.9M22 12s-3.5 7-10 7c-2.2 0-4.1-.8-5.7-1.9M3 3l18 18"/></svg></div>
         <h3 data-i18n="f1.t">Телеметрия — off</h3>
-        <p data-i18n="f1.d">Отключает сбор диагностики и фоновые отчёты. Любое изменение возвращается одной кнопкой.</p>
+        <p data-i18n="f1.d">Сбор диагностики и фоновые отчёты — выключены. Откат одной кнопкой.</p>
         <div class="offlist">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg><i data-i18n="f1.i1" style="font-style:normal">Сбор диагностики</i><b>OFF</b></span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg><i data-i18n="f1.i2" style="font-style:normal">Фоновые отчёты</i><b>OFF</b></span>
@@ -1097,43 +1377,43 @@ html[lang="en"] .about-en{display:none}
       <article class="bcard glass spot tilt" data-reveal style="--d:.06s">
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
         <h3 data-i18n="f2.t">MMCSS (авто)</h3>
-        <p data-i18n="f2.d">Подбирает профиль планировщика под игры и звук. Без ручной настройки.</p>
+        <p data-i18n="f2.d">Профиль планировщика под игры и звук. Без ручной настройки.</p>
         <div class="bviz"><span class="chip cy">MMCSS</span><span class="chip cy" data-i18n="f2.c1">Игры</span><span class="chip cy" data-i18n="f2.c2">Аудио</span></div>
       </article>
       <article class="bcard glass spot tilt" data-reveal style="--d:.12s">
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg></div>
         <h3 data-i18n="f3.t">Сетевой адаптер (авто)</h3>
-        <p data-i18n="f3.d">Настраивает сеть под ваш драйвер: меньше задержек и потерь. Исходные параметры сохраняются.</p>
+        <p data-i18n="f3.d">Сеть под ваш драйвер: меньше задержек и потерь.</p>
         <div class="bviz"><span class="chip" data-i18n="f3.c1">Авто</span><span class="chip" data-i18n="f3.c2">Пинг</span><span class="chip lm" data-i18n="f3.c3">Бэкап</span></div>
       </article>
       <article class="bcard glass spot tilt" data-reveal>
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4m-2-2v4m7-1h.01M18 10h.01M7 5h10a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5Z"/></svg></div>
         <h3 data-i18n="f4.t">Игровой режим</h3>
-        <p data-i18n="f4.d">Включает игровой режим и убирает лишние оверлеи и фоновую запись.</p>
+        <p data-i18n="f4.d">Game Mode без лишних оверлеев и фоновой записи.</p>
         <div class="bviz"><span class="chip">Game Mode</span><span class="chip" data-i18n="f4.c1">Оверлеи</span><span class="chip" data-i18n="f4.c2">Запись</span></div>
       </article>
       <article class="bcard glass spot tilt" data-reveal style="--d:.06s">
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/></svg></div>
         <h3 data-i18n="f5.t">GPU: NVIDIA и AMD</h3>
-        <p data-i18n="f5.d">Профили для NVIDIA и AMD: меньше задержек и стабильнее кадры. Только для вашей видеокарты.</p>
+        <p data-i18n="f5.d">Профили NVIDIA и AMD: меньше задержек, стабильнее кадры.</p>
         <div class="bviz"><span class="chip cy">NVIDIA</span><span class="chip cy">AMD</span><span class="chip cy" data-i18n="f5.c1">Авто</span></div>
       </article>
       <article class="bcard glass sp2 spot tilt" data-reveal style="--d:.12s">
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg></div>
         <h3 data-i18n="f6.t">Периферия без задержек</h3>
-        <p data-i18n="f6.d">Мышь и клавиатура без ускорения и лишних задержек. USB-энергосбережение отключается с резервной копией.</p>
+        <p data-i18n="f6.d">Мышь и клавиатура без ускорения. USB-энергосбережение — с бэкапом.</p>
         <div class="bviz"><span class="chip" data-i18n="f6.c1">Мышь 1:1</span><span class="chip">Raw Input</span><span class="chip lm" data-i18n="f6.c2">USB-бэкап</span></div>
       </article>
       <article class="bcard glass sp2 spot tilt" data-reveal>
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v6m4-6v6"/></svg></div>
         <h3 data-i18n="f7.t">Очистка: 30+ инструментов</h3>
-        <p data-i18n="f7.d">Временные файлы, кэши и логи. Игры, сохранения, пароли и настройки не затрагиваются.</p>
+        <p data-i18n="f7.d">Временные файлы, кэши и логи. Игры, сохранения и настройки не трогаем.</p>
         <div class="bviz"><span class="chip" data-i18n="f7.c1">Кэш</span><span class="chip" data-i18n="f7.c2">Логи</span><span class="chip" data-i18n="f7.c3">Безопасно</span></div>
       </article>
       <article class="bcard glass sp2 spot tilt" data-reveal style="--d:.06s">
         <div class="bicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3 data-i18n="f8.t">Приватность Windows 10/11</h3>
-        <p data-i18n="f8.d">Отключает Recall, Copilot и рекламные рекомендации. Доступ к камере, геолокации и файлам — под вашим контролем.</p>
+        <p data-i18n="f8.d">Recall, Copilot и реклама — off. Камера, геолокация и файлы под вашим контролем.</p>
         <div class="bviz"><span class="chip lm">Recall off</span><span class="chip lm">Copilot off</span><span class="chip" data-i18n="f8.c1">Реклама off</span></div>
       </article>
     </div>
@@ -1164,22 +1444,22 @@ html[lang="en"] .about-en{display:none}
       </div>
 
       <div class="plan plan-pro glass" data-reveal style="--d:.08s">
-        <span class="plan-badge" data-i18n="pr.badge">Выгодно</span>
+        <span class="plan-badge" id="proBadge">Выгодно</span>
         <p class="plan-name">PRO</p>
         <div class="ptabs" role="group" data-i18n-aria="pr.period" aria-label="Период PRO">
-          <button data-plan="0" aria-pressed="false" data-i18n="pr.tab1">Месяц</button>
-          <button data-plan="1" aria-pressed="false" data-i18n="pr.tab2">Полгода</button>
-          <button data-plan="2" aria-pressed="true" data-i18n="pr.tab3">Навсегда</button>
+          <button data-plan="0" aria-pressed="false"><span data-i18n="pr.tab1">Месяц</span><small data-i18n="pr.tab1p">99 ₽</small></button>
+          <button data-plan="1" aria-pressed="false"><span data-i18n="pr.tab2">Полгода</span><small data-i18n="pr.tab2p">299 ₽</small></button>
+          <button data-plan="2" aria-pressed="true"><span data-i18n="pr.tab3">Навсегда</span><small data-i18n="pr.tab3p">499 ₽</small></button>
         </div>
         <p class="plan-price"><span id="proPrice">499 ₽</span><span class="price-old" id="proOld" hidden>594 ₽</span></p>
         <p class="plan-per" id="proPer">без срока действия · будущие обновления</p>
         <p class="plan-save" id="proSave">&nbsp;</p>
         <ul>
-          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="pr.p0">Всё из FREE</span></li>
-          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="pr.p1">Управление прерываниями (MSI, IRQ)</span></li>
-          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="pr.p2">Разделы NVIDIA и AMD</span></li>
-          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="pr.p3">Скрытые твики</span></li>
-          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="pr.p4">Бета-версии и приоритетные обновления</span></li>
+          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr.p0">Всё из FREE</span></li>
+          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr.p1">Управление прерываниями (MSI, IRQ)</span></li>
+          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr.p2">Разделы NVIDIA и AMD</span></li>
+          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr.p3">Скрытые твики</span></li>
+          <li class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n="pr.p4">Бета-версии и приоритетные обновления</span></li>
         </ul>
         <a class="btn btn-p btn-lg magnetic" id="buyPro" href="account.html?buy=forever"><span data-i18n="pr.pro.cta">Купить PRO</span></a>
         <p class="plan-note" style="margin:12px 0 0;text-align:center" data-i18n="pr.pro.note">Покупка в профиле — ключ привязывается к аккаунту и ПК по HWID</p>
@@ -1188,6 +1468,7 @@ html[lang="en"] .about-en{display:none}
     </div>
 
     <div class="pay-row" data-reveal>
+      <span class="pay-lbl" data-i18n="pay.label">Оплата</span>
       <span class="chip" data-i18n="pay.yk">ЮKassa</span><span class="chip" data-i18n="pay.mir">МИР</span><span class="chip" data-i18n="pay.sbp">СБП</span><span class="chip">Visa · Mastercard</span>
     </div>
     <p class="fineprint" data-reveal>
@@ -1202,24 +1483,24 @@ html[lang="en"] .about-en{display:none}
 <!-- ============ CHANGELOG ============ -->
 <section id="changelog" data-zone="mono">
   <div class="wrap">
-    <span class="kicker" data-reveal>Changelog</span>
+    <span class="kicker" data-reveal data-i18n="cl.kicker">Обновления</span>
     <h2 data-reveal style="--d:.06s" data-i18n-html="cl.title">Что нового <span class="grad">в каждой версии</span></h2>
     <p class="sub" data-reveal style="--d:.12s" data-i18n="cl.sub">Полные списки изменений — в GitHub Releases. Здесь — главное из последнего релиза.</p>
 
     <div class="clog">
       <div class="centry latest" data-reveal>
-        <div class="chead"><span class="cver" data-ver>v1.0.6</span><span class="cdate" data-i18n="cl.d5">29 ноября 2026</span><span class="chip lm" data-i18n="cl.latest">текущая</span></div>
+        <div class="chead"><span class="cver" data-ver>v1.0.7</span><span class="cdate" data-i18n="cl.d5">31 декабря 2026</span><span class="chip lm" data-i18n="cl.latest">текущая</span></div>
         <ul class="citems">
-          <li><span class="ctag new" data-i18n="tag.new">новое</span><span data-i18n="cl.v6a">Вход через Google в приложении</span></li>
-          <li><span class="ctag new" data-i18n="tag.new">новое</span><span data-i18n="cl.v6b">Задержка: DPC/ISR в реальном времени</span></li>
-          <li><span class="ctag imp" data-i18n="tag.imp">улучшено</span><span data-i18n="cl.v6c">Проверка обновлений программ</span></li>
-          <li><span class="ctag imp" data-i18n="tag.imp">улучшено</span><span data-i18n="cl.v6d">Мастер NVIDIA и глубокая очистка</span></li>
-          <li><span class="ctag fix" data-i18n="tag.fix">фикс</span><span data-i18n="cl.v6e">Защита обновлений, Game Mode/RawMouse и исправление ярлыка</span></li>
+          <li><span class="ctag new" data-i18n="tag.new">Новое</span><span data-i18n="cl.v7a">Автоматическая установка драйвера NVIDIA</span></li>
+          <li><span class="ctag new" data-i18n="tag.new">Новое</span><span data-i18n="cl.v7b">Карточка Steam и настройка клиента</span></li>
+          <li><span class="ctag new" data-i18n="tag.new">Новое</span><span data-i18n="cl.v7c">USB LATENCY и новые твики</span></li>
+          <li><span class="ctag new" data-i18n="tag.new">Новое</span><span data-i18n="cl.v7d">Сетевой драйвер Realtek: NDIS / NetAdapterCx</span></li>
+          <li><span class="ctag imp" data-i18n="tag.imp">Улучшено</span><span data-i18n="cl.v7e">Обновлённый установщик и интерфейс</span></li>
         </ul>
       </div>
       <div class="centry" data-reveal>
         <div class="chead"><span class="cver" id="clPrevRange">v1.0.0 — v1.0.5</span><span class="cdate" data-i18n="cl.dold">июль — ноябрь 2026</span></div>
-        <p class="cdesc"><span data-i18n="cl.old">Ранние релизы: твики, мониторинг, автозагрузка, Game Configs и откат. Полные списки изменений —</span> <a href="https://github.com/voidtweaksapp/voidtweaks/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
+        <p class="cdesc" data-i18n="cl.old">Ранние релизы: твики, мониторинг, автозагрузка, Game Configs и откат.</p>
       </div>
     </div>
     <p style="margin-top:22px" data-reveal>
@@ -1234,7 +1515,7 @@ html[lang="en"] .about-en{display:none}
 <!-- ============ COMMUNITY ============ -->
 <section id="community" data-zone="mono">
   <div class="wrap">
-    <span class="kicker" data-reveal data-i18n="cm.kicker">Комьюнити</span>
+    <span class="kicker" data-reveal data-i18n="cm.kicker">Сообщество</span>
     <h2 data-reveal style="--d:.06s" data-i18n-html="cm.title">GitHub, релизы и <span class="grad">поддержка</span></h2>
     <p class="sub" data-reveal style="--d:.12s" data-i18n="cm.sub">Всё публично: баги — в Issues, идеи — в Discussions, установщик — только в Releases.</p>
     <div class="rev-grid">
@@ -1273,41 +1554,53 @@ html[lang="en"] .about-en{display:none}
     <span class="kicker" data-reveal>FAQ</span>
     <h2 data-reveal style="--d:.06s" data-i18n-html="fq.title">Частые <span class="grad">вопросы</span></h2>
     <div class="faq-list">
-      <div class="fitem glass" data-reveal>
+      <div class="faq-col">
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa1"><span data-i18n="fq.q1">Это безопасно для системы?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa1" role="region"><div><p data-i18n="fq.a1">Да. Твики применяются через официальные API Windows, а перед первым изменением создаётся точка восстановления. Откатить можно отдельный твик или всю сессию.</p></div></div>
       </div>
-      <div class="fitem glass" data-reveal>
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa2"><span data-i18n="fq.q2">Могут ли забанить в играх?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa2" role="region"><div><p data-i18n="fq.a2">Нет. VOID TWEAKS не трогает файлы игр, не внедряется в процессы и не меняет их память — только настройки системы и реестра. Античиты это не затрагивает.</p></div></div>
       </div>
-      <div class="fitem glass" data-reveal>
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa3"><span data-i18n="fq.q3">Антивирус или SmartScreen ругается — что делать?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa3" role="region"><div><p data-i18n="fq.a3">Установщик без платной цифровой подписи, поэтому SmartScreen предупреждает о нём, как о любой новой программе. Скачивайте только с этого сайта или GitHub Releases, сверьте SHA-256 из окна «Скачать», затем «Подробнее» → «Выполнить в любом случае». Отключать антивирус не нужно.</p></div></div>
       </div>
-      <div class="fitem glass" data-reveal>
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa4"><span data-i18n="fq.q4">Как откатить изменения?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa4" role="region"><div><p data-i18n="fq.a4">В приложении есть история изменений: любой твик откатывается в один клик, можно вернуть и всю сессию. Дополнительно перед первым применением создаётся точка восстановления Windows.</p></div></div>
       </div>
-      <div class="fitem glass" data-reveal>
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa5"><span data-i18n="fq.q5">Как оплатить PRO и получить ключ?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa5" role="region"><div><p data-i18n="fq.a5">Войдите в профиль на сайте, выберите тариф (99 ₽ за месяц, 299 ₽ за полгода или 499 ₽ навсегда — разово, без подписки) и оплатите через ЮKassa: карты, МИР, СБП. Ключ появится в кабинете сразу после оплаты — вставьте его в приложение. При активации ключ привязывается к ПК по HWID.</p></div></div>
       </div>
-      <div class="fitem glass" data-reveal>
+      </div>
+      <div class="faq-col">
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa8"><span data-i18n="fq.q8">Как активировать ключ?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa8" role="region"><div><p data-i18n-html="fq.a8">Скачайте установщик, войдите в профиль и скопируйте ключ из раздела «Ключи». В приложении откройте активацию, вставьте ключ — он привяжется к этому ПК по HWID. Пошагово: <a href='guide.html'>инструкция по активации</a>.</p></div></div>
       </div>
-      <div class="fitem glass" data-reveal>
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa6"><span data-i18n="fq.q6">Работает на Windows 11 24H2 / 25H2?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa6" role="region"><div><p data-i18n="fq.a6">Да. Поддерживаются Windows 10 и 11 x64, включая актуальные сборки 24H2 и 25H2: твики используют официальные API и проверяются на новых версиях. Если что-то пойдёт не так — откат в один клик.</p></div></div>
       </div>
-      <div class="fitem glass" data-reveal>
+        <div class="fitem glass" data-reveal>
         <button class="fq" aria-expanded="false" aria-controls="fa7"><span data-i18n="fq.q7">Обновления платные? Что с файлами игр?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="fa" id="fa7" role="region"><div><p data-i18n="fq.a7">Бесплатная версия обновляется бесплатно и работает без ограничений по времени. Ключ «Навсегда» включает все будущие PRO-обновления. Файлы игр приложение не трогает никогда — только системные настройки.</p></div></div>
       </div>
+        <div class="fitem glass" data-reveal>
+        <button class="fq" aria-expanded="false" aria-controls="fa9"><span data-i18n="fq.q9">Чем FREE отличается от PRO?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="fa" id="fa9" role="region"><div><p data-i18n="fq.a9">FREE — это 180+ твиков реестра и служб, мониторинг, автозагрузка, встроенные утилиты с Game Configs и откат: бесплатно, без ключа и регистрации. PRO открывает управление прерываниями (MSI, IRQ), разделы NVIDIA и AMD, скрытые твики, бета-версии и приоритетные обновления. Оплата разовая, без подписки.</p></div></div>
+      </div>
+        <div class="fitem glass" data-reveal>
+        <button class="fq" aria-expanded="false" aria-controls="fa10"><span data-i18n="fq.q10">Нужна ли регистрация и перенос ключа на другой ПК?</span><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="fa" id="fa10" role="region"><div><p data-i18n="fq.a10">Для FREE регистрация не нужна — он работает без ключа. Для PRO нужен профиль на сайте (вход через Google или по почте): ключ привязывается к аккаунту и ПК по HWID. Чтобы перенести ключ на другой ПК, напишите в поддержку: voidtweaksdev@gmail.com.</p></div></div>
+      </div>
+      </div>
     </div>
     <div class="faq-ask" data-reveal>
-      <span data-i18n="fq.ask">Не нашли ответ? Откройте issue на GitHub — ответим там.</span>
+      <span data-i18n="fq.ask">Остались вопросы?</span>
       <a class="btn btn-g" href="https://github.com/voidtweaksapp/voidtweaks/issues" target="_blank" rel="noopener"><span data-i18n="fq.askbtn">Задать вопрос на GitHub</span></a>
     </div>
   </div>
@@ -1325,14 +1618,13 @@ html[lang="en"] .about-en{display:none}
           VOID<b>TWEAKS</b>
         </a>
         <p data-i18n="ft.desc">Оптимизатор Windows 10/11 для геймеров. Написан на C#, распространяется бесплатно, PRO — разово и без подписки.</p>
-        <p class="ft-about-en" lang="en">VOIDTWEAKS is a Windows 10/11 optimization utility for gamers. It disables telemetry and unnecessary services, applies safe system tweaks, and reverts every change in one click. Sign-in is optional and only needed to manage a PRO license.</p>
       </div>
       <div class="ft-col">
         <h4 data-i18n="ft.product">Продукт</h4>
 
         <a href="#features" data-i18n="nav.features">Возможности</a>
         <a href="#pricing" data-i18n="nav.pricing">Тарифы</a>
-        <a href="#changelog">Changelog</a>
+        <a href="#changelog" data-i18n="ft.changelog">История изменений</a>
       </div>
       <div class="ft-col">
         <h4 data-i18n="ft.resources">Ресурсы</h4>
@@ -1369,12 +1661,12 @@ html[lang="en"] .about-en{display:none}
       <h3 id="dlTitle" data-i18n="dl.title">Скачать VOID TWEAKS</h3>
     </div>
     <div class="dlg-meta">
-      <span class="chip pro" style="font-size:11px" data-ver>v1.0.6</span>
+      <span class="chip pro" style="font-size:11px" data-ver>v1.0.7</span>
       <span class="chip cy">Windows 10 / 11 x64</span>
-      <span class="chip" id="dlSize">112 MB</span>
+      <span class="chip" id="dlSize">120 MB</span>
       <span class="chip lm" data-i18n="dl.free">Бесплатно</span>
     </div>
-    <a class="btn btn-p btn-lg magnetic" style="width:100%" id="dlDownload" href="https://github.com/voidtweaksapp/voidtweaks/releases/download/V1.0.6/VOIDTWEAKSInstaller.exe">
+    <a class="btn btn-p btn-lg magnetic" style="width:100%" id="dlDownload" href="https://github.com/voidtweaksapp/voidtweaks/releases/download/V1.0.7/VOIDTWEAKSInstaller.exe">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
       <span data-i18n="dl.btn">Скачать установщик</span>
     </a>
@@ -1386,7 +1678,7 @@ html[lang="en"] .about-en{display:none}
           <span id="shaCopyLabel" data-i18n="dl.copy">Копировать</span>
         </button>
       </div>
-      <p class="sha-val" id="shaVal">aa2915c69a413392387bdfa4ed3709ef3054a608e9b820579663317a61b013d9</p>
+      <p class="sha-val" id="shaVal">ae09e389dfa8c91383e828556a39ed3b96d1bbd6276d40817a86a5757a9883f2</p>
       <p class="ps-hint"><span data-i18n="dl.check">Проверка после скачивания — PowerShell:</span><code>Get-FileHash .\VOIDTWEAKSInstaller.exe -Algorithm SHA256</code></p>
     </div>
     <div class="smartscreen">
@@ -1419,8 +1711,8 @@ html[lang="en"] .about-en{display:none}
     <div class="acct-head">
       <span class="logo-v"><img src="logo-112.png" alt=""></span>
       <div>
-        <h3 id="acctTitle">Вход в аккаунт</h3>
-        <p id="acctSub">Ключи привязаны к аккаунту и ПК по HWID.</p>
+        <h3 id="acctTitle" data-i18n="acct.title">Вход в аккаунт</h3>
+        <p id="acctSub" data-i18n="acct.sub">Ключи привязаны к аккаунту и ПК по HWID.</p>
       </div>
     </div>
 
@@ -1442,7 +1734,7 @@ html[lang="en"] .about-en{display:none}
 
       <form class="acct-form" id="acctLoginForm" autocomplete="on">
         <div class="acct-field">
-          <label for="acctLoginEmail" data-i18n="acct.email">Email</label>
+          <label for="acctLoginEmail" data-i18n="acct.email">Почта</label>
           <input id="acctLoginEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@voidtweaks.app" required data-i18n-ph="acct.emailPh">
         </div>
         <div class="acct-field acct-pass">
@@ -1457,7 +1749,7 @@ html[lang="en"] .about-en{display:none}
 
       <form class="acct-form" id="acctRegForm" autocomplete="on" hidden>
         <div class="acct-field">
-          <label for="acctRegEmail" data-i18n="acct.email">Email</label>
+          <label for="acctRegEmail" data-i18n="acct.email">Почта</label>
           <input id="acctRegEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@voidtweaks.app" required data-i18n-ph="acct.emailPh">
         </div>
         <div class="acct-field acct-pass">
@@ -1517,8 +1809,8 @@ html[lang="en"] .about-en{display:none}
     <div class="ord-icon spin" id="ordIcon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>
     </div>
-    <h3 class="ord-title" id="ordTitle">Проверяем оплату…</h3>
-    <p class="ord-sub" id="ordSub">Обычно это занимает несколько секунд. Не закрывайте страницу.</p>
+    <h3 class="ord-title" id="ordTitle" data-i18n="ord.title">Проверяем оплату…</h3>
+    <p class="ord-sub" id="ordSub" data-i18n="ord.sub">Обычно это занимает несколько секунд. Не закрывайте страницу.</p>
     <div id="ordKeyWrap" hidden>
       <div class="ord-keybox">
         <span data-i18n="ord.key">Ваш ключ</span>
@@ -1549,7 +1841,7 @@ html[lang="en"] .about-en{display:none}
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var fine=window.matchMedia('(pointer: fine)').matches;
 var reduced=false; /* animations stay on even if the OS asks for reduced motion */
-var SHA='aa2915c69a413392387bdfa4ed3709ef3054a608e9b820579663317a61b013d9';
+var SHA='ae09e389dfa8c91383e828556a39ed3b96d1bbd6276d40817a86a5757a9883f2';
 
 /* ================= i18n ================= */
 var D={
@@ -1557,8 +1849,8 @@ var D={
 "seo.title":["VOIDTWEAKS — твикер для Windows","VOIDTWEAKS — Windows tweaker"],
 "seo.desc":["Твикер для Windows: оптимизация системы и тонкая настройка.","Windows tweaker: system optimization and fine-tuning."],
 "nav.features":["Возможности","Features"],"nav.how":["Как это работает","How it works"],"nav.pricing":["Тарифы","Pricing"],"nav.faq":["FAQ","FAQ"],"nav.profile":["Профиль","Profile"],"nav.signin":["Войти","Sign in"],"nav.download":["Скачать","Download"],
-"nav.menu":["Меню","Menu"],"nav.github":["GitHub репозиторий","GitHub repository"],"nav.lang":["Переключить на английский","Switch to Russian"],"nav.main":["Основная навигация","Main navigation"],"res.games":["Поддерживаемые игры","Supported games"],"pr.period":["Период PRO","PRO period"],
-"hero.badge":["версия 1.0.6","version 1.0.6"],
+"nav.menu":["Меню","Menu"],"nav.github":["GitHub репозиторий","GitHub repository"],"nav.lang":["Язык интерфейса","Interface language"],"nav.main":["Основная навигация","Main navigation"],"res.games":["Поддерживаемые игры","Supported games"],"pr.period":["Период PRO","PRO period"],
+"hero.badge":["версия 1.0.7","version 1.0.7"],
 "hero.title":["Чистая Windows.<br><span class='grad'>Больше FPS.</span><br>Меньше <span class='grad2'>задержек.</span>","Clean Windows.<br><span class='grad'>More FPS.</span><br>Less <span class='grad2'>latency.</span>"],
 "hero.sub":["VOID TWEAKS отключает телеметрию и лишние службы, настраивает систему под игры и откатывает любое изменение в один клик.","VOID TWEAKS disables telemetry and bloat services, tunes your system for gaming and rolls back any change in one click."],
 "hero.cta1":["Скачать бесплатно","Download free"],"hero.cta2":["Тарифы","Pricing"],
@@ -1576,45 +1868,45 @@ var D={
 "res.kicker":["Честный замер","Honest numbers"],"res.title":["Без магии. <span class='gradl'>Просто цифры.</span>","No magic. <span class='gradl'>Just numbers.</span>"],
 "res.sub":["Один и тот же ПК: обычная Windows 11 против Windows 11 после VOID TWEAKS. Замеры с открытой методикой, а не обещания.","The same PC: stock Windows 11 vs Windows 11 after VOID TWEAKS. Open methodology, not promises."],
 "res.before":["До","Before"],"res.after":["После VOID TWEAKS","After VOID TWEAKS"],
-"res.r1":["Процессы","Processes"],"res.r2":["Службы","Services"],"res.r3":["ОЗУ · МБ","RAM · MB"],"res.r4":["CS2 · FPS","CS2 · FPS"],"res.d3":["−402 МБ","−402 MB"],
+"res.r1":["Процессы","Processes"],"res.r2":["Службы","Services"],"res.r3":["ОЗУ, МБ","RAM, MB"],"res.r4":["CS2 · FPS","CS2 · FPS"],"res.d3":["−402 МБ","−402 MB"],
 "res.note":["Ryzen 5 5600 + GTX 1650, Windows 11 · метрики сняты через 3 минуты после загрузки · CS2: FPS Benchmark, Dust2, 1280×960, PresentMon, 3 прогона. Результат зависит от конфигурации.","Ryzen 5 5600 + GTX 1650, Windows 11 · metrics taken 3 minutes after boot · CS2: FPS Benchmark, Dust2, 1280×960, PresentMon, 3 runs. Results depend on your hardware."],
-"res.honest":["<b>Про FPS честно:</b> +1.5% в CS2 (283 → 288), 1% low — в пределах погрешности. Без обещаний +40%: VOID TWEAKS снижает фон и задержки системы, а не рисует лишние кадры. Методика открыта — повтори её сам.","<b>Honest about FPS:</b> +1.5% in CS2 (283 → 288), 1% lows within margin of error. No +40% promises: VOID TWEAKS reduces background load and system latency, it doesn't draw extra frames. The methodology is open — repeat it yourself."],
-"stat.1":["твиков реестра и служб","registry & service tweaks"],"stat.2":["фоновых процессов","background processes"],"stat.3":["ОЗУ после загрузки","RAM after boot"],
+"res.honest":["<b>Про FPS честно:</b> +1.5% в CS2 — в пределах погрешности. VOID TWEAKS снижает фон и задержки системы, а не рисует лишние кадры.","<b>Honest about FPS:</b> +1.5% in CS2 is within margin of error. VOID TWEAKS reduces background load and system latency; it doesn't draw extra frames."],
+"stat.1":["твиков реестра и служб","registry & service tweaks"],"stat.2":["откат любого твика","to undo any tweak"],"stat.3":["инструментов очистки","cleanup tools"],
 "feat.kicker":["Возможности","Features"],
 "feat.title":["Всё нужное — <span class='grad'>в одном окне</span>","Everything you need — <span class='grad'>in one window</span>"],
 "feat.sub":["Реальные твики из каталога приложения: описание, проверка состояния и откат. Ничего выдуманного.","Real tweaks from the app catalog: a description, a state check and a rollback. Nothing made up."],
 "f1.t":["Телеметрия — off","Telemetry — off"],
-"f1.d":["Отключает сбор диагностики и фоновые отчёты. Любое изменение возвращается одной кнопкой.","Turns off diagnostic collection and background reports. Any change can be reverted in one click."],
+"f1.d":["Сбор диагностики и фоновые отчёты — выключены. Откат одной кнопкой.","Diagnostic collection and background reports off. One-click rollback."],
 "f1.i1":["Сбор диагностики","Diagnostic collection"],
 "f1.i2":["Фоновые отчёты","Background reports"],
 "f1.i3":["Отправка данных","Data upload"],
 "f2.t":["MMCSS (авто)","MMCSS (auto)"],
-"f2.d":["Подбирает профиль планировщика под игры и звук. Без ручной настройки.","Picks a scheduler profile for games and audio. No manual tuning."],
+"f2.d":["Профиль планировщика под игры и звук. Без ручной настройки.","Scheduler profile for games and audio. No manual tuning."],
 "f2.c1":["Игры","Games"],
 "f2.c2":["Аудио","Audio"],
 "f3.t":["Сетевой адаптер (авто)","Network adapter (auto)"],
-"f3.d":["Настраивает сеть под ваш драйвер: меньше задержек и потерь. Исходные параметры сохраняются.","Tunes the network for your driver: lower latency and fewer drops. Original settings are saved."],
+"f3.d":["Сеть под ваш драйвер: меньше задержек и потерь.","Network tuned for your driver: lower latency, fewer drops."],
 "f3.c1":["Авто","Auto"],
 "f3.c2":["Пинг","Ping"],
 "f3.c3":["Бэкап","Backup"],
 "f4.t":["Игровой режим","Gaming mode"],
-"f4.d":["Включает игровой режим и убирает лишние оверлеи и фоновую запись.","Turns on Game Mode and removes extra overlays and background recording."],
+"f4.d":["Game Mode без лишних оверлеев и фоновой записи.","Game Mode on. Extra overlays and background recording off."],
 "f4.c1":["Оверлеи","Overlays"],
 "f4.c2":["Запись","Recording"],
 "f5.t":["GPU: NVIDIA и AMD","GPU: NVIDIA & AMD"],
-"f5.d":["Профили для NVIDIA и AMD: меньше задержек и стабильнее кадры. Только для вашей видеокарты.","Profiles for NVIDIA and AMD: lower latency and steadier frames. Only for your GPU."],
+"f5.d":["Профили NVIDIA и AMD: меньше задержек, стабильнее кадры.","NVIDIA & AMD profiles: lower latency and steadier frames."],
 "f5.c1":["Авто","Auto"],
 "f6.t":["Периферия без задержек","Lag-free peripherals"],
-"f6.d":["Мышь и клавиатура без ускорения и лишних задержек. USB-энергосбережение отключается с резервной копией.","Mouse and keyboard without acceleration or extra latency. USB power saving is disabled with a backup."],
+"f6.d":["Мышь и клавиатура без ускорения. USB-энергосбережение — с бэкапом.","Mouse and keyboard without acceleration. USB power saving off, with backup."],
 "f6.c1":["Мышь 1:1","Mouse 1:1"],
 "f6.c2":["USB-бэкап","USB backup"],
 "f7.t":["Очистка: 30+ инструментов","Cleanup: 30+ tools"],
-"f7.d":["Временные файлы, кэши и логи. Игры, сохранения, пароли и настройки не затрагиваются.","Temp files, caches and logs. Games, saves, passwords and settings are untouched."],
+"f7.d":["Временные файлы, кэши и логи. Игры, сохранения и настройки не трогаем.","Temp files, caches and logs. Games, saves and settings untouched."],
 "f7.c1":["Кэш","Cache"],
 "f7.c2":["Логи","Logs"],
 "f7.c3":["Безопасно","Safe"],
 "f8.t":["Приватность Windows 10/11","Windows 10/11 privacy"],
-"f8.d":["Отключает Recall, Copilot и рекламные рекомендации. Доступ к камере, геолокации и файлам — под вашим контролем.","Turns off Recall, Copilot and ad recommendations. Camera, location and file access stay under your control."],
+"f8.d":["Recall, Copilot и реклама — off. Камера, геолокация и файлы под вашим контролем.","Recall, Copilot and ads off. Camera, location and files under your control."],
 "f8.c1":["Реклама off","Ads off"],
 "pr.kicker":["Тарифы","Pricing"],"pr.title":["Начните бесплатно. <span class='grad'>PRO — от 99 ₽</span>","Start free. <span class='grad'>PRO from 99 ₽</span>"],
 "pr.sub":["Разовая оплата без автопродления и подписок. Ключ сразу после оплаты — в личном кабинете.","One-time payment, no auto-renewal or subscriptions. The key appears in your account right after payment."],
@@ -1623,7 +1915,7 @@ var D={
 "pr.fd1":["Безопасные настройки Windows","Safe Windows tweaks"],"pr.fd2":["Показатели в реальном времени","Real-time monitoring"],"pr.fd3":["Управление программами при старте","Manage startup apps"],"pr.fd4":["Готовые профили для игр","Ready-made game profiles"],"pr.fd5":["Изменения откатываются в один клик","Changes roll back in one click"],
 "pr.badge":["Выгодно","Best value"],"pr.tab1":["Месяц","Month"],"pr.tab2":["Полгода","6 months"],"pr.tab3":["Навсегда","Lifetime"],
 "pr.per0":["за 30 дней · все PRO-модули","for 30 days · all PRO modules"],"pr.per1":["за 180 дней · ≈ 50 ₽ в месяц","for 180 days · ≈ 50 ₽/month"],"pr.per2":["без срока действия · будущие обновления","no expiration · future updates"],
-"pr.save1":["−50% · выгода 295 ₽","−50% · save 295 ₽"],"pr.save2":["Дешевле, чем полгода помесячно","Cheaper than 6 monthly payments"],
+"pr.save1":["выгода 295 ₽","save 295 ₽"],"pr.save2":["Выгоднее, чем 6 месяцев по 99 ₽","Cheaper than 6 months at 99 ₽/mo"],
 "pr.p0":["Всё из FREE","Everything in FREE"],"pr.p1":["Управление прерываниями (MSI, IRQ)","Interrupt management (MSI, IRQ)"],"pr.p2":["Разделы NVIDIA и AMD","NVIDIA & AMD sections"],"pr.p3":["Скрытые твики","Hidden tweaks"],"pr.p4":["Бета-версии и приоритетные обновления","Beta builds & priority updates"],
 "pr.pro.cta":["Купить PRO","Buy PRO"],"pr.pro.note":["Покупка в профиле — ключ привязывается к аккаунту и ПК по HWID","Purchase in your profile — the key binds to your account and PC via HWID"],"pr.guide":["Как активировать ключ","How to activate a key"],
 "pr.cmp":["Что входит в FREE и PRO","What's in FREE and PRO"],"pr.th.feature":["Возможность","Feature"],
@@ -1633,14 +1925,14 @@ var D={
 "cl.sub":["Полные списки изменений — в GitHub Releases. Здесь — главное из последнего релиза.","Full changelogs live in GitHub Releases. Here are the highlights of the latest one."],
 "cl.latest":["текущая","current"],"cl.all":["Все версии на GitHub","All versions on GitHub"],
 "tag.new":["новое","new"],"tag.imp":["улучшено","improved"],"tag.fix":["фикс","fix"],
-"cl.d5":["29 ноября 2026","November 29, 2026"],"cl.dold":["июль — ноябрь 2026","July - November 2026"],
+"cl.d5":["31 декабря 2026","December 31, 2026"],"cl.dold":["июль — ноябрь 2026","July - November 2026"],
 "cl.v6a":["Вход через Google в приложении","Google sign-in in the app"],
 "cl.v6b":["Задержка: DPC/ISR в реальном времени","Latency: real-time DPC/ISR"],
 "cl.v6c":["Проверка обновлений программ","Program update checks"],
 "cl.v6d":["Мастер NVIDIA и глубокая очистка","NVIDIA setup and deep clean"],
 "cl.v6e":["Защита обновлений, Game Mode/RawMouse и исправление ярлыка","Update security, Game Mode/RawMouse and installer shortcut fixes"],
-"cl.old":["Ранние релизы: твики, мониторинг, автозагрузка, Game Configs и откат. Полные списки изменений —","Early releases: tweaks, monitoring, startup manager, Game Configs and rollback. Full changelogs —"],
-"cm.kicker":["Комьюнити","Community"],"cm.title":["GitHub, релизы и <span class='grad'>поддержка</span>","GitHub, releases & <span class='grad'>support</span>"],
+"cl.old":["Ранние релизы: твики, мониторинг, автозагрузка, Game Configs и откат.","Early releases: tweaks, monitoring, startup manager, Game Configs and rollback."],
+"cm.kicker":["Сообщество","Community"],"cm.title":["GitHub, релизы и <span class='grad'>поддержка</span>","GitHub, releases & <span class='grad'>support</span>"],
 "cm.sub":["Всё публично: баги — в Issues, идеи — в Discussions, установщик — только в Releases.","Public by design: bugs go to Issues, ideas to Discussions, the installer lives in Releases only."],
 "cm1.d":["Нашли баг? Приложите версию VOID TWEAKS, версию Windows, конфигурацию ПК и шаги до проблемы. Вопросы и идеи — в Discussions.","Found a bug? Include your VOID TWEAKS version, Windows version, PC specs and steps to reproduce. Questions and ideas go to Discussions."],"cm1.btn":["Открыть Issues","Open Issues"],
 "cm2.d":["Все версии и полные changelog. Единственный официальный источник установщика — сверяйте SHA-256 после скачивания.","All versions and full changelogs. The only official installer source — verify the SHA-256 after download."],"cm2.btn":["Открыть Releases","Open Releases"],
@@ -1663,14 +1955,14 @@ var D={
 "fq.a7":["Бесплатная версия обновляется бесплатно и работает без ограничений по времени. Ключ «Навсегда» включает все будущие PRO-обновления. Файлы игр приложение не трогает никогда — только системные настройки.","The free version gets free updates and works with no time limits. The Lifetime key includes all future PRO updates. The app never touches game files — system settings only."],
 "fq.q8":["Как активировать ключ?","How do I activate the key?"],
 "fq.a8":["Скачайте установщик, войдите в профиль и скопируйте ключ из раздела «Ключи». В приложении откройте активацию, вставьте ключ — он привяжется к этому ПК по HWID. Пошагово: <a href='guide.html'>инструкция по активации</a>.","Download the installer, sign in and copy the key from the Keys section. Open activation in the app and paste the key — it binds to this PC via HWID. Step by step: <a href='guide.html'>activation guide</a>."],
-"fq.ask":["Не нашли ответ? Откройте issue на GitHub — ответим там.","No answer? Open an issue on GitHub — we'll reply there."],"fq.askbtn":["Задать вопрос на GitHub","Ask on GitHub"],
+"fq.ask":["Остались вопросы?","Still have questions?"],"fq.askbtn":["Задать вопрос на GitHub","Ask on GitHub"],
 "rq.kicker":["Системные требования","System requirements"],"rq.title":["Запустится <span class='gradl'>почти на всём</span>","Runs on <span class='gradl'>almost anything</span>"],
 "rq.min":["Минимальные","Minimum"],"rq.rec":["Рекомендуемые","Recommended"],
 "rq.os":["Система","OS"],"rq.cpu":["Процессор","CPU"],"rq.ram":["Память","Memory"],"rq.disk":["Диск","Storage"],
 "rq.min.os":["Windows 10 x64 (1909+)","Windows 10 x64 (1909+)"],"rq.min.cpu":["2 ядра · 2 ГГц","2 cores · 2 GHz"],"rq.min.ram":["4 ГБ ОЗУ","4 GB RAM"],"rq.min.disk":["250 МБ свободно","250 MB free"],
 "rq.rec.os":["Windows 11 23H2+ x64","Windows 11 23H2+ x64"],"rq.rec.cpu":["4 ядра · 3 ГГц и выше","4 cores · 3 GHz+"],"rq.rec.ram":["8 ГБ ОЗУ и больше","8 GB RAM or more"],"rq.rec.disk":["500 МБ · SSD","500 MB · SSD"],
 "rq.note":[".NET 10 и драйвер PawnIO устанавливаются автоматически. Для применения твиков нужны права администратора; для мониторинга — нет.",".NET 10 and the PawnIO driver are installed automatically. Admin rights are required to apply tweaks; monitoring works without them."],
-"rq.cta":["Скачать v1.0.6 · 112 МБ","Download v1.0.6 · 112 MB"],
+"rq.cta":["Скачать v1.0.7 · 120 МБ","Download v1.0.7 · 120 MB"],
 "ft.desc":["Оптимизатор Windows 10/11 для геймеров. Написан на C#, распространяется бесплатно, PRO — разово и без подписки.","A Windows 10/11 optimizer for gamers. Written in C#, distributed free; PRO is one-time, no subscription."],
 "ft.product":["Продукт","Product"],"ft.resources":["Ресурсы","Resources"],"ft.legal":["Документы","Legal"],
 "ft.download":["Скачать","Download"],"ft.issue":["Задать вопрос","Ask a question"],"ft.privacy":["Политика конфиденциальности","Privacy policy"],"ft.offer":["Публичная оферта","Terms of sale"],"ft.refund":["Возврат и отмена","Refunds & cancellation"],"ft.guide":["Как активировать ключ","How to activate a key"],"ft.telemetry":["Отключить телеметрию","Disable telemetry"],"ft.fps":["Поднять FPS в CS2","Boost FPS in CS2"],
@@ -1681,10 +1973,16 @@ var D={
 "dl.smart":["<b>SmartScreen может предупредить</b> — установщик без платной подписи. Нажмите «Подробнее» → «Выполнить в любом случае». Отключать антивирус не нужно; сверьте SHA-256 выше.","<b>SmartScreen may warn you</b> — the installer has no paid signature. Click “More info” → “Run anyway”. No need to disable your antivirus; verify the SHA-256 above."],
 "dl.r1":[".NET 10 и драйвер PawnIO ставятся автоматически",".NET 10 and PawnIO driver install automatically"],"dl.r2":["~250 МБ на системном диске · права администратора","~250 MB on the system drive · admin rights"],"dl.r3":["Единственный источник — GitHub Releases","The only source is GitHub Releases"],
 "dl.releases":["Все версии на GitHub Releases","All versions on GitHub Releases"],"dl.shaToast":["SHA-256 скопирован в буфер обмена","SHA-256 copied to clipboard"],"dl.copyFail":["Не удалось скопировать — выделите текст вручную","Copy failed — select the text manually"],
-"ts.lang":["Язык: Русский","Language: English"]
+"ts.lang":["Язык: Русский","Language: English"],
+"cl.v7a":["Автоматическая установка драйвера NVIDIA","Automatic NVIDIA driver installation"],
+"cl.v7b":["Карточка Steam и настройка клиента","Steam card and client tuning"],
+"cl.v7c":["USB LATENCY и новые твики","USB LATENCY and new tweaks"],
+"cl.v7d":["Сетевой драйвер Realtek: NDIS / NetAdapterCx","Realtek network driver: NDIS / NetAdapterCx"],
+"cl.v7e":["Обновлённый установщик и интерфейс","Redesigned installer and interface"]
 };
 var lang='ru';
 try{lang=localStorage.getItem('vt-lang')==='en'?'en':'ru'}catch(e){}
+Object.assign(D,window.__VT_DEMO_I18N||{});
 function t(k){var e=D[k];return e?e[lang==='ru'?0:1]:k}
 function fmt(n){return n.toLocaleString(lang==='ru'?'ru-RU':'en-US')}
 
@@ -1789,8 +2087,7 @@ function stepNet(now,dt){
   }
   drawNet();
 }
-sizeCanvas();drawNet();
-tasks.add(stepNet);
+/* legacy 2D constellation removed in demo (WebGL background replaces it) */
 
 /* ================= scroll UI / parallax ================= */
 var nav=$('#nav'),prog=$('#progress'),aurora=$('#aurora'),grid=$('#grid3d');
@@ -1845,7 +2142,7 @@ var revealIO=new IntersectionObserver(function(es){
 },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('[data-reveal]').forEach(function(el){revealIO.observe(el)});
 
-var navMap={features:'features',pricing:'pricing',faq:'faq'};
+var navMap={gallery:'gallery',features:'features',pricing:'pricing',faq:'faq'};
 var zoneIO=new IntersectionObserver(function(es){
   es.forEach(function(en){
     if(en.isIntersecting){
@@ -1887,67 +2184,19 @@ var fpsIO=new IntersectionObserver(function(es){
 },{threshold:.4});
 $$('.fps-row').forEach(function(r){fpsIO.observe(r)});
 
-/* ================= mockup live metrics ================= */
-var mCpu=$('#mCpu'),mGpu=$('#mGpu'),mRam=$('#mRam'),mPing=$('#mPing');
-var spark=$('#spark'),sctx=spark.getContext('2d');
-var hist=[9,12,8,14,10,7,11,9,13,8,10,12,9,7,10,14,11,9,8,12,10,9,11,13,9,10,8,9];
-var cur={cpu:9,gpu:3,ram:5.1,ping:14},acc=0;
-function sizeSpark(){
-  var dpr=Math.min(2,window.devicePixelRatio||1),w=spark.clientWidth||280,h=38;
-  spark.width=Math.round(w*dpr);spark.height=Math.round(h*dpr);
-  sctx.setTransform(dpr,0,0,dpr,0,0);drawSpark();
-}
-function drawSpark(){
-  var w=spark.clientWidth||280,h=38;sctx.clearRect(0,0,w,h);
-  var max=40,n=hist.length,step=w/(n-1);
-  var grad=sctx.createLinearGradient(0,0,w,0);
-  grad.addColorStop(0,'#6b6b6b');grad.addColorStop(.7,'#a3a3a3');grad.addColorStop(1,'#ffffff');
-  sctx.beginPath();
-  for(var i=0;i<n;i++){var x=i*step,y=h-4-(hist[i]/max)*(h-9);i?sctx.lineTo(x,y):sctx.moveTo(x,y)}
-  sctx.strokeStyle=grad;sctx.lineWidth=1.8;sctx.lineJoin='round';sctx.stroke();
-  sctx.lineTo(w,h);sctx.lineTo(0,h);sctx.closePath();
-  var fg=sctx.createLinearGradient(0,0,0,h);
-  fg.addColorStop(0,'rgba(255,255,255,.12)');fg.addColorStop(1,'rgba(255,255,255,0)');
-  sctx.fillStyle=fg;sctx.fill();
-}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function updateMetrics(){
-  var from={cpu:cur.cpu,gpu:cur.gpu,ram:cur.ram,ping:cur.ping};
-  var to={
-    cpu:clamp(cur.cpu+(Math.random()*14-7),4,38),
-    gpu:clamp(cur.gpu+(Math.random()*8-4),1,22),
-    ram:clamp(cur.ram+(Math.random()*.6-.3),4.6,6.4),
-    ping:clamp(cur.ping+(Math.random()*8-4),9,28)
-  };
-  hist.push(to.cpu);if(hist.length>28)hist.shift();
-  tween(650,function(p){
-    cur.cpu=from.cpu+(to.cpu-from.cpu)*p;cur.gpu=from.gpu+(to.gpu-from.gpu)*p;
-    cur.ram=from.ram+(to.ram-from.ram)*p;cur.ping=from.ping+(to.ping-from.ping)*p;
-    mCpu.textContent=Math.round(cur.cpu)+'%';mGpu.textContent=Math.round(cur.gpu)+'%';
-    mRam.textContent=cur.ram.toFixed(1)+' GB';mPing.textContent=Math.round(cur.ping)+' ms';
-  },function(){cur=to;drawSpark()});
-}
-sizeSpark();
-var sparkVisible=true;
-if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){sparkVisible=es[0].isIntersecting},{threshold:0}).observe(spark);
-}
-tasks.add(function(now,dt){acc+=dt;if(acc>=1700){acc=0;if(!reduced&&sparkVisible)updateMetrics()}});
-$$('.mtrow').forEach(function(row){
-  row.addEventListener('click',function(){
-    if(row.dataset.mock==='pro'){toast('info',t('mock.proToast'));return}
-    row.setAttribute('aria-checked',row.getAttribute('aria-checked')==='true'?'false':'true');
-  });
-});
+/* mockup live metrics removed */
+function sizeSpark(){}
 
 /* ================= pricing ================= */
-var plan=2,PLANS=[{price:'99 ₽'},{price:'299 ₽',old:'594 ₽'},{price:'499 ₽'}];
+var plan=2,PLANS=[{price:'99 ₽'},{price:'299 ₽',old:'594 ₽'},{price:'499 ₽',old:'594 ₽'}];
 function updPricing(){
   $('#proPrice').textContent=PLANS[plan].price;
   var old=$('#proOld');
   if(PLANS[plan].old){old.hidden=false;old.textContent=PLANS[plan].old}else{old.hidden=true}
   $('#proPer').textContent=t('pr.per'+plan);
   $('#proSave').innerHTML=plan===1?t('pr.save1'):plan===2?t('pr.save2'):'&nbsp;';
+  var pb=$('#proBadge');
+  if(pb){var bk=['','pr.badge1','pr.badge'][plan];if(bk){pb.hidden=false;pb.textContent=t(bk)}else{pb.hidden=true}}
   $$('.ptabs button').forEach(function(b){b.setAttribute('aria-pressed',parseInt(b.dataset.plan,10)===plan?'true':'false')});
   var buy=$('#buyPro');if(buy)buy.href='account.html?buy='+['month','half','forever'][plan];
 }
@@ -2030,17 +2279,19 @@ function setLang(l){
   $$('[data-eye]').forEach(function(el){el.setAttribute('aria-label',t(el.getAttribute('aria-pressed')==='true'?'acct.hidePass':'acct.showPass'))});
   document.title=t('seo.title');
   var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',t('seo.desc'));
-  $('#langBtn').textContent=l==='ru'?'EN':'RU';
+  $$('#langSeg [data-lang]').forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   $$('[data-count]').forEach(function(el){
     var suf=lang==='en'&&el.dataset.suffixEn?el.dataset.suffixEn:(el.dataset.suffix||'');
     if(el.dataset.done)renderCount(el,parseFloat(el.dataset.count));
     else el.textContent=(el.dataset.prefix||'')+el.dataset.count+suf;
   });
-  $$('.fps-val').forEach(function(v){if(v.closest('.fps-row').classList.contains('go'))v.textContent=fmt(parseInt(v.dataset.val,10))});
+  $$('.fps-val').forEach(function(v){v.textContent=fmt(parseInt(v.dataset.val,10))});
+  if(window.updateShotLang)window.updateShotLang(l);
   updPricing();
 }
-$('#langBtn').addEventListener('click',function(){
-  setLang(lang==='ru'?'en':'ru');
+$('#langSeg').addEventListener('click',function(e){
+  var b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===lang)return;
+  setLang(b.dataset.lang);
   toast('info',t('ts.lang'));
 });
 
@@ -2068,7 +2319,7 @@ var paySession=null,payPendingPlan='',payOrderToken='',payPollTimer=0,payAcctOpe
 
 Object.assign(D,{
   "acct.login":["Войти","Sign in"],"acct.register":["Создать аккаунт","Create account"],
-  "acct.email":["Email","Email"],"acct.password":["Пароль","Password"],"acct.password2":["Повторите пароль","Repeat password"],
+  "acct.email":["Почта","Email"],"acct.password":["Пароль","Password"],"acct.password2":["Повторите пароль","Repeat password"],
   "acct.google":["Продолжить с Google","Continue with Google"],
   "acct.or":["или по почте","or use email"],
   "acct.oauthWait":["Переходим к входу…","Redirecting…"],
@@ -2611,7 +2862,7 @@ async function payLogout(){
   if(s&&s.access_token){
     try{await payFetch(PAY_SB+'/auth/v1/logout',{method:'POST',headers:{'apikey':PAY_KEY,'Authorization':'Bearer '+s.access_token}},10000)}catch(e){}
   }
-  payClearSession();payShowAuth();toast('info',t('acct.logout'));
+  payClearSession();if($('#acctModal').classList.contains('open'))payCloseAccount();toast('info',t('acct.signedOut'));
 }
 async function payBoot(){
   payCleanHash();
@@ -2862,9 +3113,129 @@ function relFetch(){
 }
 var relCache=relRead();
 if(relCache)relApplyAll(relCache.rels);
-if(!relCache||Date.now()-relCache.t>REL_TTL)relFetch();
+relFetch();
 })();
 </script>
 <script src="analytics.js" defer></script>
+
+<div class="vt-lb" id="vt-lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр скриншотов">
+  <div class="vt-lb-backdrop" data-lb-close></div>
+  <button class="vt-lb-x" type="button" data-lb-close aria-label="Закрыть">&#10005;</button>
+  <button class="vt-lb-nav vt-lb-prev" type="button" aria-label="Предыдущий скриншот">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <figure class="vt-lb-fig">
+    <div class="vt-lb-stage" id="vt-lb-stage"></div>
+    <figcaption class="vt-lb-cap"><b id="vt-lb-title"></b><span id="vt-lb-sub"></span><span class="vt-lb-count" id="vt-lb-count"></span></figcaption>
+  </figure>
+  <button class="vt-lb-nav vt-lb-next" type="button" aria-label="Следующий скриншот">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+
+<script>
+(function(){
+  var figs = Array.prototype.slice.call(document.querySelectorAll('.vt-shot'));
+  var lb = document.getElementById('vt-lb');
+  var stage = document.getElementById('vt-lb-stage');
+  var titleEl = document.getElementById('vt-lb-title');
+  var subEl = document.getElementById('vt-lb-sub');
+  var countEl = document.getElementById('vt-lb-count');
+  var cur = 0, open = false, busyTimer = 0;
+
+  function L(){ return document.documentElement.lang === 'en' ? 'en' : 'ru'; }
+  function t(k){
+    var d = window.__VT_DEMO_I18N && window.__VT_DEMO_I18N[k];
+    if (d) return d[L() === 'ru' ? 0 : 1];
+    return k;
+  }
+  function figData(f){
+    var l = L();
+    var img = f.querySelector('img');
+    return {
+      src: img.getAttribute('data-src-' + l) || img.getAttribute('data-src-ru'),
+      alt: img.getAttribute('data-alt-' + l) || '',
+      title: t(f.getAttribute('data-cap-' + l) || f.getAttribute('data-cap-ru')),
+      sub: t(f.getAttribute('data-sub-' + l) || f.getAttribute('data-sub-ru'))
+    };
+  }
+
+  function paintCap(){
+    var d = figData(figs[cur]);
+    titleEl.textContent = d.title;
+    subEl.textContent = d.sub;
+    countEl.textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + figs.length).slice(-2);
+  }
+
+  function show(i, dir, instant){
+    cur = (i + figs.length) % figs.length;
+    var d = figData(figs[cur]);
+    var next = document.createElement('img');
+    next.src = d.src; next.alt = d.alt; next.decoding = 'async';
+    var prev = stage.querySelector('img.active');
+    if (!instant) next.className = dir > 0 ? 'from-right' : (dir < 0 ? 'from-left' : 'from-right');
+    stage.appendChild(next);
+    if (prev) {
+      prev.classList.remove('active');
+      if (!instant) prev.classList.add(dir > 0 ? 'leaving-left' : 'leaving-right');
+      setTimeout(function(){ if (prev.parentNode) prev.parentNode.removeChild(prev); }, instant ? 0 : 420);
+    }
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      next.classList.remove('from-right', 'from-left');
+      next.classList.add('active');
+    }); });
+    paintCap();
+  }
+
+  function openLb(i){
+    cur = i; open = true;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('vt-lb-open');
+    stage.innerHTML = '';
+    show(cur, 0, true);
+    document.querySelector('.vt-lb-x').focus();
+  }
+  function closeLb(){
+    if (!open) return;
+    open = false;
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('vt-lb-open');
+    stage.innerHTML = '';
+    if (figs[cur]) { var b = figs[cur].querySelector('.vt-shot-btn'); if (b) b.focus(); }
+  }
+  function step(d){ if (!open) return; show(cur + d, d, false); }
+
+  figs.forEach(function(f, idx){
+    var btn = f.querySelector('.vt-shot-btn');
+    if (btn) btn.addEventListener('click', function(){ openLb(idx); });
+  });
+  lb.addEventListener('click', function(e){
+    var tgt = e.target;
+    if (tgt.closest('[data-lb-close]')) { closeLb(); return; }
+    if (tgt.closest('.vt-lb-prev')) { step(-1); return; }
+    if (tgt.closest('.vt-lb-next')) { step(1); return; }
+  });
+  document.addEventListener('keydown', function(e){
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+
+  window.vtLightbox = {
+    open: openLb, close: closeLb, step: step,
+    refresh: function(){ if (!open) return; stage.innerHTML = ''; show(cur, 0, true); }
+  };
+
+  var baseUpdate = window.updateShotLang;
+  window.updateShotLang = function(l){
+    if (baseUpdate) baseUpdate(l);
+    if (open) window.vtLightbox.refresh();
+  };
+  window.updateShotLang(L());
+})();
+</script>
+
 </body>
 </html>
