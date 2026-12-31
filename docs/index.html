@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com https://api.voidtweaks.ru https://voidtweaks.onrender.com https://mzkvqlbcrxaibpizuuuk.supabase.co https://cloudflareinsights.com; base-uri 'none'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; script-src-attr 'none'; frame-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com https://api.voidtweaks.ru https://mzkvqlbcrxaibpizuuuk.supabase.co https://cloudflareinsights.com; base-uri 'none'; object-src 'none'; form-action 'self'">
 <meta http-equiv="Referrer-Policy" content="no-referrer">
 <script>
 (function(){try{if(window.top!==window.self){window.top.location=window.self.location}}catch(e){document.documentElement.style.display='none'}})();
@@ -1754,12 +1754,12 @@ window.updateShotLang=function(l){
         </div>
         <div class="acct-field acct-pass">
           <label for="acctRegPass" data-i18n="acct.password">Пароль</label>
-          <input id="acctRegPass" type="password" autocomplete="new-password" placeholder="••••••••" minlength="6" required data-i18n-ph="acct.passPh">
+          <input id="acctRegPass" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required data-i18n-ph="acct.passPh">
           <button type="button" class="acct-eye" data-i18n-aria="acct.showPass" data-eye="acctRegPass" aria-label="Показать пароль" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye-off"/></svg></button>
         </div>
         <div class="acct-field acct-pass">
           <label for="acctRegPass2" data-i18n="acct.password2">Повторите пароль</label>
-          <input id="acctRegPass2" type="password" autocomplete="new-password" placeholder="••••••••" minlength="6" required data-i18n-ph="acct.passPh">
+          <input id="acctRegPass2" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required data-i18n-ph="acct.passPh">
           <button type="button" class="acct-eye" data-i18n-aria="acct.showPass" data-eye="acctRegPass2" aria-label="Показать пароль" aria-pressed="false"><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye-off"/></svg></button>
         </div>
         <button class="btn btn-p" id="acctRegBtn" type="submit"><span data-btn-label data-i18n="acct.register">Создать аккаунт</span><span class="btn-spinner" aria-hidden="true"></span></button>
@@ -2310,7 +2310,6 @@ document.addEventListener('visibilitychange',function(){lastT=performance.now()}
 var PAY_SB='https://mzkvqlbcrxaibpizuuuk.supabase.co';
 var PAY_KEY='sb_publishable_ONhVp8Za-zzwpE7FMp7Nyg_ntPLMYp7';
 var PAY_API='https://api.voidtweaks.ru';
-var PAY_API_FALLBACK='https://voidtweaks.onrender.com';
 var PAY_PLANS=['month','half','forever'];
 var PAY_STORE='void-auth-v1';
 var PAY_ALT='sb-mzkvqlbcrxaibpizuuuk-auth-token';
@@ -2496,23 +2495,17 @@ async function payApi(path,opts,ms){
   opts=opts||{};
   var s=await payGetSession();
   if(!s)throw {payAuth:true};
-  async function run(token,base){
+  async function run(token){
     var headers={'Authorization':'Bearer '+token};
     var o={method:opts.method||'GET',headers:headers};
     if(opts.body){headers['Content-Type']='application/json';o.body=typeof opts.body==='string'?opts.body:JSON.stringify(opts.body)}
-    var res=await payFetch(base+path,o,ms||60000);
+    var res=await payFetch(PAY_API+path,o,ms||60000);
     return {r:res,d:await payJson(res)};
   }
-  var base=PAY_API;
-  var out;
-  try{out=await run(s.access_token,base)}
-  catch(e){base=PAY_API_FALLBACK;out=await run(s.access_token,base)}
-  if(out.r.status>=500||out.r.status===404||out.r.status===403){
-    try{base=PAY_API_FALLBACK;out=await run(s.access_token,base)}catch(e){}
-  }
+  var out=await run(s.access_token);
   if(out.r.status===401){
     var fresh=await payRefreshSession();
-    if(fresh)out=await run(fresh.access_token,base);
+    if(fresh)out=await run(fresh.access_token);
     else{payClearSession();throw {payAuth:true}}
   }
   return out;
