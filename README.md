@@ -24,7 +24,7 @@
 
 **Документация:** [установка и активация](https://voidtweaks.ru/guide.html) · [история изменений](https://github.com/voidtweaksapp/voidtweaks/releases)
 
-**Гайды:** [как повысить FPS в Windows 11](https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html) · [Windows 11 тормозит](https://voidtweaks.ru/windows-11-tormozit-chto-delat.html) · [твики реестра Windows 11](https://voidtweaks.ru/tweaki-reestra-windows-11.html) · [отключить телеметрию](https://voidtweaks.ru/kak-otklyuchit-telemetriyu-windows-11.html)
+**Гайды:** [как повысить FPS в Windows 11](https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html) · [Windows 11 тормозит](https://voidtweaks.ru/windows-11-tormozit-chto-delat.html) · [твики реестра Windows 11](https://voidtweaks.ru/tweaki-reestra-windows-11.html) · [отключить телеметрию](https://voidtweaks.ru/kak-otklyuchit-telemetriyu-windows-11.html) · [отключить лишние службы](https://voidtweaks.ru/kak-otklyuchit-sluzhby-windows-11.html) · [настройка NVIDIA для FPS](https://voidtweaks.ru/nastroyka-nvidia-dlya-fps.html) · [USB Latency и DPC-задержки](https://voidtweaks.ru/usb-latency-dpc-zaderzhki.html) · [VOIDTWEAKS vs BoosterX и WinUtil](https://voidtweaks.ru/voidtweaks-vs-boosterx-winutil.html)
 
 VOIDTWEAKS – бесплатный оптимизатор Windows 10/11: 180+ твиков реестра и служб, управление прерываниями, мониторинг железа, Game Configs и установка драйверов NVIDIA и AMD. Любое изменение откатывается в один клик.
 
