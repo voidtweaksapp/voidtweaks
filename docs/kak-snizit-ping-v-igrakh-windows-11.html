@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'">
+<title>Как снизить пинг в играх на Windows 11: рабочие способы и мифы</title>
+<meta name="description" content="Как уменьшить пинг и задержку в онлайн-играх на Windows 11: провод вместо Wi-Fi, фоновые загрузки, настройки сетевого адаптера, DNS, роутер и честный разбор твиков.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://voidtweaks.ru/kak-snizit-ping-v-igrakh-windows-11.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как снизить пинг в играх на Windows 11: рабочие способы и мифы">
+<meta property="og:description" content="Что реально уменьшает пинг и скачки задержки в играх на Windows 11, а что не работает. Пошагово и без сказок.">
+<meta property="og:url" content="https://voidtweaks.ru/kak-snizit-ping-v-igrakh-windows-11.html">
+<meta property="og:image" content="https://voidtweaks.ru/og-cover-107-clean.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
+<link rel="preload" href="fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Как снизить пинг в играх на Windows 11: рабочие способы и мифы",
+  "description": "Как уменьшить пинг и задержку в онлайн-играх на Windows 11: провод вместо Wi-Fi, фоновые загрузки, настройки сетевого адаптера, DNS, роутер и честный разбор твиков.",
+  "inLanguage": "ru-RU",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "VOIDTWEAKS", "url": "https://voidtweaks.ru/" },
+  "publisher": { "@type": "Organization", "name": "VOIDTWEAKS", "url": "https://voidtweaks.ru/" },
+  "mainEntityOfPage": "https://voidtweaks.ru/kak-snizit-ping-v-igrakh-windows-11.html"
+}
+</script>
+<style>
+@font-face{font-family:'Onest';src:url('fonts/onest-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-800.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#030303;--surface:#0D0D0F;--line:#1F1F23;--line2:#2A2A2E;--text:#fff;--text2:#A1A1AA;--text3:#71717A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Onest',system-ui,'Segoe UI',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:#fff}
+.container{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+header .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;color:#fff}
+header img{width:28px;height:28px}
+main{padding:44px 0 64px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+.lead{font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 10px}
+.meta{font-size:13px;color:var(--text3);margin-bottom:30px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:18px;margin:24px 0 8px}
+p,li{color:var(--text2);font-size:16px}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0}
+code{background:#131316;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#fff}
+.note{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 18px;margin:22px 0;font-size:14.5px;line-height:1.65;color:var(--text2)}
+.note b{color:#fff}
+.cta{margin:38px 0 8px;padding:26px 22px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,#101013,#0B0B0D);text-align:center}
+.cta h2{margin:0 0 8px;font-size:22px}
+.cta p{margin:0;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;background:#fff;color:#09090B;font-weight:700;font-size:15px;text-decoration:none;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--text3)}
+footer a{color:var(--text2)}
+</style>
+</head>
+<body>
+<header><div class="container"><a class="brand" href="./"><img src="logo-192.png" alt="">VOIDTWEAKS</a></div></header>
+<main class="container">
+  <p class="meta">Гайд · Сеть и игры · обновлено 1 января 2027</p>
+  <h1>Как снизить пинг в играх на Windows 11: рабочие способы и мифы</h1>
+  <p class="lead">Высокий пинг в онлайн-игре — это не всегда «плохая Windows». Чаще всего решают кабель вместо Wi-Fi, отключение фоновых загрузок и правильный сервер. Но есть и настройки, которые действительно помогают убрать скачки задержки. Разберём по порядку.</p>
+
+  <div class="note"><b>Честно об эффекте:</b> пинг — это в первую очередь расстояние до сервера игры, маршрут вашего провайдера и загрузка канала. Если сервер в другой стране, никакие твики Windows не сделают из 90 мс 10 мс. Зато софт может убрать скачки (джиттер), потери пакетов из-за фоновых загрузок и лишнюю задержку ввода. Именно на это и стоит рассчитывать.</div>
+
+  <h2>1. Сначала измерьте пинг правильно</h2>
+  <p>Без замера любые изменения — гадание. Смотрите:</p>
+  <ul>
+    <li><b>Пинг в самой игре</b> — в CS2 включите <code>net_graph 1</code> или посмотрите статистику сети, в других играх откройте параметры сети/статистику. Важны средний пинг, джиттер и потери пакетов.</li>
+    <li><b>Пинг до ближайшего узла</b> — в командной строке: <code>ping 8.8.8.8 -t</code>. Это не пинг до игрового сервера, но показывает стабильность канала до выхода в интернет.</li>
+    <li><b>Маршрут</b> — <code>tracert адрес-сервера</code>. Если адрес сервера неизвестен, посмотрите его в игре или в сетевой утилите. Резкий скачок времени на одном из хопов подскажет, где проблема.</li>
+  </ul>
+  <p>Сравнивайте не «один пинг в моменте», а среднее и скачки за несколько минут — и меняйте только одну вещь за раз.</p>
+
+  <h2>2. Кабель вместо Wi-Fi</h2>
+  <p>Это главный пункт, если играете по беспроводной сети. Wi-Fi делит эфир между всеми устройствами, ловит помехи от соседей и даёт скачки задержки — джиттер. Подключите ПК кабелем к роутеру напрямую. Если кабель протянуть нельзя:</p>
+  <ul>
+    <li>используйте диапазон <b>5 ГГц</b>, а не 2,4 ГГц;</li>
+    <li>подойдите ближе к роутеру или поставьте точку доступа ближе к ПК;</li>
+    <li>проверьте в Диспетчере устройств свойства Wi-Fi-адаптера → «Управление электропитанием» → снимите галочку «Разрешить отключение этого устройства для экономии энергии»;</li>
+    <li>по возможности отключите на роутере экономию энергии Wi-Fi и выберите канал, который меньше загружен соседями (поможет приложение-анализатор Wi-Fi).</li>
+  </ul>
+
+  <h2>3. Уберите фоновые загрузки</h2>
+  <p>Даже быстрый интернет становится узким местом, когда его делят загрузки. Проверьте:</p>
+  <ul>
+    <li><b>Windows Update</b> — Параметры → Центр обновления Windows → Дополнительные параметры → «Оптимизация доставки»: отключите «Разрешить загрузки с других компьютеров», если не пользуетесь этой функцией. Во время игры ставьте обновления на паузу.</li>
+    <li><b>Steam, Epic Games, Battle.net, GOG</b> — активные загрузки игр и обновлений. Ограничьте скорость загрузок в настройках лаунчера или выключайте загрузку, пока играете.</li>
+    <li><b>OneDrive, Google Диск, Яндекс Диск, Dropbox</b> — синхронизация больших файлов ест канал в обе стороны.</li>
+    <li><b>Браузеры и торренты</b> — открытые вкладки с видео, стримы, торрент-клиенты. Торренты особенно сильно бьют по отдаче.</li>
+    <li><b>Другие устройства в квартире</b> — телевизор с 4K-видео, чужие загрузки, видеозвонки. Если канал общий, договоритесь о паузе или настройте QoS на роутере.</li>
+  </ul>
+
+  <h2>4. Проверьте роутер и NAT</h2>
+  <ul>
+    <li>Обновите прошивку роутера до актуальной версии с сайта производителя.</li>
+    <li>Если у вас два роутера подряд (от провайдера и свой) — это двойной NAT. Лучше перевести роутер провайдера в режим моста или подключить свой к LAN-порту без своего NAT.</li>
+    <li>Для игр с P2P-соединением (часть режимов в консольных и старых играх) включите <b>UPnP</b> в роутере, если ему доверяете. Не нужно открывать порты «наугад».</li>
+    <li>Если в роутере есть игровой режим или QoS — включите приоритет для ПК. На роутерах с поддержкой SQM (fq_codel / cake) это хорошо лечит «bufferbloat» — когда задержка растёт при загруженном канале. Проверить можно на сервисе замера bufferbloat.</li>
+    <li>Перезагрузка роутера раз в месяц-два — не миф: это очищает зависшие соединения и память устройства.</li>
+  </ul>
+
+  <h2>5. Выбирайте сервер и не доверяйте «игровым VPN»</h2>
+  <p>В большинстве онлайн-игр можно выбрать регион или серверную. Ближайший сервер почти всегда даст меньший пинг, чем любой софт. Если игра сама кидает на дальний дата-центр — переключите регион в настройках игры или лаунчера.</p>
+  <p>VPN может помочь в редком случае: если ваш провайдер строит неудачный маршрут до игрового сервера. Но обычно VPN добавляет лишний узел и увеличивает пинг. Тестируйте: одинаковый сервер игры, замер с VPN и без, три попытки. Бесплатные VPN для игр почти всегда делают хуже.</p>
+
+  <h2>6. DNS: помогает не с пингом, а с подключением</h2>
+  <p>DNS переводит доменное имя в IP-адрес. Когда матч уже идёт, DNS в нём не участвует — поэтому «сменить DNS, чтобы снизить пинг» не работает. Зато DNS влияет на скорость подключения к лаунчерам, магазинам и сайтам. Если провайдерский DNS тормозит, попробуйте <code>1.1.1.1</code> или <code>8.8.8.8</code> в свойствах IPv4 сетевого адаптера или в роутере. После смены выполните <code>ipconfig /flushdns</code>.</p>
+
+  <h2>7. Настройки сетевого адаптера</h2>
+  <p>Откройте <b>Диспетчер устройств → Сетевые адаптеры</b>, двойной клик по вашему адаптеру → вкладка «Дополнительно». Названия пунктов зависят от драйвера, но смысл такой:</p>
+  <ul>
+    <li><b>Energy Efficient Ethernet / Green Ethernet / 802.3az</b> — выключите, если есть. Экономия энергии иногда добавляет микрозадержки и проблемы с некоторыми коммутаторами.</li>
+    <li><b>Interrupt Moderation</b> — можно попробовать «Отключено»: меньше задержка обработки пакетов, но чуть выше нагрузка на процессор. Если разницы нет — верните как было.</li>
+    <li><b>Speed &amp; Duplex</b> — оставьте «Автосогласование». Принудительно ставьте 1 Гбит/с только если роутер и кабель точно поддерживают и есть проблемы с определением скорости.</li>
+    <li><b>Flow Control</b> — можно протестировать выключение, но не ждите чуда.</li>
+    <li><b>Jumbo Frame</b> — для игр не нужен, оставьте выключенным.</li>
+    <li>На вкладке «Управление электропитанием» снимите галочку «Разрешить отключение этого устройства для экономии энергии».</li>
+  </ul>
+  <p>Настройки <code>TcpAckFrequency</code> и <code>TCPNoDelay</code> в реестре иногда чуть уменьшают задержку подтверждений в онлайн-играх, но эффект зависит от игры и сети, а неверные правки могут добавить нагрузку. Если решите пробовать — делайте резервную копию ветки реестра и сравнивайте замеры до/после, а не «по ощущениям».</p>
+
+  <h2>8. Настройки Windows, которые стоит проверить</h2>
+  <ul>
+    <li><b>Игровой режим</b> — Параметры → Игры → Игровой режим. Обычно его стоит держать включённым. Подробнее — <a href="kak-otklyuchit-igrovoy-rezhim-windows-11.html">отдельный гайд по игровому режиму</a>.</li>
+    <li><b>Схема питания</b> — для настольного ПК «Высокая производительность» или сбалансированная без сна USB-портов; на ноутбуке — от сети.</li>
+    <li><b>Фоновые приложения</b> — Параметры → Приложения → Установленные приложения → у ненужных отключите фоновую работу; также проверьте автозагрузку: <a href="kak-otklyuchit-avtozagruzku-windows-11.html">как отключить автозагрузку</a>.</li>
+    <li><b>Аппаратное ускорение</b> в Discord и браузере должно быть включено — иначе нагрузка ложится на процессор.</li>
+    <li><b>Не отключайте</b> брандмауэр, Defender и обновления безопасности ради пары миллисекунд: риск заражения и потери данных не стоит такой экономии.</li>
+  </ul>
+
+  <h2>9. Мифы о пинге</h2>
+  <ul>
+    <li><b>«Ограничить резервируемую пропускную способность до 0% в групповой политике»</b> — по умолчанию Windows и так резервирует 0% для QoS вне загруженного канала, при обычном использовании это ничего не меняет.</li>
+    <li><b>«DNS снижает пинг»</b> — нет, DNS не участвует в обмене с игровым сервером во время матча.</li>
+    <li><b>«Пинг до 8.8.8.8 — это ваш пинг в игре»</b> — нет, это лишь ориентир до ближайшего узла Google.</li>
+    <li><b>«Есть волшебный твик, который уберёт 50 мс»</b> — нет. Если только речь не о фоновых загрузках, которые реально забивали канал.</li>
+  </ul>
+
+  <h2>10. Короткий чек-лист</h2>
+  <ol>
+    <li>Кабель вместо Wi-Fi, если есть возможность.</li>
+    <li>Остановить загрузки в Steam, Windows Update, облачных дисках и торрентах.</li>
+    <li>Выбрать ближайший сервер в игре.</li>
+    <li>Проверить роутер: прошивка, UPnP, отсутствие двойного NAT, QoS/SQM при перегрузке канала.</li>
+    <li>Выключить энергосбережение сетевого адаптера, при желании — Energy Efficient Ethernet.</li>
+    <li>Замерить пинг и джиттер до/после; менять по одному параметру.</li>
+  </ol>
+  <p>Если пинг стабильный, а игра всё равно ощущается «ватной», проблема может быть не в сети, а в задержке USB/DPC или частоте кадров — смотрите <a href="usb-latency-dpc-zaderzhki.html">гайд по USB Latency и DPC-задержкам</a>.</p>
+
+  <h2>Читайте также</h2>
+  <ul>
+    <li><a href="usb-latency-dpc-zaderzhki.html">USB Latency и DPC-задержки: как снизить задержку ввода</a></li>
+    <li><a href="kak-povysit-fps-v-cs2.html">Как повысить FPS в CS2</a></li>
+    <li><a href="kak-povysit-fps-v-windows-11.html">Как повысить FPS в Windows 11</a></li>
+    <li><a href="kak-otklyuchit-sluzhby-windows-11.html">Как отключить лишние службы Windows 11</a></li>
+  </ul>
+
+  <div class="cta">
+    <h2>Хотите применить сетевые и системные твики без ручной возни?</h2>
+    <p>VOIDTWEAKS собирает аккуратные твики Windows и сети в одном окне, создаёт точку восстановления и позволяет откатить изменения.</p>
+    <a class="btn" href="https://github.com/voidtweaksapp/voidtweaks/releases/latest/download/VOIDTWEAKSInstaller.exe">Скачать бесплатно</a>
+  </div>
+
+  <h2>Частые вопросы</h2>
+  <h3>Почему высокий пинг только в одной игре?</h3>
+  <p>Скорее всего, серверы этой игры находятся дальше или ваш провайдер строит до них неудачный маршрут. Проверьте выбор региона в настройках игры и посмотрите маршрут через <code>tracert</code>.</p>
+  <h3>Может ли VPN снизить пинг?</h3>
+  <p>Иногда — если маршрут провайдера до игрового сервера перегружен, а через VPN-узел идёт короче. Но чаще VPN добавляет задержку. Проверять нужно только замерами на одном и том же сервере.</p>
+  <h3>Что важнее — пинг или джиттер?</h3>
+  <p>Для комфортной игры важны оба показателя, но скачки задержки и потери пакетов обычно ощущаются хуже, чем стабильные 60–70 мс. Поэтому стабильный кабель часто лучше «быстрого, но дёрганого» Wi-Fi.</p>
+  <h3>Помогут ли твики реестра снизить пинг?</h3>
+  <p>Обычно эффект на уровне погрешности. Сначала уберите фоновые загрузки, Wi-Fi и проблемы роутера — там основной выигрыш. Твики пробуйте по одному и с замерами до/после.</p>
+</main>
+<footer><div class="container">© 2026 VOIDTWEAKS · <a href="./">На главную</a> · <a href="https://github.com/voidtweaksapp/voidtweaks">GitHub</a></div></footer>
+</body>
+</html>
