@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'">
+<title>Твики реестра Windows 11 для скорости – что реально работает, а что миф</title>
+<meta name="description" content="Разбор популярных твиков реестра Windows 11 для скорости: какие реально помогают, какие не дают эффекта и какие могут навредить. Пути в regedit, команды и безопасный откат.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://voidtweaks.ru/tweaki-reestra-windows-11.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Твики реестра Windows 11 для скорости – что реально работает">
+<meta property="og:description" content="Проверенные твики реестра против мифов из «игровых сборок». С путями, значениями и безопасным откатом.">
+<meta property="og:url" content="https://voidtweaks.ru/tweaki-reestra-windows-11.html">
+<meta property="og:image" content="https://voidtweaks.ru/og-cover-107-clean.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
+<link rel="preload" href="fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Твики реестра Windows 11 для скорости – что реально работает, а что миф",
+  "description": "Разбор популярных твиков реестра Windows 11 для скорости: какие реально помогают, какие не дают эффекта и какие могут навредить.",
+  "inLanguage": "ru-RU",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "VOIDTWEAKS", "url": "https://voidtweaks.ru/" },
+  "publisher": { "@type": "Organization", "name": "VOIDTWEAKS", "url": "https://voidtweaks.ru/" },
+  "mainEntityOfPage": "https://voidtweaks.ru/tweaki-reestra-windows-11.html"
+}
+</script>
+<style>
+@font-face{font-family:'Onest';src:url('fonts/onest-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-800.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#030303;--surface:#0D0D0F;--line:#1F1F23;--line2:#2A2A2E;--text:#fff;--text2:#A1A1AA;--text3:#71717A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Onest',system-ui,'Segoe UI',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:#fff}
+.container{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+header .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;color:#fff}
+header img{width:28px;height:28px}
+main{padding:44px 0 64px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+.lead{font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 10px}
+.meta{font-size:13px;color:var(--text3);margin-bottom:30px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:18px;margin:24px 0 8px}
+p,li{color:var(--text2);font-size:16px}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0}
+code{background:#131316;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#fff}
+.note{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 18px;margin:22px 0;font-size:14.5px;line-height:1.65;color:var(--text2)}
+.note b{color:#fff}
+.cta{margin:38px 0 8px;padding:26px 22px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,#101013,#0B0B0D);text-align:center}
+.cta h2{margin:0 0 8px;font-size:22px}
+.cta p{margin:0;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;background:#fff;color:#09090B;font-weight:700;font-size:15px;text-decoration:none;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--text3)}
+footer a{color:var(--text2)}
+</style>
+</head>
+<body>
+<header><div class="container"><a class="brand" href="./"><img src="logo-192.png" alt="">VOIDTWEAKS</a></div></header>
+<main class="container">
+  <p class="meta">Гайд · Windows 11 · реестр · обновлено 1 января 2027</p>
+  <h1>Твики реестра Windows 11 для скорости – что реально работает, а что миф</h1>
+  <p class="lead">В интернете гуляют десятки «секретных» твиков реестра, которые якобы прибавляют 50 FPS и ускоряют Windows в разы. На деле большинство из них либо ничего не меняют, либо вредят. Ниже – честный разбор: что стоит трогать, что безвредно, а что лучше обойти стороной.</p>
+
+  <div class="note"><b>Перед правкой реестра:</b> создайте точку восстановления (Поиск → «Создать точку восстановления» → Создать) и экспортируйте изменяемую ветку: правый клик по разделу → «Экспорт». Тогда любой твик можно откатить двойным кликом по <code>.reg</code>-файлу. Все значения ниже создаются как <b>DWORD (32 бита)</b>, если не указано иное.</div>
+
+  <h2>Твики, которые дают реальный эффект</h2>
+
+  <h3>1. Отключение фоновой записи Game DVR</h3>
+  <p>Game DVR постоянно пишет последние секунды игры в буфер – на слабых ПК это заметно бьёт по 1% low. Отключение:</p>
+  <ul>
+    <li><code>HKCU\System\GameConfigStore</code> → <code>GameDVR_Enabled</code> = <code>0</code></li>
+    <li><code>HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR</code> → <code>AppCaptureEnabled</code> = <code>0</code></li>
+    <li><code>HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR</code> → <code>AllowGameDVR</code> = <code>0</code></li>
+  </ul>
+  <p>То же самое можно сделать без реестра: <b>Параметры → Игры → Записи</b> → выключить «Записывать в фоне». Эффект: меньше микро-фризов, особенно на 4-ядерных процессорах.</p>
+
+  <h3>2. Игровой режим Windows 11</h3>
+  <p><code>HKCU\Software\Microsoft\GameBar</code> → <code>AutoGameModeEnabled</code> = <code>1</code>, <code>AllowAutoGameMode</code> = <code>1</code>. Обычно он уже включён. Игровой режим не разгоняет железо, но мешает фоновым задачам и обновлениям забирать ресурсы во время игры.</p>
+
+  <h3>3. Аппаратное планирование GPU (HAGS)</h3>
+  <p><code>HKLM\SYSTEM\CurrentControlSet\Control\GraphicsDrivers</code> → <code>HwSchMode</code> = <code>2</code> (включено), <code>1</code> – выключено. Требуется перезагрузка. На свежих видеокартах и драйверах обычно помогает, но результат индивидуальный: включите и сравните FPS и плавность в своей игре.</p>
+
+  <h3>4. Отключение телеметрии</h3>
+  <p><code>HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection</code> → <code>AllowTelemetry</code> = <code>0</code>. Работает на редакциях Pro и Enterprise, на Home значение может игнорироваться – там используйте «Параметры → Конфиденциальность». На FPS почти не влияет, зато меньше фонового трафика и отправки данных. Пошагово – в статье <a href="kak-otklyuchit-telemetriyu-windows-11.html">как отключить телеметрию Windows 11</a>.</p>
+
+  <h3>5. Меньше задержка меню</h3>
+  <p><code>HKCU\Control Panel\Desktop</code> → <code>MenuShowDelay</code> = <code>20</code> (по умолчанию 400 мс). Меню начинают открываться резвее. На FPS не влияет, чисто субъективное ускорение интерфейса; то же самое для анимаций – <b>Параметры → Специальные возможности → Визуальные эффекты</b>.</p>
+
+  <h2>Популярные мифы – не делайте так</h2>
+
+  <h3>Отключение HPET и «таймеры»</h3>
+  <p>Совет <code>bcdedit /deletevalue useplatformclock</code> кочует по форумам годами. В современных играх измеримого прироста он не даёт, зато может ухудшить стабильность кадрового времени. Оставьте таймеры как есть.</p>
+
+  <h3>LargeSystemCache, DisablePagingExecutive, ClearPageFileAtShutdown</h3>
+  <p>Это серверные настройки из «оптимизаторов». <code>LargeSystemCache = 1</code> на домашнем ПК может отнимать память у программ, <code>DisablePagingExecutive = 1</code> вреден при 8–16 ГБ ОЗУ, а очистка файла подкачки при выключении только замедляет завершение работы.</p>
+
+  <h3>NetworkThrottlingIndex = 0xffffffff и SystemResponsiveness = 0</h3>
+  <p>Классический «игровой» твик из мира Windows 7. Он отключает троттлинг мультимедиа-потоков и может навредить звуку и видео, а в играх разницу никто не подтвердил.</p>
+
+  <h3>SvcHostSplitThresholdInKB</h3>
+  <p>Твик «объединяет службы в один процесс», но на Windows 11 почти ничего не меняет и увеличивает риск, что падение одной службы потянет за собой другие.</p>
+
+  <h3>Отключение Prefetch и Superfetch (SysMain)</h3>
+  <p>На SSD это не даёт прироста, зато может замедлить запуск программ. На HDD отключать SysMain вообще вредно.</p>
+
+  <h3>Отключение Защитника Windows через реестр</h3>
+  <p>Ключ <code>DisableAntiSpyware</code> давно игнорируется «Защитой от подделки», а отключение антивируса ради пары процентов – худший обмен: вирусы и майнеры отнимают в разы больше.</p>
+
+  <h3>DisableBeep, Win32PrioritySeparation, «кванты» процессов</h3>
+  <p>Популярные «твики» из сборок для киберспорта. Эффект на FPS не доказан, а неправильные значения <code>Win32PrioritySeparation</code> могут ухудшить отзывчивость фона. Не трогайте без замеров.</p>
+
+  <h2>Как правильно применять твики</h2>
+  <ol>
+    <li>Создайте точку восстановления и экспортируйте ветку реестра.</li>
+    <li>Откройте <code>regedit</code> (Win + R → <code>regedit</code>), перейдите по пути, создайте раздел, если его нет, и параметр нужного типа.</li>
+    <li>Перезагрузите ПК или перезапустите <code>explorer.exe</code>, если меняли настройки интерфейса.</li>
+    <li>Проверьте результат замерами (CapFrameX, PresentMon, три прогона) – вера в «стало плавнее» часто ошибочна.</li>
+    <li>Чтобы откатить – импортируйте сохранённый <code>.reg</code> или верните значения по умолчанию.</li>
+  </ol>
+
+  <div class="note"><b>Главное:</b> реестр не создаёт производительность из воздуха. Реальный прирост дают видеокарта, процессор, двухканальная память, SSD, драйверы и настройки игры. Твики реестра – это тонкая настройка на 1–3%, а не «+50 FPS».</div>
+
+  <div class="cta">
+    <h2>Не хотите править реестр вручную?</h2>
+    <p>VOIDTWEAKS применяет только проверенные твики Windows 11 через официальные API, создаёт точку восстановления и позволяет откатить каждый твик в один клик.</p>
+    <a class="btn" href="https://github.com/voidtweaksapp/voidtweaks/releases/latest/download/VOIDTWEAKSInstaller.exe">Скачать бесплатно</a>
+  </div>
+
+  <h2>Частые вопросы</h2>
+  <h3>Безопасно ли править реестр Windows 11?</h3>
+  <p>Да, если вы понимаете, что меняете, сделали точку восстановления и экспорт ветки. Не запускайте <code>.reg</code>-файлы из интернета вслепую – особенно те, что отключают службы и антивирус.</p>
+  <h3>Какие твики реестра реально повышают FPS?</h3>
+  <p>Практически только отключение фоновой записи Game DVR и, в зависимости от системы, аппаратное планирование GPU. Прирост – единицы процентов. Остальное – мифы или вред.</p>
+  <h3>Как откатить изменения реестра?</h3>
+  <p>Двойным кликом по заранее экспортированному <code>.reg</code>-файлу или восстановлением из точки восстановления. В VOIDTWEAKS для этого есть история изменений и откат в один клик.</p>
+  <h3>Дают ли твики реестра +50 FPS?</h3>
+  <p>Нет. Если в игре не хватает производительности, сначала проверьте <a href="kak-povysit-fps-v-windows-11.html">настройки Windows 11</a> и параметры самой игры, а не реестр.</p>
+</main>
+<footer><div class="container">© 2026 VOIDTWEAKS · <a href="./">На главную</a> · <a href="https://github.com/voidtweaksapp/voidtweaks">GitHub</a></div></footer>
+</body>
+</html>

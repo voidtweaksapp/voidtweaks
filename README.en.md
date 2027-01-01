@@ -24,6 +24,8 @@
 
 **Documentation:** [install & activation](https://voidtweaks.ru/guide.html) · [release history](https://github.com/voidtweaksapp/voidtweaks/releases)
 
+**Guides:** [boost FPS in Windows 11](https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html) · [Windows 11 is slow](https://voidtweaks.ru/windows-11-tormozit-chto-delat.html) · [Windows 11 registry tweaks](https://voidtweaks.ru/tweaki-reestra-windows-11.html) · [disable telemetry](https://voidtweaks.ru/kak-otklyuchit-telemetriyu-windows-11.html)
+
 VOIDTWEAKS is a free Windows 10/11 optimizer for gaming: 180+ registry and service tweaks, interrupt management, hardware monitoring, game configs and NVIDIA/AMD driver setup. Every change can be rolled back in one click.
 
 ## Results

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'">
+<title>Как повысить FPS в Windows 11 – что реально работает</title>
+<meta name="description" content="Пошаговый гайд, как поднять FPS в играх на Windows 11: питание, Game Mode, драйверы, HAGS, автозагрузка и фон. Честно о том, что даёт прирост, а что плацебо.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как повысить FPS в Windows 11 – что реально работает">
+<meta property="og:description" content="Настройки Windows 11, драйверов и фона, которые реально влияют на FPS и плавность. Без мифов и опасных твиков.">
+<meta property="og:url" content="https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html">
+<meta property="og:image" content="https://voidtweaks.ru/og-cover-107-clean.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
+<link rel="preload" href="fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Как повысить FPS в Windows 11 – что реально работает",
+  "description": "Пошаговый гайд, как поднять FPS в играх на Windows 11: питание, Game Mode, драйверы, HAGS, автозагрузка и фон.",
+  "inLanguage": "ru-RU",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "VOIDTWEAKS", "url": "https://voidtweaks.ru/" },
+  "publisher": { "@type": "Organization", "name": "VOIDTWEAKS", "url": "https://voidtweaks.ru/" },
+  "mainEntityOfPage": "https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html"
+}
+</script>
+<style>
+@font-face{font-family:'Onest';src:url('fonts/onest-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-800.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#030303;--surface:#0D0D0F;--line:#1F1F23;--line2:#2A2A2E;--text:#fff;--text2:#A1A1AA;--text3:#71717A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Onest',system-ui,'Segoe UI',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:#fff}
+.container{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+header .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;color:#fff}
+header img{width:28px;height:28px}
+main{padding:44px 0 64px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+.lead{font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 10px}
+.meta{font-size:13px;color:var(--text3);margin-bottom:30px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:18px;margin:24px 0 8px}
+p,li{color:var(--text2);font-size:16px}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0}
+code{background:#131316;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#fff}
+.note{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 18px;margin:22px 0;font-size:14.5px;line-height:1.65;color:var(--text2)}
+.note b{color:#fff}
+.cta{margin:38px 0 8px;padding:26px 22px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,#101013,#0B0B0D);text-align:center}
+.cta h2{margin:0 0 8px;font-size:22px}
+.cta p{margin:0;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;background:#fff;color:#09090B;font-weight:700;font-size:15px;text-decoration:none;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--text3)}
+footer a{color:var(--text2)}
+</style>
+</head>
+<body>
+<header><div class="container"><a class="brand" href="./"><img src="logo-192.png" alt="">VOIDTWEAKS</a></div></header>
+<main class="container">
+  <p class="meta">Гайд · Windows 11 · обновлено 1 января 2027</p>
+  <h1>Как повысить FPS в Windows 11 – что реально работает</h1>
+  <p class="lead">Windows 11 можно настроить так, чтобы игры шли стабильнее: меньше просадок, ровнее 1% low, быстрее загрузка. Но чудес ждать не стоит: настройки дают единицы процентов, а основное решают железо и параметры самой игры. Разберём по порядку, что проверить в первую очередь.</p>
+
+  <div class="note"><b>Честно о цифрах:</b> в наших замерах (Ryzen 5 5600 + GTX 1650, CS2, 1280×960, PresentMon, три прогона) оптимизация Windows дала +1.5% среднего FPS (283 → 288). Зато исчезли редкие подлагивания из-за фоновых задач. Если ждёте +50 кадров – сначала смотрите на видеокарту, процессор и настройки игры.</div>
+
+  <h2>1. Проверьте частоту монитора</h2>
+  <p>Самая обидная потеря: у вас монитор 144 или 240 Гц, а Windows отдаёт изображение на 60 Гц. Откройте <b>Параметры → Система → Дисплей → Дополнительные параметры дисплея</b> и выберите максимальную частоту обновления. Убедитесь, что в панели NVIDIA / AMD стоит та же частота.</p>
+
+  <h2>2. Схема питания и режим производительности</h2>
+  <ul>
+    <li>Откройте <b>Параметры → Система → Питание и аккумулятор</b> и включите схему питания «Высокая производительность» или «Максимальная производительность».</li>
+    <li>Для ноутбука: играйте от сети, режим «Наилучшая производительность» в ползунке питания, а в приложении производителя (Armoury Crate, Lenovo Vantage, MyASUS и т.п.) выберите игровой профиль.</li>
+    <li>Схему «Максимальная производительность» можно включить скрытой командой в PowerShell от администратора: <code>powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</code>.</li>
+  </ul>
+  <p>Разница с «Сбалансированной» обычно небольшая, но она есть: процессор реже сбрасывает частоты в простое и не проседает в коротких пиках нагрузки.</p>
+
+  <h2>3. Игровой режим и отключение записи фона</h2>
+  <ul>
+    <li><b>Параметры → Игры → Режим игры</b> – включите. Windows перестаёт отвлекать игру обновлениями и фоновыми задачами.</li>
+    <li><b>Параметры → Игры → Записи</b> – выключите «Записывать в фоне» и «Записывать звук», если не монтируете клипы. Фоновая запись заметно бьёт по 1% low на средних ПК.</li>
+    <li><b>Параметры → Игры → Xbox Game Bar</b> – отключите оверлей, если не пользуетесь им. То же для оверлеев Discord, Steam и GeForce Experience.</li>
+  </ul>
+
+  <h2>4. Настройки графики Windows 11</h2>
+  <p>В <b>Параметры → Система → Дисплей → Графика</b> проверьте два переключателя:</p>
+  <ul>
+    <li><b>Аппаратное планирование графического процессора (HAGS)</b> – на свежих драйверах NVIDIA и AMD чаще помогает, чем вредит, но эффект зависит от игры. Включите, перезагрузитесь и сравните в замерах.</li>
+    <li><b>Оптимизации для оконных игр</b> – полезны, если играете в окне или безрамочном режиме.</li>
+  </ul>
+  <p>Там же можно назначить для игры «Высокую производительность» – Windows будет выбирать дискретную видеокарту на ноутбуках с двумя GPU.</p>
+
+  <h2>5. Драйвер видеокарты</h2>
+  <p>Скачивайте драйвер только с сайта NVIDIA, AMD или Intel. При переходе на новую крупную версию драйвера хорошо помогает чистая установка через DDU в безопасном режиме.</p>
+  <ul>
+    <li><b>NVIDIA:</b> «Управление параметрами 3D» → «Режим управления электропитанием» → «Предпочтителен режим максимальной производительности».</li>
+    <li><b>Вертикальная синхронизация</b> – выключена в драйвере и в игре; если в игре есть G-Sync / FreeSync – используйте их.</li>
+    <li><b>NVIDIA Reflex / AMD Anti-Lag</b> – включите в игре, это снижает задержку ввода.</li>
+  </ul>
+
+  <h2>6. Фон и автозагрузка</h2>
+  <p>Браузер с десятком вкладок, мессенджеры, RGB-софт, клиенты облачных дисков и панели производителя – всё это отнимает кадры и добавляет подлагивания. Откройте <b>Диспетчер задач → Автозагрузка</b> и отключите всё, что не нужно при старте игры. Лишние фоновые программы – главная причина, почему «до твиков было 120, а после 100».</p>
+
+  <h2>7. Свободное место на диске и температура</h2>
+  <ul>
+    <li>Держите на системном SSD 15–20% свободного места: заполненный диск работает заметно медленнее, особенно без DRAM-кэша.</li>
+    <li>Следите за температурами через <b>HWiNFO64</b>. Если процессор или видеокарта упираются в 90–100 °C, включается троттлинг – никакие твики не помогут, пока не почистите охлаждение или не снизите напряжение.</li>
+    <li>Игры ставьте на SSD, а не на HDD.</li>
+  </ul>
+
+  <h2>8. Настройки самой игры</h2>
+  <p>Самый быстрый прирост дают параметры игры: тени, отражения, объёмный туман, сглаживание и разрешение. Снизьте их на ступень и сравните – часто разница между «Ультра» и «Высоко» незаметна, а FPS растёт на 10–20%.</p>
+
+  <h2>9. Что не работает (или вредит)</h2>
+  <ul>
+    <li><b>Отключение HPET</b> – популярный совет, но измеримого прироста в играх не даёт, а иногда ухудшает стабильность.</li>
+    <li><b>SvcHostSplitThresholdInKB, LargeSystemCache, DisablePagingExecutive</b> – твики реестра из «игровых сборок», эффект на FPS не доказан.</li>
+    <li><b>Массовое отключение служб и «бустеры» из Microsoft Store</b> – чаще всего просто закрывают процессы, а могут сломать обновления, звук или сеть.</li>
+    <li><b>«Игровые» сборки Windows</b> – рискованно: без обновлений безопасности система быстро становится уязвимой.</li>
+  </ul>
+
+  <h2>10. Как правильно мерить</h2>
+  <p>Один прогон ничего не значит. Используйте <b>CapFrameX</b> или <b>PresentMon</b>, одинаковый демо-ролик, одинаковые настройки и три прогона. Смотрите средний FPS, <b>1% low</b> и график кадрового времени – именно просадки портят ощущения от игры сильнее, чем низкий средний FPS.</p>
+
+  <div class="cta">
+    <h2>Настроить Windows 11 без ручной возни?</h2>
+    <p>VOIDTWEAKS применяет проверенные твики для игр и системы, чистит автозагрузку и создаёт точку восстановления – любое изменение можно откатить в один клик.</p>
+    <a class="btn" href="https://github.com/voidtweaksapp/voidtweaks/releases/latest/download/VOIDTWEAKSInstaller.exe">Скачать бесплатно</a>
+  </div>
+
+  <h2>Частые вопросы</h2>
+  <h3>Сколько FPS добавляет оптимизация Windows 11?</h3>
+  <p>Обычно 1–5% среднего FPS и более ровный 1% low. Основной прирост дают видеокарта, процессор, память и настройки игры.</p>
+  <h3>Помогает ли отключение телеметрии для FPS?</h3>
+  <p>Практически нет. Полезно для приватности и меньшего фона, но кадры от этого не вырастут. Подробнее – в статье <a href="kak-otklyuchit-telemetriyu-windows-11.html">как отключить телеметрию Windows 11</a>.</p>
+  <h3>Помогает ли игровой режим Windows 11?</h3>
+  <p>Да, но косвенно: он мешает фоновым задачам и обновлениям вмешиваться в игру, поэтому реже случаются подлагивания.</p>
+  <h3>Что делать, если FPS низкий только в CS2?</h3>
+  <p>Посмотрите отдельный гайд <a href="kak-povysit-fps-v-cs2.html">как повысить FPS в CS2</a> – там разобраны настройки конкретной игры.</p>
+  <h3>Windows 11 сама тормозит даже без игр?</h3>
+  <p>Пройдите чек-лист <a href="windows-11-tormozit-chto-delat.html">Windows 11 тормозит – что делать</a>.</p>
+</main>
+<footer><div class="container">© 2026 VOIDTWEAKS · <a href="./">На главную</a> · <a href="https://github.com/voidtweaksapp/voidtweaks">GitHub</a></div></footer>
+</body>
+</html>
