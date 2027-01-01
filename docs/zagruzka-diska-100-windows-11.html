@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'">
+<title>Загрузка диска 100% в Windows 11: причины и что делать</title>
+<meta name="description" content="Почему диск загружен на 100% в Windows 11 и как это исправить: Windows Update, SysMain, индексация, антивирус, драйверы, нехватка памяти и умирающий диск.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://voidtweaks.ru/zagruzka-diska-100-windows-11.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Загрузка диска 100% в Windows 11: причины и что делать">
+<meta property="og:description" content="Почему диск загружен на 100% в Windows 11 и как это исправить: Windows Update, SysMain, индексация, антивирус, драйверы, нехватка памяти и умирающий диск.">
+<meta property="og:url" content="https://voidtweaks.ru/zagruzka-diska-100-windows-11.html">
+<meta property="og:image" content="https://voidtweaks.ru/og-cover-107-clean.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
+<link rel="preload" href="fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Загрузка диска 100% в Windows 11: причины и что делать",
+  "description": "Почему диск загружен на 100% в Windows 11 и как это исправить: Windows Update, SysMain, индексация, антивирус, драйверы, нехватка памяти и умирающий диск.",
+  "inLanguage": "ru-RU",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "VOIDTWEAKS",
+    "url": "https://voidtweaks.ru/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "VOIDTWEAKS",
+    "url": "https://voidtweaks.ru/"
+  },
+  "mainEntityOfPage": "https://voidtweaks.ru/zagruzka-diska-100-windows-11.html"
+}
+</script>
+<style>
+@font-face{font-family:'Onest';src:url('fonts/onest-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Onest';src:url('fonts/onest-800.woff2') format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#030303;--surface:#0D0D0F;--line:#1F1F23;--line2:#2A2A2E;--text:#fff;--text2:#A1A1AA;--text3:#71717A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Onest',system-ui,'Segoe UI',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:#fff}
+.container{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+header .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;color:#fff}
+header img{width:28px;height:28px}
+main{padding:44px 0 64px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+.lead{font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 10px}
+.meta{font-size:13px;color:var(--text3);margin-bottom:30px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:38px 0 12px}
+h3{font-size:18px;margin:24px 0 8px}
+p,li{color:var(--text2);font-size:16px}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:7px 0}
+code{background:#131316;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#fff}
+.note{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 18px;margin:22px 0;font-size:14.5px;line-height:1.65;color:var(--text2)}
+.note b{color:#fff}
+.cta{margin:38px 0 8px;padding:26px 22px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,#101013,#0B0B0D);text-align:center}
+.cta h2{margin:0 0 8px;font-size:22px}
+.cta p{margin:0;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;background:#fff;color:#09090B;font-weight:700;font-size:15px;text-decoration:none;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--text3)}
+footer a{color:var(--text2)}
+</style>
+</head>
+<body>
+<header><div class="container"><a class="brand" href="./"><img src="logo-192.png" alt="">VOIDTWEAKS</a></div></header>
+<main class="container">
+  <p class="meta">Гайд · Windows 10/11 · обновлено 1 января 2027</p>
+  <h1>Загрузка диска 100% в Windows 11: причины и что делать</h1>
+  <p class="lead">Диспетчер задач показывает загрузку диска 100%, а компьютер тормозит и фризит? Разбираем основные причины и что делать — от безобидных фоновых задач до первых признаков проблем с накопителем.</p>
+  <div class="note"><b>Честно об эффекте:</b> «100% активности» — это не всегда «диск загружен работой». Важнее скорость чтения/записи и время отклика. Если активность 100%, а скорость низкая и время отклика большое — диск не справляется. На старом HDD это часто нормальное поведение для Windows 11, и главное решение — перейти на SSD.</div>
+
+  <h2>Сначала выясните, какой процесс нагружает диск</h2>
+  <p>Откройте <b>Диспетчер задач</b> (<code>Ctrl+Shift+Esc</code>) → вкладка «Производительность» → «Диск». Обратите внимание на:</p>
+  <ul>
+    <li><b>Активное время</b> — 100%;</li>
+    <li><b>Скорость чтения и записи</b> — если она маленькая (единицы МБ/с), а время отклика высокое, диск тормозит;</li>
+    <li><b>Время отклика</b> — в норме единицы миллисекунд для SSD и до 10–20 мс для HDD под нагрузкой.</li>
+  </ul>
+  <p>Затем откройте вкладку «Процессы» и отсортируйте по столбцу «Диск». Точную картину даст <b>Монитор ресурсов</b> (в Диспетчере задач → вкладка «Производительность» → «Открыть монитор ресурсов» → «Диск»): там видно, какие файлы читает и пишет каждый процесс.</p>
+
+  <h2>Частые причины загрузки диска 100%</h2>
+  <h3>Windows Update и служебные задачи</h3>
+  <p>Процессы <code>TiWorker.exe</code>, <code>TrustedInstaller.exe</code>, <code>MsMpEng.exe</code> (Защитник Windows) и «Оптимизация доставки» часто нагружают диск после обновлений. Дайте системе 15–30 минут после включения. Если обновления качаются и ставятся — не выключайте ПК. Если нужно срочно освободить диск, можно временно приостановить обновления в Параметрах → Центр обновления Windows.</p>
+
+  <h3>SysMain (Superfetch)</h3>
+  <p>Служба <b>SysMain</b> предзагружает часто используемые программы в память. На SSD она обычно полезна, но на старых HDD иногда вызывает постоянную активность. Проверить можно так: <code>services.msc</code> → найти SysMain → «Остановить» и посмотреть, упала ли нагрузка. Если да — можно отключить автозапуск; если нет, включите обратно.</p>
+
+  <h3>Индексация поиска Windows</h3>
+  <p>Процесс <code>SearchIndexer.exe</code> индексирует файлы для поиска в «Пуске» и Проводнике. Во время первичной индексации или после обновления он может грузить диск. Обычно проходит сам. Если индексация не нужна — отключите службу «Windows Search» или уменьшите список папок в «Параметрах индексации».</p>
+
+  <h3>Антивирус и фоновые сканирования</h3>
+  <p>Проверка Защитником Windows, обновления другого антивируса или утилиты вроде Steam/Epic, которые качают обновления игр, могут загружать диск. Проверьте расписание сканирования и активные загрузки.</p>
+
+  <h3>OneDrive, синхронизация и резервное копирование</h3>
+  <p>OneDrive, iCloud, Google Drive и программы бэкапа читают и записывают много файлов. Если синхронизация активна, поставьте её на паузу и посмотрите на нагрузку.</p>
+
+  <h3>Нехватка оперативной памяти</h3>
+  <p>Если памяти мало, Windows активно использует файл подкачки, и диск постоянно занят. Посмотрите в Диспетчере задач вкладку «Производительность» → «Память»: если занято почти всё и растёт файл подкачки, закройте лишние программы или добавьте оперативную память.</p>
+
+  <h3>Проблемы с диском или драйверами</h3>
+  <p>Если время отклика высокое даже без нагрузки, а процессы не объясняют активность, проверьте накопитель. Бесплатная программа <b>CrystalDiskInfo</b> покажет SMART-атрибуты: Reallocated Sectors, Current Pending Sectors, ошибки целостности. Тревожные показатели — повод срочно сделать резервную копию.</p>
+  <ul>
+    <li>Обновите драйверы чипсета и контроллера хранения с сайта производителя материнской платы или ноутбука.</li>
+    <li>Проверьте в BIOS режим AHCI для SATA (а не IDE/RAID, если он не нужен).</li>
+    <li>Замените SATA-кабель, если он старый или повреждён.</li>
+    <li>Проверьте диск встроенными средствами: <code>chkdsk C: /scan</code> и <code>sfc /scannow</code> в командной строке от администратора.</li>
+  </ul>
+
+  <h2>Что сделать по шагам</h2>
+  <ol>
+    <li>Дайте системе 20–30 минут после включения и завершите обновления Windows.</li>
+    <li>Найдите процесс с максимальной нагрузкой в Мониторе ресурсов.</li>
+    <li>Поставьте на паузу синхронизацию и скачивание игр.</li>
+    <li>Проверьте SMART в CrystalDiskInfo и сделайте бэкап важных файлов.</li>
+    <li>Обновите драйверы хранения и проверьте диск через <code>chkdsk</code>.</li>
+    <li>Если у вас HDD — задумайтесь о переходе на SSD. Это самый заметный апгрейд для Windows 11.</li>
+  </ol>
+
+  <h2>Когда пора менять диск</h2>
+  <p>Если CrystalDiskInfo показывает предупреждение или ошибку, диск издаёт щелчки, система зависает на несколько секунд или файлы внезапно не открываются — немедленно сохраните важные данные на другой диск или в облако. После этого можно думать о замене накопителя.</p>
+  <h2>Частые вопросы</h2>
+  <h3>Почему загрузка диска 100% только в играх?</h3>
+  <p>Скорее всего, игре не хватает оперативной памяти и она подгружает данные с диска, либо накопитель старый/медленный. Проверьте объём занятой памяти и SMART диска.</p>
+  <h3>Можно ли отключить SysMain?</h3>
+  <p>Можно попробовать, если вы подозреваете именно эту службу: остановите её и проверьте нагрузку. На SSD служба обычно полезна, на HDD иногда мешает.</p>
+  <h3>Влияет ли загрузка диска на FPS?</h3>
+  <p>Да, при высокой загрузке и большом времени отклика возможны фризы и долгие подгрузки. Если узкое место — диск, FPS может проседать.</p>
+  <h3>Что лучше — HDD или SSD для Windows 11?</h3>
+  <p>SSD. Windows 11 на HDD работает заметно медленнее: загрузка, обновления и запуск программ занимают значительно больше времени.</p>
+  <div class="cta">
+    <h2>Не хочется менять всё вручную?</h2>
+    <p>VOIDTWEAKS применяет 180+ твиков в один клик, создаёт точку восстановления и умеет откатывать изменения, если что-то пошло не так.</p>
+    <a class="btn" href="https://github.com/voidtweaksapp/voidtweaks/releases/latest/download/VOIDTWEAKSInstaller.exe">Скачать бесплатно</a>
+  </div>
+</main>
+<footer><div class="container">© 2026 VOIDTWEAKS · <a href="./">На главную</a> · <a href="guides.html">Все гайды</a> · <a href="https://github.com/voidtweaksapp/voidtweaks">GitHub</a></div></footer>
+</body>
+</html>
