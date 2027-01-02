@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" type="image/png" sizes="192x192" href="logo-192.png">
 <link rel="preload" href="fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/onest-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-600.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,130 +29,341 @@
       "description": "Все гайды VOIDTWEAKS по оптимизации Windows 10 и 11: FPS в играх, низкий пинг, автозагрузка, службы, телеметрия, драйверы и реклама.",
       "url": "https://voidtweaks.ru/guides.html",
       "inLanguage": "ru-RU",
-      "isPartOf": { "@type": "WebSite", "name": "VOIDTWEAKS", "url": "https://voidtweaks.ru/" },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "VOIDTWEAKS",
+        "url": "https://voidtweaks.ru/"
+      },
       "mainEntity": {
         "@type": "ItemList",
         "numberOfItems": 21,
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "url": "https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html" },
-          { "@type": "ListItem", "position": 2, "url": "https://voidtweaks.ru/nastroyka-windows-11-dlya-igr.html" },
-          { "@type": "ListItem", "position": 3, "url": "https://voidtweaks.ru/kak-povysit-fps-v-cs2.html" },
-          { "@type": "ListItem", "position": 4, "url": "https://voidtweaks.ru/nastroyka-nvidia-dlya-fps.html" },
-          { "@type": "ListItem", "position": 5, "url": "https://voidtweaks.ru/kak-snizit-ping-v-igrakh-windows-11.html" },
-          { "@type": "ListItem", "position": 6, "url": "https://voidtweaks.ru/kak-otklyuchit-igrovoy-rezhim-windows-11.html" },
-          { "@type": "ListItem", "position": 7, "url": "https://voidtweaks.ru/windows-11-tormozit-chto-delat.html" },
-          { "@type": "ListItem", "position": 8, "url": "https://voidtweaks.ru/kak-uskorit-zagruzku-windows-11.html" },
-          { "@type": "ListItem", "position": 9, "url": "https://voidtweaks.ru/kak-otklyuchit-avtozagruzku-windows-11.html" },
-          { "@type": "ListItem", "position": 10, "url": "https://voidtweaks.ru/tweaki-reestra-windows-11.html" },
-          { "@type": "ListItem", "position": 11, "url": "https://voidtweaks.ru/kak-otklyuchit-sluzhby-windows-11.html" },
-          { "@type": "ListItem", "position": 12, "url": "https://voidtweaks.ru/usb-latency-dpc-zaderzhki.html" },
-          { "@type": "ListItem", "position": 13, "url": "https://voidtweaks.ru/kak-obnovit-drajvery-videokarty.html" },
-          { "@type": "ListItem", "position": 14, "url": "https://voidtweaks.ru/kak-otklyuchit-telemetriyu-windows-11.html" },
-          { "@type": "ListItem", "position": 15, "url": "https://voidtweaks.ru/kak-otklyuchit-reklamu-v-windows-11.html" },
-          { "@type": "ListItem", "position": 16, "url": "https://voidtweaks.ru/voidtweaks-vs-boosterx-winutil.html" },
-          { "@type": "ListItem", "position": 17, "url": "https://voidtweaks.ru/voidtweaks-skachat-ustanovit.html" },
-          { "@type": "ListItem", "position": 18, "url": "https://voidtweaks.ru/kak-vklyuchit-xmp-expo-v-bios.html" },
-          { "@type": "ListItem", "position": 19, "url": "https://voidtweaks.ru/kak-pochistit-disk-c-windows-11.html" },
-          { "@type": "ListItem", "position": 20, "url": "https://voidtweaks.ru/plan-elektropitaniya-windows-11.html" },
-          { "@type": "ListItem", "position": 21, "url": "https://voidtweaks.ru/zagruzka-diska-100-windows-11.html" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://voidtweaks.ru/nastroyka-windows-11-dlya-igr.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://voidtweaks.ru/kak-povysit-fps-v-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://voidtweaks.ru/kak-povysit-fps-v-cs2.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://voidtweaks.ru/nastroyka-nvidia-dlya-fps.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://voidtweaks.ru/kak-snizit-ping-v-igrakh-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://voidtweaks.ru/kak-otklyuchit-igrovoy-rezhim-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://voidtweaks.ru/usb-latency-dpc-zaderzhki.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://voidtweaks.ru/windows-11-tormozit-chto-delat.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://voidtweaks.ru/kak-uskorit-zagruzku-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://voidtweaks.ru/kak-otklyuchit-avtozagruzku-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "url": "https://voidtweaks.ru/tweaki-reestra-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "url": "https://voidtweaks.ru/plan-elektropitaniya-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "url": "https://voidtweaks.ru/zagruzka-diska-100-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "url": "https://voidtweaks.ru/kak-pochistit-disk-c-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "url": "https://voidtweaks.ru/kak-otklyuchit-sluzhby-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "url": "https://voidtweaks.ru/kak-vklyuchit-xmp-expo-v-bios.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "url": "https://voidtweaks.ru/kak-obnovit-drajvery-videokarty.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "url": "https://voidtweaks.ru/kak-otklyuchit-telemetriyu-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "url": "https://voidtweaks.ru/kak-otklyuchit-reklamu-v-windows-11.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "url": "https://voidtweaks.ru/voidtweaks-skachat-ustanovit.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 21,
+            "url": "https://voidtweaks.ru/voidtweaks-vs-boosterx-winutil.html"
+          }
         ]
       }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "VOIDTWEAKS", "item": "https://voidtweaks.ru/" },
-        { "@type": "ListItem", "position": 2, "name": "Гайды по оптимизации Windows 11", "item": "https://voidtweaks.ru/guides.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VOIDTWEAKS",
+          "item": "https://voidtweaks.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайды по оптимизации Windows 11",
+          "item": "https://voidtweaks.ru/guides.html"
+        }
       ]
     }
   ]
 }
 </script>
-<style>
-@font-face{font-family:'Onest';src:url('fonts/onest-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Onest';src:url('fonts/onest-600.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Onest';src:url('fonts/onest-800.woff2') format('woff2');font-weight:800;font-display:swap}
-:root{--bg:#030303;--surface:#0D0D0F;--line:#1F1F23;--line2:#2A2A2E;--text:#fff;--text2:#A1A1AA;--text3:#71717A}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Onest',system-ui,'Segoe UI',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:#fff}
-.container{max-width:880px;margin:0 auto;padding:0 20px}
-header{padding:16px 0;border-bottom:1px solid var(--line)}
-header .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;color:#fff}
-header img{width:28px;height:28px}
-main{padding:44px 0 64px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
-.lead{font-size:18px;line-height:1.6;color:var(--text2);margin:0 0 10px;max-width:720px}
-.meta{font-size:13px;color:var(--text3);margin-bottom:30px}
-h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:38px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 8px}
-.card{display:block;text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 16px 14px;transition:border-color .15s ease,transform .15s ease}
-.card:hover{border-color:#52525B;transform:translateY(-1px)}
-.card b{display:block;font-size:16px;line-height:1.35;color:#fff;margin-bottom:6px;letter-spacing:-.01em}
-.card span{display:block;font-size:13.5px;line-height:1.55;color:var(--text2)}
-.cta{margin:44px 0 8px;padding:26px 22px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,#101013,#0B0B0D);text-align:center}
-.cta h2{margin:0 0 8px;font-size:22px;border:0;padding:0}
-.cta p{margin:0;font-size:14.5px;color:var(--text2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:12px;background:#fff;color:#09090B;font-weight:700;font-size:15px;text-decoration:none;margin-top:16px}
-footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--text3)}
-footer a{color:var(--text2)}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="guides.css">
+<script defer src="guides.js"></script>
 </head>
 <body>
-<header><div class="container"><a class="brand" href="./"><img src="logo-192.png" alt="">VOIDTWEAKS</a></div></header>
-<main class="container">
-  <p class="meta">Гайды · Windows 10/11 · 21 статья · обновлено 1 января 2027</p>
-  <h1>Гайды оптимизации Windows 11</h1>
-  <p class="lead">Практические руководства по настройке Windows без мифов и «ускорителей на 300%». Что реально влияет на FPS, скорость загрузки и пинг, а что — плацебо. Материалы дополняются по мере выхода новых версий Windows.</p>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="silver" x2="0.8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a1afc5"/></linearGradient>
+<symbol id="logo" viewBox="0 0 36 36"><path fill="url(#silver)" d="M1 5h9l7 14v13z"/><path fill="#9ea8bc" d="M26 2h9L19 32V19z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0" /></symbol><symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></symbol><symbol id="graph" viewBox="0 0 24 24"><path d="M4 20V12M12 20V4m8 16V9" /></symbol><symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v9q0 2-2 2h-4v-8H9v8H5q-2 0-2-2Z" /></symbol><symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h8m5 0h5M13 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm3 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z" /></symbol><symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></symbol><symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" /></symbol><symbol id="chip" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" /></symbol><symbol id="stack" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" /></symbol><symbol id="ram" viewBox="0 0 24 24"><path d="M2 6h20v11H2zM5 10v3m5-3v3m4-3v3m5-3v3M5 17v2m5-2v2m4-2v2m5-2v2" /></symbol><symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l4-9 4 18 3-9h4" /></symbol><symbol id="win" viewBox="0 0 24 24"><path d="M2 4l9-1.3V11H2zM13 2.4 22 1v10h-9zM2 13h9v8.3L2 20zm11 0h9v10l-9-1.4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol><symbol id="search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6"/></symbol><symbol id="clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM12 7v5l3 2"/></symbol><symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="gauge" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0H3zm9-4 5-6M6 13h1m0-5 1 1m4-4v1m6 7h-1"/></symbol><symbol id="cross" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0zM12 1v6m0 10v6M1 12h6m10 0h6M12 12h.01"/></symbol><symbol id="gpu" viewBox="0 0 24 24"><path d="M3 5h18v13H3zM1 3h2v18M6 18v2h9v-2m-3-6.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0zM15 10h3m-3 3h3"/></symbol><symbol id="network" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-7 14 0M8 16q4-4 8 0M12 20h.01"/></symbol><symbol id="game" viewBox="0 0 24 24"><path d="M8 6h8c4 0 5 4 6 11 0 3-3 3-5 0l-2-2H9l-2 2c-2 3-5 3-5 0C3 10 4 6 8 6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></symbol><symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></symbol><symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></symbol><symbol id="drive" viewBox="0 0 24 24"><path d="M2 14l3-10h14l3 10v6H2zM2 14h20m-16 3h1m3 0h1"/></symbol><symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol><symbol id="mouse" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v5a7 7 0 0 1-14 0zM12 7v4"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M6 11a6 6 0 0 1 12 0q0 4 3 6H3q3-2 3-6ZM10 20q2 3 4 0M12 3v2"/></symbol><symbol id="compare" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol><symbol id="guide" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2zm0 0v15"/></symbol></defs></svg>
+<header><div class="wrap row"><a class="brand" href="./"><svg aria-hidden="true"><use href="#logo"/></svg> VOIDTWEAKS</a>
+<nav id="nav" aria-label="Разделы сайта"><a href="./#features">Возможности</a><a href="./#results">Замеры</a><a href="./#pricing">Тарифы</a><a href="guides.html" aria-current="page">Гайды</a><a href="reviews.html">Отзывы</a></nav>
+<div class="actions row"><a class="account" href="account.html" aria-label="Профиль"><svg aria-hidden="true"><use href="#user"/></svg> Профиль</a><a class="btn small white" href="./#download"><svg aria-hidden="true"><use href="#downloadIcon"/></svg> Скачать</a><button type="button" class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#menu"/></svg></button></div></div></header>
+<main class="wrap">
+<div class="heading">
+  <h1>Гайды <span class="accent">по оптимизации</span></h1>
+  <div class="finder" role="search" hidden><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="query" placeholder="Найти гайд, например «CS2»" aria-label="Поиск по гайдам" autocomplete="off" maxlength="120"><kbd>/</kbd></div>
+</div>
+<div class="topics" role="group" aria-label="Фильтр по темам" hidden>
+  <button data-topic="all" aria-pressed="true">Все <span>21</span></button><button data-topic="games" aria-pressed="false">Игры и FPS</button><button data-topic="speed" aria-pressed="false">Windows</button><button data-topic="hardware" aria-pressed="false">Железо</button><button data-topic="privacy" aria-pressed="false">Приватность</button><button data-topic="app" aria-pressed="false">VOIDTWEAKS</button>
+  <button data-topic="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#book"/></svg> Сохранённые <span id="savedCount">0</span></button>
+</div>
+<div id="summary" class="row" hidden><span id="found" role="status"></span><button class="link" id="reset">Сбросить фильтры <svg aria-hidden="true"><use href="#x"/></svg></button></div>
+<div class="library">
+<article class="entry start" data-topic="games" data-tags="чеклист чек-лист фпс fps оптимизация биос bios сеть монитор мышь">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#game"/></svg> Игры и FPS</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Настройка Windows 11 для игр»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="nastroyka-windows-11-dlya-igr.html">Настройка Windows 11 для игр</a></h2>
+  <p>Чек-лист из 10 шагов. От обновления драйверов и настройки памяти до проверки FPS и задержек.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 6 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+  <img class="shot" src="shot-optimization-ru.jpg" alt="" width="2880" height="1680">
+</article>
+<article class="entry" data-topic="games" data-tags="фпс частота кадров windows производительность">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#gauge"/></svg> Игры и FPS</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как повысить FPS в Windows 11»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-povysit-fps-v-windows-11.html">Как повысить FPS в Windows 11</a></h2>
+  <p>Проверьте режим питания, фоновые процессы и настройки графики. Сравните результаты на одной игровой сцене.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 5 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
 
-  <h2>Игры и FPS</h2>
-  <div class="grid">
-    <a class="card" href="kak-povysit-fps-v-windows-11.html"><b>Как повысить FPS в Windows 11: что реально работает</b><span>Проверенные настройки питания, фоновых задач и графики — без мифов о «магических» твиках.</span></a>
-    <a class="card" href="nastroyka-windows-11-dlya-igr.html"><b>Настройка Windows 11 для игр: полный чек-лист</b><span>От питания и Game Mode до памяти и сети — что менять, а что трогать не стоит.</span></a>
-    <a class="card" href="kak-povysit-fps-v-cs2.html"><b>Как повысить FPS в CS2: что работает, а что плацебо</b><span>Быстрый разбор настроек, которые действительно дают прирост в CS2.</span></a>
-    <a class="card" href="nastroyka-nvidia-dlya-fps.html"><b>Настройка NVIDIA для максимального FPS</b><span>Панель управления NVIDIA, параметры 3D и игры: рабочие настройки без вреда для картинки.</span></a>
-    <a class="card" href="kak-snizit-ping-v-igrakh-windows-11.html"><b>Как снизить пинг в играх на Windows 11</b><span>Сетевые настройки, DNS, фоновый трафик и мифы о «пинг-твиках».</span></a>
-    <a class="card" href="kak-otklyuchit-igrovoy-rezhim-windows-11.html"><b>Игровой режим Windows 11: как включить, отключить и нужен ли он</b><span>Разбираем Game Mode и проверяем, когда он действительно помогает.</span></a>
-  </div>
+</article>
+<article class="entry" data-topic="games" data-tags="кс кс2 ксго cs 2 фпс counter strike">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#cross"/></svg> Игры и FPS</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как повысить FPS в CS2»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-povysit-fps-v-cs2.html">Как повысить FPS в CS2</a></h2>
+  <p>Разберите настройки графики и параметры запуска Counter-Strike 2. Узнайте, как проверить стабильность кадров.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 3 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
 
-  <h2>Скорость и загрузка</h2>
-  <div class="grid">
-    <a class="card" href="windows-11-tormozit-chto-delat.html"><b>Windows 11 тормозит: что сделать в первую очередь</b><span>Пошаговый разбор частых причин: автозагрузка, диск, память, драйверы и фоновые службы.</span></a>
-    <a class="card" href="kak-uskorit-zagruzku-windows-11.html"><b>Как ускорить загрузку Windows 11</b><span>Что реально сокращает время старта: службы, автозагрузка, Fast Startup и диск.</span></a>
-    <a class="card" href="kak-otklyuchit-avtozagruzku-windows-11.html"><b>Как отключить автозагрузку в Windows 11</b><span>Где искать программы в автозагрузке и что можно отключать без последствий.</span></a>
-    <a class="card" href="tweaki-reestra-windows-11.html"><b>Твики реестра Windows 11 для скорости</b><span>Рабочие параметры реестра и мифы, которые только вредят системе.</span></a>
-    <a class="card" href="plan-elektropitaniya-windows-11.html"><b>План электропитания Windows 11: максимальная производительность</b><span>Как включить и настроить план питания, чтобы система не сбрасывала частоты.</span></a>
-    <a class="card" href="zagruzka-diska-100-windows-11.html"><b>Загрузка диска 100% в Windows 11: причины и что делать</b><span>Почему диск загружен на 100% и как найти виновника без переустановки Windows.</span></a>
-    <a class="card" href="kak-pochistit-disk-c-windows-11.html"><b>Как почистить диск C в Windows 11 безопасно</b><span>Что можно удалить, а что трогать нельзя: кэши, обновления, гибернация и точки восстановления.</span></a>
-  </div>
+</article>
+<article class="entry" data-topic="hardware" data-tags="fps фпс нвидиа видеокарта geforce графика">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#gpu"/></svg> Железо</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Настройка NVIDIA для игр»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="nastroyka-nvidia-dlya-fps.html">Настройка NVIDIA для игр</a></h2>
+  <p>Как подобрать параметры 3D в панели управления NVIDIA и выбрать настройки для конкретной игры.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 6 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
 
-  <h2>Система, железо и драйверы</h2>
-  <div class="grid">
-    <a class="card" href="kak-otklyuchit-sluzhby-windows-11.html"><b>Как отключить лишние службы Windows 11 без вреда</b><span>Список служб, которые можно отключать, и те, которые лучше не трогать.</span></a>
-    <a class="card" href="usb-latency-dpc-zaderzhki.html"><b>USB Latency и DPC-задержки: как снизить</b><span>Что такое DPC-задержки, почему они важны для игр и как их проверить.</span></a>
-    <a class="card" href="kak-obnovit-drajvery-videokarty.html"><b>Как обновить драйверы видеокарты NVIDIA, AMD и Intel</b><span>Правильный порядок обновления, DDU и когда чистка драйверов действительно нужна.</span></a>
-    <a class="card" href="kak-vklyuchit-xmp-expo-v-bios.html"><b>Как включить XMP/EXPO в BIOS и проверить двухканальный режим</b><span>Простая настройка памяти, которая реально добавляет FPS в играх.</span></a>
-  </div>
+</article>
+<article class="entry" data-topic="games" data-tags="задержка интернет сеть wifi wi-fi ping лаги">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#network"/></svg> Игры и FPS</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как снизить пинг в играх»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-snizit-ping-v-igrakh-windows-11.html">Как снизить пинг в играх</a></h2>
+  <p>Проверьте соединение и фоновый трафик. Разберитесь, на что влияют DNS и настройки сетевого адаптера.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 7 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
 
-  <h2>Приватность и чистка</h2>
-  <div class="grid">
-    <a class="card" href="kak-otklyuchit-telemetriyu-windows-11.html"><b>Как отключить телеметрию Windows 11</b><span>Пошагово и без вреда: что отключается в параметрах, службах и задачах.</span></a>
-    <a class="card" href="kak-otklyuchit-reklamu-v-windows-11.html"><b>Как отключить рекламу и рекомендации в Windows 11</b><span>Все места, где система показывает советы, рекламу и рекомендации.</span></a>
-  </div>
+</article>
+<article class="entry" data-topic="games" data-tags="игры фпс fps">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#game"/></svg> Игры и FPS</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Когда включать игровой режим»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-otklyuchit-igrovoy-rezhim-windows-11.html">Когда включать игровой режим</a></h2>
+  <p>Где найти Game Mode в Windows 11 и как сравнить производительность игры с ним и без него.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 5 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
 
-  <h2>Про VOIDTWEAKS</h2>
-  <div class="grid">
-    <a class="card" href="voidtweaks-vs-boosterx-winutil.html"><b>VOIDTWEAKS, BoosterX или WinUtil: что выбрать</b><span>Честное сравнение возможностей и подхода к оптимизации Windows 11.</span></a>
-    <a class="card" href="voidtweaks-skachat-ustanovit.html"><b>VOIDTWEAKS: как скачать и установить</b><span>Установка, первый запуск, точка восстановления и откат изменений.</span></a>
-  </div>
+</article>
+<article class="entry" data-topic="hardware" data-tags="latency периферия юсб мышь input lag">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#mouse"/></svg> Железо</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Задержки USB и DPC в играх»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="usb-latency-dpc-zaderzhki.html">Задержки USB и DPC в играх</a></h2>
+  <p>Как измерить задержки, проверить драйверы и найти возможную причину рывков мыши или звука.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 6 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
 
-  <div class="cta">
-    <h2>Не хочется применять твики вручную?</h2>
-    <p>VOIDTWEAKS соберёт 180+ твиков в один клик, отключит телеметрию и лишние службы, создаст точку восстановления и откатит изменения, если что-то пошло не так.</p>
-    <a class="btn" href="https://github.com/voidtweaksapp/voidtweaks/releases/latest/download/VOIDTWEAKSInstaller.exe">Скачать бесплатно</a>
-  </div>
+</article>
+<article class="entry" data-topic="speed" data-tags="тормоза лаги медленно фризы">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#pulse"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Что делать, если Windows 11 тормозит»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="windows-11-tormozit-chto-delat.html">Что делать, если Windows 11 тормозит</a></h2>
+  <p>Как найти причину зависаний в автозагрузке, фоновых службах, драйверах или памяти.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 5 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="speed" data-tags="загрузка старт включение fast startup">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#power"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как ускорить запуск Windows 11»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-uskorit-zagruzku-windows-11.html">Как ускорить запуск Windows 11</a></h2>
+  <p>Чем отличается быстрый запуск от обычного и как выяснить, что замедляет загрузку компьютера.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 6 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="speed" data-tags="автозапуск автозагрузка отключить диспетчер задач">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#list"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как настроить автозагрузку»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-otklyuchit-avtozagruzku-windows-11.html">Как настроить автозагрузку</a></h2>
+  <p>Где посмотреть, какие программы запускаются вместе с Windows, и как убрать лишние.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 6 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="speed" data-tags="regedit редактор registry">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#grid"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Какие твики реестра стоит применять»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="tweaki-reestra-windows-11.html">Какие твики реестра стоит применять</a></h2>
+  <p>Как оценить эффект изменения параметров реестра Windows 11 и распознать устаревшие советы.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 4 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="speed" data-tags="энергосбережение батарея процессор">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#bolt"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как выбрать план электропитания»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="plan-elektropitaniya-windows-11.html">Как выбрать план электропитания</a></h2>
+  <p>Где переключать схемы питания Windows 11 и когда пригодится режим высокой производительности.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 3 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="speed" data-tags="ssd hdd загрузка диска">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#drive"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Почему диск загружен на 100%»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="zagruzka-diska-100-windows-11.html">Почему диск загружен на 100%</a></h2>
+  <p>Как найти процесс, который постоянно обращается к диску, и проверить состояние накопителя.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 4 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="speed" data-tags="очистка чистка почистить мусор диск с очистить">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#trash"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как освободить место на диске C»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-pochistit-disk-c-windows-11.html">Как освободить место на диске C</a></h2>
+  <p>Что занимают временные файлы, кэш обновлений и гибернация. Какие данные стоит сохранить.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 4 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="speed" data-tags="отключение отключить фон services">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#tune"/></svg> Windows</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как проверить службы Windows 11»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-otklyuchit-sluzhby-windows-11.html">Как проверить службы Windows 11</a></h2>
+  <p>Как определить назначение службы и решить, стоит ли менять её тип запуска.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 5 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="hardware" data-tags="биос озу ram оперативная память">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#chip"/></svg> Железо</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как включить XMP или EXPO в BIOS»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-vklyuchit-xmp-expo-v-bios.html">Как включить XMP или EXPO в BIOS</a></h2>
+  <p>Где выбрать профиль памяти и как проверить частоту и двухканальный режим после перезагрузки.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 4 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="hardware" data-tags="gpu графика драйверы нвидиа">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#downloadIcon"/></svg> Железо</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как обновить драйвер видеокарты»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-obnovit-drajvery-videokarty.html">Как обновить драйвер видеокарты</a></h2>
+  <p>Где найти драйверы NVIDIA, AMD и Intel, как их установить и когда нужен DDU.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 5 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="privacy" data-tags="конфиденциальность отключить слежка">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#shield"/></svg> Приватность</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как настроить телеметрию Windows 11»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-otklyuchit-telemetriyu-windows-11.html">Как настроить телеметрию Windows 11</a></h2>
+  <p>Какие диагностические данные отправляет система и где ограничить их сбор в настройках Windows.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 3 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="privacy" data-tags="отключить реклама советы">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#bell"/></svg> Приватность</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как убрать рекламу в Windows 11»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="kak-otklyuchit-reklamu-v-windows-11.html">Как убрать рекламу в Windows 11</a></h2>
+  <p>Где отключить рекомендации в меню «Пуск», подсказки системы и рекламные уведомления.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 5 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="app" data-tags="установка скачать активация откат">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#logo"/></svg> VOIDTWEAKS</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «Как установить VOIDTWEAKS»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="voidtweaks-skachat-ustanovit.html">Как установить VOIDTWEAKS</a></h2>
+  <p>Откуда скачать установщик, с чего начать после запуска и когда создать точку восстановления.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 5 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+<article class="entry" data-topic="app" data-tags="сравнение альтернативы бустер">
+  <div class="entry-top"><span class="topic"><svg aria-hidden="true"><use href="#compare"/></svg> VOIDTWEAKS</span><span class="intro"><svg aria-hidden="true"><use href="#guide"/></svg> С чего начать</span>
+  <button class="save" aria-pressed="false" aria-label="Сохранить гайд «VOIDTWEAKS, BoosterX или WinUtil»" hidden><svg aria-hidden="true"><use href="#book"/></svg></button></div>
+  <h2><a href="voidtweaks-vs-boosterx-winutil.html">VOIDTWEAKS, BoosterX или WinUtil</a></h2>
+  <p>Сравнение трёх утилит для настройки Windows. Какие задачи решает каждая и как устроена работа с твиками.</p>
+  <div class="entry-bottom"><span class="time" title="Примерное время чтения"><svg aria-hidden="true"><use href="#clock"/></svg> 4 мин</span><span class="read"><span>Читать гайд</span><svg aria-hidden="true"><use href="#go"/></svg></span></div>
+
+</article>
+</div>
+<div id="empty" hidden><h2></h2><p></p><button class="btn small">Все гайды</button></div>
+<aside class="install row"><div><h2>VOIDTWEAKS для Windows 10 и 11</h2><p>Проверьте состояние ПК и выберите нужные настройки в одном приложении.</p></div><a class="btn primary" href="https://github.com/voidtweaksapp/voidtweaks/releases/latest/download/VOIDTWEAKSInstaller.exe"><svg aria-hidden="true"><use href="#win"/></svg> Скачать бесплатно</a></aside>
 </main>
-<footer><div class="container">© 2026 VOIDTWEAKS · <a href="./">На главную</a> · <a href="https://github.com/voidtweaksapp/voidtweaks">GitHub</a></div></footer>
-</body>
-</html>
+<footer><div class="wrap"><div class="row"><a class="brand" href="./"><svg aria-hidden="true"><use href="#logo"/></svg> VOIDTWEAKS</a><div class="tags"><a href="contacts.html">Контакты</a><a href="guides.html">Гайды</a><a id="changelog" href="https://github.com/voidtweaksapp/voidtweaks/releases">Обновления</a><a href="https://www.youtube.com/@VoidTweaksApp">YouTube</a><a href="https://github.com/voidtweaksapp/voidtweaks">GitHub</a></div></div>
+<div class="row"><span>© <span id="year">2027</span> VOIDTWEAKS</span><div class="tags"><a href="offer.html">Оферта</a><a href="refund.html">Возврат</a><a href="privacy.html">Конфиденциальность</a></div></div></div></footer>
+<div id="notice" role="status"></div>
+</body></html>
