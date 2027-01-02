@@ -354,120 +354,12 @@ body::before {
 .order-status.pending { color: #FCD34D; background: rgba(251,191,36,.08); }
 .order-status.bad { color: #FCA5A5; background: rgba(248,113,113,.08); }
 
-/* ---------- admin ---------- */
-.admin { margin-top: 64px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.08); --disp: 'Unbounded', var(--font); }
-.admin-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
-.admin-head > div { min-width: 0; }
-.admin-head .eyebrow { margin-bottom: 14px; font-family: var(--disp); font-size: 10.5px; font-weight: 600; letter-spacing: .22em; color: var(--text-2); }
-.admin-head .eyebrow::before { width: 26px; background: linear-gradient(90deg, #cfe0f8, rgba(207,224,248,0)); }
-.admin-head .eyebrow::after { display: none; }
-.admin-head h2 {
-  margin: 0 0 10px; font-family: var(--disp); font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.18; letter-spacing: -.02em;
-  background: linear-gradient(92deg, #fff, #a3a3a3); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.admin-head p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.55; max-width: 520px; }
-.admin-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(74,222,128,.24); background: rgba(74,222,128,.07); color: #86EFAC; font-family: var(--disp); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
-.admin-chip i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2.2s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.5); } 70% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
-
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-.stat {
-  position: relative; overflow: hidden; padding: 20px; border-radius: 18px; border: 1px solid transparent;
-  background:
-    linear-gradient(160deg, rgba(20,20,20,.86), rgba(11,11,11,.66)) padding-box,
-    linear-gradient(140deg, rgba(255,255,255,.22), rgba(255,255,255,.07) 45%, rgba(255,255,255,.03)) border-box;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 24px 54px -38px rgba(0,0,0,.95);
-  transition: transform .25s var(--fx-ease), box-shadow .25s ease;
-}
-.stat::after { content: ""; position: absolute; top: -70px; right: -50px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.075), transparent 68%); pointer-events: none; }
-.stat:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 26px 50px -34px rgba(0,0,0,.95), 0 0 26px rgba(255,255,255,.05); }
-.stat-top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.stat-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 11px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #fff; box-shadow: 0 0 18px rgba(255,255,255,.05); }
-.stat-icon svg { width: 18px; height: 18px; }
-.stat .k { display: block; font-family: var(--disp); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); line-height: 1.4; }
-.stat .v { display: block; font-family: var(--disp); font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; letter-spacing: -.035em; line-height: 1.15; color: #fff; }
-.stat .s { display: block; margin-top: 8px; font-size: 12px; color: var(--text-3); }
-
-.admin-box {
-  position: relative; overflow: hidden; border-radius: 18px; border: 1px solid transparent;
-  background:
-    linear-gradient(160deg, rgba(18,18,18,.86), rgba(10,10,10,.7)) padding-box,
-    linear-gradient(140deg, rgba(255,255,255,.2), rgba(255,255,255,.06) 42%, rgba(255,255,255,.03)) border-box;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 30px 70px -46px rgba(0,0,0,.95);
-}
-.admin-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.012); }
-.admin-tabs { display: flex; gap: 3px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: rgba(0,0,0,.35); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.admin-tabs::-webkit-scrollbar { display: none; }
-.admin-tab { height: 34px; border: 0; background: transparent; color: var(--text-3); padding: 0 14px; border-radius: 9px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .18s ease, background-color .18s ease, box-shadow .18s ease; }
-.admin-tab:hover { color: #fff; }
-.admin-tab[aria-selected="true"] { background: linear-gradient(180deg, #2B2B31, #1A1A1E); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 4px 12px -8px rgba(0,0,0,.9); }
-.admin-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 999px; background: rgba(251,191,36,.16); border: 1px solid rgba(251,191,36,.34); color: #FCD34D; font-size: 10.5px; font-weight: 700; line-height: 1; vertical-align: 1px; }
-.admin-tab[aria-selected="true"] .admin-badge { background: rgba(251,191,36,.2); }
-.admin-filters { display: flex; gap: 8px; align-items: center; flex: 0 1 auto; }
-.admin-search-wrap { position: relative; flex: 0 1 250px; min-width: 190px; display: flex; align-items: center; }
-.admin-search-wrap svg { position: absolute; left: 13px; width: 15px; height: 15px; color: var(--text-3); pointer-events: none; }
-.admin-search { width: 100%; height: 42px; padding: 0 13px 0 36px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.35); color: #fff; outline: none; font-size: 13px; transition: border-color .18s ease, box-shadow .18s ease; }
-.admin-search::placeholder { color: #61616b; }
-.admin-search:focus { border-color: rgba(255,255,255,.24); box-shadow: 0 0 0 3px rgba(255,255,255,.05); }
-.admin-refresh { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.04); color: #e4e4e7; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .18s ease, border-color .18s ease, background-color .18s ease, transform .18s ease; }
-.admin-refresh svg { width: 15px; height: 15px; transition: transform .35s var(--fx-ease); }
-.admin-refresh:hover { color: #fff; border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.08); transform: translateY(-1px); }
-.admin-refresh:active { transform: translateY(0); }
-.admin-refresh:active svg { transform: rotate(120deg); }
-
-.table-wrap { overflow-x: auto; background: transparent; }
-.admin-table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 13.5px; }
-.admin-table th { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.018); color: var(--text-3); font-family: var(--disp); font-size: 9px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
-.admin-table td { padding: 14px 14px; border-bottom: 1px solid rgba(255,255,255,.06); color: var(--text-2); vertical-align: middle; }
-.admin-table tr:last-child td { border-bottom: 0; }
-.admin-table tbody tr { transition: background-color .16s ease; }
-.admin-table tbody tr:hover { background: rgba(255,255,255,.03); }
-.admin-table .mono { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace; color: #fff; font-size: 12.5px; letter-spacing: .05em; white-space: nowrap; }
-.admin-table .strong { color: #fff; font-weight: 600; }
-.admin-table .muted { color: var(--text-3); font-size: 12.5px; }
-.admin-table .empty-row td { padding: 42px 18px; text-align: center; color: var(--text-3); }
-.admin-review-text { max-width: 460px; min-width: 240px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-2); font-size: 13px; line-height: 1.55; }
-.row-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
-.mini-btn { height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #d4d4d8; font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: color .15s ease, border-color .15s ease, background-color .15s ease, transform .15s ease; }
-.mini-btn:hover { color: #fff; border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.08); transform: translateY(-1px); }
-.mini-btn.danger:hover { color: #FCA5A5; border-color: rgba(248,113,113,.42); background: rgba(248,113,113,.07); }
-.mini-btn:disabled { opacity: .45; cursor: wait; transform: none; }
 .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid transparent; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .status-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .status-pill.ok { color: #86EFAC; background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.22); }
 .status-pill.pending { color: #FCD34D; background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.22); }
 .status-pill.bad { color: #FCA5A5; background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.22); }
 .status-pill.neutral { color: var(--text-3); background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.08); }
-.admin-empty { padding: 46px 20px; text-align: center; color: var(--text-3); font-size: 13.5px; }
-
-@media (max-width: 860px) {
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .admin-filters { flex: 1 1 100%; }
-  .admin-search-wrap { flex: 1 1 auto; min-width: 0; }
-}
-@media (max-width: 600px) {
-  .admin { margin-top: 46px; padding-top: 34px; }
-  .admin-head { align-items: flex-start; margin-bottom: 22px; }
-  .admin-head h2 { font-size: 24px; }
-  .admin-head p { font-size: 13.5px; }
-  .stat { padding: 16px; border-radius: 16px; }
-  .stat-top { gap: 8px; margin-bottom: 13px; }
-  .stat-icon { width: 32px; height: 32px; border-radius: 10px; }
-  .stat-icon svg { width: 16px; height: 16px; }
-  .stat .k { font-size: 8.5px; letter-spacing: .1em; }
-  .stat .v { font-size: clamp(17px, 4.8vw, 24px); letter-spacing: -.04em; }
-  .stat .s { font-size: 11.5px; }
-  .admin-box { border-radius: 16px; }
-  .admin-toolbar { padding: 12px; gap: 10px; }
-  .admin-tabs { width: 100%; }
-  .admin-tab { flex: 1; padding: 0 10px; }
-  .admin-refresh { padding: 0 13px; }
-  .admin-table th, .admin-table td { padding-left: 14px; padding-right: 14px; }
-  .admin-table th { padding-top: 11px; padding-bottom: 11px; }
-  .admin-table td { padding-top: 13px; padding-bottom: 13px; }
-  .admin-empty { padding: 38px 16px; }
-}
-
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .auth-card { animation: rise .55s var(--fx-ease) both; }
 #dashboard > * { animation: rise .5s var(--fx-ease) both; }
@@ -485,6 +377,7 @@ body::before {
 }
 [hidden] { display: none !important; }
 </style>
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <div class="atmo" aria-hidden="true">
@@ -618,6 +511,7 @@ body::before {
           </div>
         </div>
         <div class="dash-actions">
+          <a id="openAdmin" href="#adminPanel" class="btn btn-ghost" hidden>Панель управления</a>
           <a href="./#pricing" class="btn btn-primary">Купить ещё</a>
           <button type="button" class="btn btn-ghost" id="logoutBtn">Выйти</button>
         </div>
@@ -653,16 +547,22 @@ body::before {
       <section class="admin" id="adminPanel" hidden aria-labelledby="adminTitle">
         <div class="admin-head">
           <div>
-            <span class="eyebrow">Admin</span>
+            <a href="#dashboard">← Мой профиль</a>
             <h2 id="adminTitle">Панель управления</h2>
-            <p>Пользователи, ключи, заказы, отзывы и выручка в реальном времени.</p>
           </div>
-          <span class="admin-chip"><i></i>live</span>
+          <div class="admin-tools">
+            <span id="adminUpdated" role="status"></span>
+            <button type="button" class="admin-refresh" id="adminRefresh">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+                <span>Обновить</span>
+              </button>
+          </div>
         </div>
 
         <div class="stats" id="adminStats"></div>
 
-        <div class="admin-box">
+        <div class="form-msg" id="adminMsg" role="status" aria-live="polite"></div>
+        <div class="admin-box" id="adminBox">
           <div class="admin-toolbar">
             <div class="admin-tabs" role="tablist" aria-label="Разделы админки">
               <button type="button" class="admin-tab" data-admin-tab="users" role="tab" aria-selected="true">Пользователи</button>
@@ -675,17 +575,20 @@ body::before {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <input class="admin-search" id="adminSearch" type="search" placeholder="Поиск по email или ключу" aria-label="Поиск по админке" autocomplete="off" spellcheck="false" />
               </div>
-              <button type="button" class="admin-refresh" id="adminRefresh">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
-                <span>Обновить</span>
-              </button>
+              <select id="adminFilter" class="admin-select" aria-label="Фильтр"></select>
+              <select id="adminSort" class="admin-select" aria-label="Сортировка"></select>
+              <button type="button" class="admin-reset" id="adminReset" hidden>Сбросить</button>
             </div>
           </div>
           <div class="table-wrap" id="adminTableWrap">
             <div class="admin-empty">Загружаем данные…</div>
           </div>
+          <div class="admin-pager" id="adminPager" hidden>
+            <span id="adminTotal" aria-live="polite"></span>
+            <div><button type="button" id="adminPrev">Назад</button><button type="button" id="adminNext">Далее</button></div>
+          </div>
         </div>
-        <div class="form-msg" id="adminMsg" role="status" aria-live="polite"></div>
+
       </section>
 
       <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;">
@@ -748,6 +651,14 @@ body::before {
   try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ru'; } catch (e) {}
 
   const EN = {
+    "← Мой профиль":"← My profile", "Ждут оплаты":"Awaiting payment", "На проверке":"Pending", "Опубликован":"Published", "Аноним":"Anonymous",
+    "Отзывы":"Reviews", "Фильтр":"Filter", "Сортировка":"Sort", "Назад":"Previous", "Далее":"Next", "Сбросить":"Reset",
+    "Автор":"Author", "Отзыв":"Review", "Опубликовать":"Publish", "Снять с публикации":"Unpublish", "Отклонить":"Reject", "Удалить":"Delete",
+    "Все пользователи":"All users", "С покупками":"Customers", "С ключами":"With keys", "Без ключей":"No keys",
+    "Сначала новые":"Newest first", "Сначала старые":"Oldest first", "По входу":"Last sign-in", "По расходам":"Most spent", "По email":"Email A–Z",
+    "Все ключи":"All keys", "Активные":"Active", "Истёкшие":"Expired", "Выключенные":"Disabled", "С привязкой":"Bound", "Без привязки":"Unbound", "По окончанию":"Expiry date",
+    "Все заказы":"All orders", "Оплаченные":"Paid", "Отменённые":"Canceled", "Все отзывы":"All reviews", "Опубликованные":"Published",
+    "Автор или текст отзыва":"Author or review", "Email, ключ или тариф":"Email, key or plan", "Ключ, email, ID или HWID":"Key, email, ID or HWID", "Email или ID пользователя":"Email or user ID",
     "Возможности": "Features",
     "Как это работает": "How it works",
     "Тарифы": "Pricing",
@@ -919,6 +830,10 @@ body::before {
   function enText(raw) {
     const key = normKey(raw);
     if (EN_NORM[key]) return EN_NORM[key];
+    if (/^Обновлено \d/.test(key)) return key.replace('Обновлено', 'Updated');
+    if (/^всего \d/.test(key)) return key.replace('всего', 'total');
+    if (/^за месяц \d/.test(key)) return key.replace('за месяц', 'this month');
+    if (/^\d+ ждут оплаты$/.test(key)) return key.replace('ждут оплаты','awaiting payment');
     let m;
     if ((m = key.match(/^Аккаунт создан\. Мы отправили письмо на (.+) - перейдите по ссылке, затем войдите\.$/)))
       return 'Account created. We sent an email to ' + m[1] + ' — follow the link, then sign in.';
@@ -1043,7 +958,7 @@ body::before {
       renderKeys(lastLicenses);
       renderOrders(lastOrders || []);
     }
-    if (adminData) renderAdminTable();
+    if (adminData) { adminControls(); renderAdminStats(adminData.stats || {}); renderAdminTable(); }
     if (lang === 'en') translateTree(document.body);
     startObserver();
   }
@@ -1213,7 +1128,7 @@ body::before {
     currentSession = null;
     lastLicenses = null;
     lastOrders = null;
-    adminData = null;
+    setAdmin(false);
     authPanel.hidden = false;
     dashboard.hidden = true;
     recoveryPanel.hidden = true;
@@ -1431,7 +1346,7 @@ body::before {
   let adminLoaded = false;
   var adminData = null;
   let adminTab = 'users';
-  let adminQuery = '';
+  let adminQuery = '', adminOwner = '';
   let adminReviews = null;
   let adminReviewsLoading = false;
   let adminReviewsError = '';
@@ -1466,12 +1381,91 @@ body::before {
     return { cls: 'ok', label: 'Активен' };
   };
 
+  const pageSize = 15;
+  let adminPage = 0, adminEpoch = 0;
+  const adminViews = {
+    users: {
+      search: 'Email или ID пользователя',
+      filter: {all:'Все пользователи', buyers:'С покупками', keys:'С ключами', none:'Без ключей'},
+      sort: {new:'Сначала новые', old:'Сначала старые', spent:'По расходам', login:'По входу', email:'По email'},
+    },
+    licenses: {
+      search: 'Ключ, email, ID или HWID',
+      filter: {all:'Все ключи', active:'Активные', expired:'Истёкшие', off:'Выключенные', bound:'С привязкой', free:'Без привязки'},
+      sort: {new:'Сначала новые',old:'Сначала старые',expiry:'По окончанию',email:'По email'},
+    },
+    orders: {
+      search: 'Email, ключ или тариф',
+      filter: {all:'Все заказы',succeeded:'Оплаченные',pending:'Ждут оплаты',canceled:'Отменённые'},
+      sort: {new:'Сначала новые',old:'Сначала старые',email:'По email'},
+    },
+    reviews: {
+      search: 'Автор или текст отзыва',
+      filter: {all:'Все отзывы',pending:'На проверке',published:'Опубликованные'},
+      sort: {new:'Сначала новые',old:'Сначала старые'},
+    }
+  };
+  function adminControls(reset = false) {
+    const view = adminViews[adminTab];
+    $('adminSearch').placeholder = lang === 'en' ? enText(view.search) || view.search : view.search;
+    for (const [id, options] of [['adminFilter', view.filter], ['adminSort', view.sort]]) {
+      const field = $(id);
+      const value = reset ? '' : field.value;
+      field.replaceChildren(...Object.entries(options).map(([v, text]) => new Option(lang === 'en' ? enText(text) || text : text,v)));
+      if (Object.hasOwn(options,value)) field.value = value;
+    }
+  }
+
+  function adminRows(list, matches) {
+    const f = $('adminFilter').value, order = $('adminSort').value;
+    const rows = list.filter(item => {
+      if (adminOwner ? String(item.email || '').toLowerCase() !== adminOwner : !matches(item)) return false;
+      if (f === 'all') return true;
+      if (adminTab === 'users') return f === 'buyers' ? item.spent > 0 : f === 'keys' ? item.license_count > 0 : !Number(item.license_count);
+      if (adminTab === 'orders') return item.status === f;
+      if (adminTab === 'reviews') return !!item.is_published === (f === 'published');
+      if (f === 'bound' || f === 'free') return !!item.hwid === (f === 'bound');
+      const status = item.is_active === false ? 'off' : adminLicStatus(item).cls === 'ok' ? 'active' : 'expired';
+      return status === f;
+    });
+    const date = value => Date.parse(value) || 0;
+    rows.sort((a,b) => {
+      if (order === 'spent') return (b.spent || 0) - (a.spent || 0);
+      if (order === 'email') return (a.email || '').localeCompare(b.email || '');
+      if (order === 'login') return date(b.last_sign_in_at) - date(a.last_sign_in_at);
+      if (order === 'expiry') return (date(a.expires_at) || Infinity) - (date(b.expires_at) || Infinity);
+      return (date(b.created_at) - date(a.created_at)) * (order === 'old' ? -1 : 1);
+    });
+    adminPage = Math.max(0, Math.min(adminPage, Math.ceil(rows.length/pageSize) - 1));
+    const start = adminPage * pageSize;
+    $('adminPager').hidden = false;
+    $('adminPrev').disabled = !adminPage;
+    $('adminNext').disabled = start + pageSize >= rows.length;
+    $('adminTotal').textContent = (rows.length ? (start+1)+'–'+Math.min(start+pageSize,rows.length) : '0') + (lang === 'en' ? ' of ' : ' из ') + rows.length;
+    $('adminReset').hidden = !adminQuery && f === 'all' && order === 'new';
+    return rows.slice(start,start+pageSize);
+  }
+
+  function adminJump(user, tab, count) {
+    if (!count || !user.email) return esc(String(count || 0));
+    return '<button class="admin-jump" type="button" data-jump="'+tab+'" data-email="'+esc(user.email)+'">'+esc(count)+' <span aria-hidden="true">↗</span></button>';
+  }
+  function adminKey(value) {
+    if (!value) return '–';
+    const copy = lang === 'en' ? 'Copy key' : 'Скопировать ключ';
+    const eye = lang === 'en' ? 'Show or hide key' : 'Показать или скрыть ключ';
+    return '<span class="admin-key"><span class="mono">••••–'+esc(String(value).slice(-4))+'</span>'+
+      '<button type="button" data-key-view aria-pressed="false" title="'+eye+'" aria-label="'+eye+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#i-eye"/></svg></button>'+
+      '<button type="button" data-key-copy="'+esc(value)+'" title="'+copy+'" aria-label="'+copy+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4q-1 0-1-2V5q0-2 2-2h10q1 0 1 2"/></svg></button></span>';
+  }
+
+
   function adminTable(headers, rows, emptyText) {
     const head = '<thead><tr>' + headers.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead>';
     const body = rows.length
-      ? '<tbody>' + rows.map(cells => '<tr>' + cells.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody>'
-      : '<tbody><tr class="empty-row"><td colspan="' + headers.length + '">' + esc(emptyText) + '</td></tr></tbody>';
-    return '<table class="admin-table">' + head + body + '</table>';
+      ? '<tbody>' + rows.map(cells => '<tr>' + cells.map((c,i) => '<td data-label="' + esc(lang === 'en' ? enText(headers[i]) || headers[i] : headers[i]) + '">' + c + '</td>').join('') + '</tr>').join('') + '</tbody>'
+      : '<tbody><tr class="empty-row"><td colspan="' + headers.length + '">' + esc(adminQuery || $('adminFilter').value !== 'all' ? 'Ничего не найдено' : emptyText) + '</td></tr></tbody>';
+    return '<table class="admin-table" data-section="' + adminTab + '">' + head + body + '</table>';
   }
 
   function renderAdminStats(s) {
@@ -1485,8 +1479,8 @@ body::before {
       ['Заказы', s.orders || 0, (s.pending_orders || 0) + ' ждут оплаты',
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6"/><path d="M9 12h6"/><path d="M9 16h3"/></svg>']
     ];
-    $('adminStats').innerHTML = items.map(([k, v, sub, icon]) =>
-      '<div class="stat"><div class="stat-top"><span class="stat-icon">' + icon + '</span><span class="k">' + esc(k) + '</span></div><span class="v">' + esc(String(v)) + '</span><span class="s">' + esc(sub) + '</span></div>'
+    $('adminStats').innerHTML = items.map(([k, v, sub, icon],i) =>
+      '<button type="button" class="stat" data-stat="' + i + '"><span class="stat-top"><span class="stat-icon">' + icon + '</span><span class="k">' + esc(k) + '</span></span><span class="v">' + esc(String(v)) + '</span><span class="s">' + esc(sub) + '</span></button>'
     ).join('');
   }
 
@@ -1513,12 +1507,14 @@ body::before {
 
   async function loadAdminReviews() {
     if (adminReviewsLoading) return;
+    const epoch = adminEpoch;
     adminReviewsLoading = true;
     adminReviewsError = '';
     updateAdminReviewsBadge();
     if (adminTab === 'reviews' && adminData) renderAdminTable();
     try {
       const data = await api('/api/admin/reviews');
+      if (epoch !== adminEpoch) return;
       if (!data || !Array.isArray(data.reviews)) throw new Error('bad_response');
       adminReviews = {
         reviews: data.reviews,
@@ -1527,13 +1523,14 @@ body::before {
       };
       adminRecomputeReviews();
     } catch (e) {
+      if (epoch !== adminEpoch) return;
       adminReviewsError = e && e.status === 403
         ? 'Нет доступа.'
         : e && e.message === 'timeout'
           ? 'Сервер не ответил.'
           : 'Не удалось загрузить отзывы.';
     } finally {
-      adminReviewsLoading = false;
+      if (epoch === adminEpoch) adminReviewsLoading = false;
       updateAdminReviewsBadge();
       if (adminTab === 'reviews' && adminData) renderAdminTable();
     }
@@ -1550,6 +1547,7 @@ body::before {
   function renderAdminTable() {
     const wrap = $('adminTableWrap');
     if (!wrap || !adminData) return;
+    $('adminPager').hidden = true;
     const q = adminQuery.trim().toLowerCase();
     const hit = (...vals) => !q || vals.some(v => String(v || '').toLowerCase().includes(q));
 
@@ -1568,7 +1566,7 @@ body::before {
         return;
       }
       const list = Array.isArray(adminReviews.reviews) ? adminReviews.reviews : [];
-      const rows = list.filter(r => {
+      const rows = adminRows(list, r => {
         const author = r.is_anonymous || !r.author_name ? 'Аноним' : r.author_name;
         return hit(author, r.text, r.plan, planLabel(r.plan), r.is_published ? 'опубликован' : 'на проверке');
       }).map(r => {
@@ -1608,11 +1606,11 @@ body::before {
     }
 
     if (adminTab === 'users') {
-      const rows = (adminData.users || []).filter(u => hit(u.email, u.id)).map(u => [
+      const rows = adminRows(adminData.users || [], u => hit(u.email, u.id)).map(u => [
         '<span class="strong">' + esc(u.email || '–') + '</span>',
         '<span class="muted">' + esc(fmtDate(u.created_at)) + '</span>',
-        esc(String(u.license_count || 0)),
-        esc(String(u.order_count || 0)),
+        adminJump(u, 'licenses', u.license_count),
+        adminJump(u, 'orders', u.order_count),
         esc(money(u.spent)),
         '<span class="muted">' + esc(fmtDateTime(u.last_sign_in_at) || '–') + '</span>'
       ]);
@@ -1627,7 +1625,7 @@ body::before {
     }
 
     if (adminTab === 'licenses') {
-      const rows = (adminData.licenses || []).filter(l => hit(l.license_key, l.email, l.user_id)).map(l => {
+      const rows = adminRows(adminData.licenses || [], l => hit(l.license_key, l.email, l.user_id, l.hwid, planLabel(l.plan))).map(l => {
         const st = adminLicStatus(l);
         const key = esc(l.license_key || '');
         const actions =
@@ -1637,27 +1635,29 @@ body::before {
             (l.hwid ? '<button type="button" class="mini-btn danger" data-admin-action="unbind" data-key="' + key + '">Отвязать</button>' : '') +
           '</div>';
         return [
-          '<span class="mono">' + key + '</span>',
+          adminKey(l.license_key),
           esc(planLabel(l.plan)),
           '<span class="status-pill ' + st.cls + '">' + st.label + '</span>',
           esc(fmtDate(l.expires_at)),
           '<span class="muted">' + esc(l.email || (l.user_id ? 'ID ' + String(l.user_id).slice(0, 8) : '–')) + '</span>',
-          '<span class="muted">' + esc(l.hwid || '–') + '</span>',
+          l.hwid && l.hwid.length > 14
+            ? '<details class="admin-device"><summary>' + esc(shortHwid(l.hwid)) + '</summary>' + esc(l.hwid) + '</details>'
+            : '<span class="muted">' + esc(l.hwid || '–') + '</span>',
           actions
         ];
       });
       wrap.innerHTML = adminTable(
         ['Ключ', 'План', 'Статус', 'До', 'Владелец', 'HWID', 'Действия'],
-        rows, q ? 'Ничего не найдено' : 'Ключей пока нет'
+        rows, 'Ключей пока нет'
       );
       return;
     }
 
-    const rows = (adminData.orders || []).filter(o => hit(o.email, o.license_key, o.plan, o.status)).map(o => [
+    const rows = adminRows(adminData.orders || [], o => hit(o.email, o.license_key, o.plan, planLabel(o.plan), o.status, adminStatusLabel(o.status))).map(o => [
       '<span class="muted">' + esc(fmtDateTime(o.created_at) || '–') + '</span>',
       esc(planLabel(o.plan)),
       '<span class="status-pill ' + adminStatusClass(o.status) + '">' + esc(adminStatusLabel(o.status)) + '</span>',
-      '<span class="mono">' + esc(o.license_key || '–') + '</span>',
+      adminKey(o.license_key),
       '<span class="muted">' + esc(o.email || '–') + '</span>'
     ]);
     wrap.innerHTML = adminTable(
@@ -1668,8 +1668,11 @@ body::before {
 
   async function loadAdmin() {
     const panel = $('adminPanel');
-    if (!panel || adminLoaded) return;
+    if (!panel || adminLoaded || panel.hidden) return;
+    const epoch = adminEpoch;
     adminLoaded = true;
+    $('adminRefresh').disabled = true;
+    panel.setAttribute('aria-busy','true');
     panel.hidden = false;
 
     const wrap = $('adminTableWrap');
@@ -1678,20 +1681,23 @@ body::before {
     if (firstLoad) {
       wrap.innerHTML = '<div class="admin-empty">Загружаем данные…</div>';
       slowTimer = setTimeout(() => {
-        if (adminLoaded && !adminData) {
+        if (epoch === adminEpoch && adminLoaded && !adminData) {
           wrap.innerHTML = '<div class="admin-empty">Сервер просыпается…<br><span style="color:var(--text-3);font-size:12px">Обычно это занимает до минуты.</span></div>';
         }
       }, 5000);
     }
     try {
       const data = await api('/api/admin/data');
+      if (epoch !== adminEpoch) return;
       adminData = data;
+      $('adminUpdated').textContent = 'Обновлено ' + new Date().toLocaleTimeString('ru-RU');
       renderAdminStats(data.stats || {});
       renderAdminTable();
       // Отзывы грузим после основных данных: ошибка отзывов не должна
       // ломать остальную админку.
       await loadAdminReviews();
     } catch (e) {
+      if (epoch !== adminEpoch) return;
       adminLoaded = false;
       if (adminData) {
         msg($('adminMsg'), 'Не удалось обновить данные – показаны последние загруженные.', 'err');
@@ -1708,25 +1714,36 @@ body::before {
       if (retry) retry.addEventListener('click', () => { adminLoaded = false; loadAdmin(); });
     } finally {
       clearTimeout(slowTimer);
+      if (epoch === adminEpoch) {
+        $('adminRefresh').disabled = false;
+        panel.removeAttribute('aria-busy');
+      }
     }
   }
 
   function setAdmin(on) {
     const panel = $('adminPanel');
     if (!panel) return;
+    $('openAdmin').hidden = !on;
     if (!on) {
+      adminEpoch++;
       panel.hidden = true;
+      panel.removeAttribute('aria-busy');
+      $('adminRefresh').disabled = false;
+      for (const id of ['adminUpdated','adminTableWrap','adminStats']) $(id).replaceChildren();
+      $('adminPager').hidden = true;
+      clearMsg($('adminMsg'));
       adminData = null;
       adminLoaded = false;
       adminReviews = null;
       adminReviewsLoading = false;
       adminReviewsError = '';
+      selectAdminTab('users');
       updateAdminReviewsBadge();
       return;
     }
     panel.hidden = false;
-    if (location.hash === '#adminPanel') setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
-    loadAdmin();
+    if (!adminLoaded) openAdmin();
   }
 
   async function maybeBuy() {
@@ -2018,35 +2035,102 @@ body::before {
   });
 
   // Admin panel controls
-  document.querySelectorAll('[data-admin-tab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      adminTab = btn.dataset.adminTab;
-      document.querySelectorAll('[data-admin-tab]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
-      if (adminTab === 'reviews' && !adminReviews && !adminReviewsLoading) loadAdminReviews();
-      renderAdminTable();
-    });
-  });
-
   const adminSearch = $('adminSearch');
-  if (adminSearch) {
-    adminSearch.addEventListener('input', () => {
-      adminQuery = adminSearch.value;
-      renderAdminTable();
-    });
+  const adminTabs = [...document.querySelectorAll('[data-admin-tab]')];
+  function selectAdminTab(tab, filter = 'all', query = '') {
+    adminTab = tab;
+    adminPage = 0;
+    adminQuery = adminSearch.value = query;
+    adminOwner = query.toLowerCase();
+    clearMsg($('adminMsg'));
+    for (const b of adminTabs) {
+      const current = b.dataset.adminTab === tab;
+      b.setAttribute('aria-selected', String(current));
+      b.tabIndex = current ? 0 : -1;
+    }
+    adminControls(true);
+    $('adminFilter').value = filter;
+    if (adminTab === 'reviews' && adminData && !adminReviews && !adminReviewsLoading) loadAdminReviews();
+    renderAdminTable();
   }
+  adminControls(true);
+  adminTabs.forEach((b,i) => {
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.onclick = () => selectAdminTab(b.dataset.adminTab);
+    b.onkeydown = e => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? adminTabs.length-1 :
+        (i + (e.key === 'ArrowRight' ? 1 : -1) + adminTabs.length) % adminTabs.length;
+      adminTabs[next].click();
+      adminTabs[next].focus();
+    };
+  });
+  const scrollTable = () => $('adminBox').scrollIntoView({block:'start',behavior:'instant'});
+  $('adminStats').onclick = e => {
+    const stat = e.target.closest('[data-stat]');
+    if (!stat) return;
+    const i = Number(stat.dataset.stat);
+    selectAdminTab(['users','licenses','orders','orders'][i], ['all','active','succeeded','all'][i]);
+    scrollTable();
+  };
+  adminSearch.oninput = () => {
+    adminOwner = '';
+    adminQuery = adminSearch.value;
+    adminPage = 0;
+    renderAdminTable();
+  };
+  for (const id of ['adminFilter','adminSort']) $(id).onchange = () => {
+    adminPage = 0;
+    renderAdminTable();
+  };
+  $('adminReset').onclick = () => selectAdminTab(adminTab);
+  for (const [id,delta] of [['adminPrev',-1],['adminNext',1]]) $(id).onclick = () => {
+    adminPage += delta;
+    renderAdminTable();
+    scrollTable();
+  };
+  $('adminRefresh').onclick = () => {
+    clearMsg($('adminMsg'));
+    adminLoaded = false;
+    loadAdmin();
+  };
+  function openAdmin() {
+    if (location.hash !== '#adminPanel' || $('adminPanel').hidden || dashboard.hidden) return;
+    window.scrollTo({top:0,behavior:'instant'});
+    loadAdmin();
+  }
+  window.addEventListener('hashchange',openAdmin);
 
-  const adminRefresh = $('adminRefresh');
-  if (adminRefresh) {
-    adminRefresh.addEventListener('click', async () => {
-      clearMsg($('adminMsg'));
-      adminLoaded = false;
-      await loadAdmin();
-    });
-  }
+
 
   const adminTableWrap = $('adminTableWrap');
   if (adminTableWrap) {
     adminTableWrap.addEventListener('click', async e => {
+      const epoch = adminEpoch;
+      const jump = e.target.closest('[data-jump]');
+      if (jump) {
+        selectAdminTab(jump.dataset.jump, 'all', jump.dataset.email);
+        scrollTable();
+        return;
+      }
+      const keyBox = e.target.closest('.admin-key');
+      if (keyBox) {
+        const value = keyBox.querySelector('[data-key-copy]').dataset.keyCopy;
+        const toggle = e.target.closest('[data-key-view]');
+        if (toggle) {
+          const show = toggle.getAttribute('aria-pressed') !== 'true';
+          toggle.setAttribute('aria-pressed',String(show));
+          toggle.querySelector('use').setAttribute('href',show ? '#i-eye-off' : '#i-eye');
+          keyBox.querySelector('.mono').textContent = show ? value : '••••–' + value.slice(-4);
+        } else if (e.target.closest('[data-key-copy]')) {
+          try {
+            await navigator.clipboard.writeText(value);
+            msg($('adminMsg'), 'Скопировано', 'ok');
+          } catch { msg($('adminMsg'), 'Не удалось скопировать ключ.', 'err'); }
+        }
+        return;
+      }
       // --- Модерация отзывов ---
       const retryBtn = e.target.closest('[data-review-retry]');
       if (retryBtn) {
@@ -2070,6 +2154,7 @@ body::before {
             method: 'POST',
             body: JSON.stringify({ id: reviewId, action: reviewAction })
           });
+          if (epoch !== adminEpoch) return;
           const list = adminReviews && Array.isArray(adminReviews.reviews) ? adminReviews.reviews : [];
           const idx = list.findIndex(r => r && Number(r.id) === reviewId);
           if (reviewAction === 'reject') {
@@ -2110,6 +2195,8 @@ body::before {
       if (!btn) return;
       const key = btn.dataset.key;
       const action = btn.dataset.adminAction;
+      if (action === 'toggle' && !confirm(btn.textContent + ' · ' + key.slice(-4) + '?')) return;
+      if (action === 'extend' && !confirm((lang === 'en' ? 'Extend by 30 days' : 'Продлить на 30 дней') + ' · ' + key.slice(-4) + '?')) return;
       if (action === 'unbind' && !confirm('Отвязать ключ от текущего ПК? Пользователь сможет активировать его заново.')) return;
       clearMsg($('adminMsg'));
       const old = btn.textContent;
@@ -2120,6 +2207,7 @@ body::before {
           method: 'POST',
           body: JSON.stringify({ license_key: key, action })
         });
+        if (epoch !== adminEpoch) return;
         msg($('adminMsg'), action === 'toggle' ? 'Статус ключа обновлён.' : action === 'extend' ? 'Срок продлён на 30 дней.' : 'Ключ отвязан от ПК.', 'ok');
 
         // Обновляем строку локально: не дёргаем весь /api/admin/data
