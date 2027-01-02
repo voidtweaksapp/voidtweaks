@@ -401,6 +401,8 @@ body::before {
 .admin-tab { height: 34px; border: 0; background: transparent; color: var(--text-3); padding: 0 14px; border-radius: 9px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .18s ease, background-color .18s ease, box-shadow .18s ease; }
 .admin-tab:hover { color: #fff; }
 .admin-tab[aria-selected="true"] { background: linear-gradient(180deg, #2B2B31, #1A1A1E); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 4px 12px -8px rgba(0,0,0,.9); }
+.admin-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 999px; background: rgba(251,191,36,.16); border: 1px solid rgba(251,191,36,.34); color: #FCD34D; font-size: 10.5px; font-weight: 700; line-height: 1; vertical-align: 1px; }
+.admin-tab[aria-selected="true"] .admin-badge { background: rgba(251,191,36,.2); }
 .admin-filters { display: flex; gap: 8px; align-items: center; flex: 0 1 auto; }
 .admin-search-wrap { position: relative; flex: 0 1 250px; min-width: 190px; display: flex; align-items: center; }
 .admin-search-wrap svg { position: absolute; left: 13px; width: 15px; height: 15px; color: var(--text-3); pointer-events: none; }
@@ -424,6 +426,7 @@ body::before {
 .admin-table .strong { color: #fff; font-weight: 600; }
 .admin-table .muted { color: var(--text-3); font-size: 12.5px; }
 .admin-table .empty-row td { padding: 42px 18px; text-align: center; color: var(--text-3); }
+.admin-review-text { max-width: 460px; min-width: 240px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-2); font-size: 13px; line-height: 1.55; }
 .row-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
 .mini-btn { height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #d4d4d8; font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: color .15s ease, border-color .15s ease, background-color .15s ease, transform .15s ease; }
 .mini-btn:hover { color: #fff; border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.08); transform: translateY(-1px); }
@@ -652,7 +655,7 @@ body::before {
           <div>
             <span class="eyebrow">Admin</span>
             <h2 id="adminTitle">Панель управления</h2>
-            <p>Пользователи, ключи, заказы и выручка в реальном времени.</p>
+            <p>Пользователи, ключи, заказы, отзывы и выручка в реальном времени.</p>
           </div>
           <span class="admin-chip"><i></i>live</span>
         </div>
@@ -665,6 +668,7 @@ body::before {
               <button type="button" class="admin-tab" data-admin-tab="users" role="tab" aria-selected="true">Пользователи</button>
               <button type="button" class="admin-tab" data-admin-tab="licenses" role="tab" aria-selected="false">Ключи</button>
               <button type="button" class="admin-tab" data-admin-tab="orders" role="tab" aria-selected="false">Заказы</button>
+              <button type="button" class="admin-tab" data-admin-tab="reviews" role="tab" aria-selected="false">Отзывы<span class="admin-badge" id="adminReviewsBadge" hidden></span></button>
             </div>
             <div class="admin-filters">
               <div class="admin-search-wrap">
@@ -1428,6 +1432,9 @@ body::before {
   var adminData = null;
   let adminTab = 'users';
   let adminQuery = '';
+  let adminReviews = null;
+  let adminReviewsLoading = false;
+  let adminReviewsError = '';
   const KEYS_CACHE = 'void-keys-cache';
 
   function readKeysCache(uid) {
@@ -1483,11 +1490,122 @@ body::before {
     ).join('');
   }
 
+  function updateAdminReviewsBadge() {
+    const badge = $('adminReviewsBadge');
+    if (!badge) return;
+    const n = adminReviews && Array.isArray(adminReviews.reviews)
+      ? adminReviews.reviews.filter(r => r && !r.is_published).length
+      : 0;
+    badge.hidden = !n;
+    badge.textContent = n ? String(n) : '';
+    badge.title = n ? n + ' на проверке' : '';
+  }
+
+  function adminReviewsCounts() {
+    if (!adminReviews || !Array.isArray(adminReviews.reviews)) {
+      adminReviews = { reviews: [], pending: 0, published: 0 };
+    }
+    const list = adminReviews.reviews;
+    adminReviews.pending = list.filter(r => r && !r.is_published).length;
+    adminReviews.published = list.length - adminReviews.pending;
+    updateAdminReviewsBadge();
+  }
+
+  async function loadAdminReviews() {
+    if (adminReviewsLoading) return;
+    adminReviewsLoading = true;
+    adminReviewsError = '';
+    updateAdminReviewsBadge();
+    if (adminTab === 'reviews' && adminData) renderAdminTable();
+    try {
+      const data = await api('/api/admin/reviews');
+      if (!data || !Array.isArray(data.reviews)) throw new Error('bad_response');
+      adminReviews = {
+        reviews: data.reviews,
+        pending: Number(data.pending) || 0,
+        published: Number(data.published) || 0
+      };
+      adminRecomputeReviews();
+    } catch (e) {
+      adminReviewsError = e && e.status === 403
+        ? 'Нет доступа.'
+        : e && e.message === 'timeout'
+          ? 'Сервер не ответил.'
+          : 'Не удалось загрузить отзывы.';
+    } finally {
+      adminReviewsLoading = false;
+      updateAdminReviewsBadge();
+      if (adminTab === 'reviews' && adminData) renderAdminTable();
+    }
+  }
+
+  function adminRecomputeReviews() {
+    if (!adminReviews || !Array.isArray(adminReviews.reviews)) return;
+    const list = adminReviews.reviews;
+    adminReviews.pending = list.filter(r => r && !r.is_published).length;
+    adminReviews.published = list.length - adminReviews.pending;
+    updateAdminReviewsBadge();
+  }
+
   function renderAdminTable() {
     const wrap = $('adminTableWrap');
     if (!wrap || !adminData) return;
     const q = adminQuery.trim().toLowerCase();
     const hit = (...vals) => !q || vals.some(v => String(v || '').toLowerCase().includes(q));
+
+    if (adminTab === 'reviews') {
+      if (adminReviewsLoading && !adminReviews) {
+        wrap.innerHTML = '<div class="admin-empty">Загружаем отзывы…</div>';
+        return;
+      }
+      if (!adminReviews) {
+        if (adminReviewsError) {
+          wrap.innerHTML = '<div class="admin-empty">' + esc(adminReviewsError) +
+            '<br><button type="button" class="mini-btn" data-review-retry="1" style="margin-top:12px">Повторить</button></div>';
+        } else {
+          wrap.innerHTML = '<div class="admin-empty">Загружаем отзывы…</div>';
+        }
+        return;
+      }
+      const list = Array.isArray(adminReviews.reviews) ? adminReviews.reviews : [];
+      const rows = list.filter(r => {
+        const author = r.is_anonymous || !r.author_name ? 'Аноним' : r.author_name;
+        return hit(author, r.text, r.plan, planLabel(r.plan), r.is_published ? 'опубликован' : 'на проверке');
+      }).map(r => {
+        const id = esc(String(r.id));
+        const published = !!r.is_published;
+        const author = r.is_anonymous || !r.author_name ? 'Аноним' : r.author_name;
+        const authorHtml = r.is_anonymous || !r.author_name
+          ? '<span class="muted">Аноним</span>'
+          : '<span class="strong">' + esc(r.author_name) + '</span>';
+        const status = published
+          ? '<span class="status-pill ok">Опубликован</span>'
+          : '<span class="status-pill pending">На проверке</span>';
+        const actions = '<div class="row-actions">' +
+          (published
+            ? '<button type="button" class="mini-btn" data-review-action="unpublish" data-review-id="' + id + '">Снять с публикации</button>'
+            : '<button type="button" class="mini-btn" data-review-action="approve" data-review-id="' + id + '">Опубликовать</button>') +
+          '<button type="button" class="mini-btn danger" data-review-action="reject" data-review-id="' + id + '">' +
+            (published ? 'Удалить' : 'Отклонить') + '</button>' +
+          '</div>';
+        return [
+          '<span class="muted">' + esc(fmtDateTime(r.created_at) || '–') + '</span>',
+          authorHtml,
+          esc(planLabel(r.plan)),
+          status,
+          '<div class="admin-review-text">' + esc(r.text || '') + '</div>',
+          actions
+        ];
+      });
+      const note = adminReviewsError
+        ? '<div class="admin-empty" style="border-bottom:1px solid var(--line)">Не удалось обновить отзывы – показаны последние загруженные.</div>'
+        : '';
+      wrap.innerHTML = note + adminTable(
+        ['Дата', 'Автор', 'План', 'Статус', 'Отзыв', 'Действия'],
+        rows, q ? 'Ничего не найдено' : 'Отзывов пока нет'
+      );
+      return;
+    }
 
     if (adminTab === 'users') {
       const rows = (adminData.users || []).filter(u => hit(u.email, u.id)).map(u => [
@@ -1570,6 +1688,9 @@ body::before {
       adminData = data;
       renderAdminStats(data.stats || {});
       renderAdminTable();
+      // Отзывы грузим после основных данных: ошибка отзывов не должна
+      // ломать остальную админку.
+      await loadAdminReviews();
     } catch (e) {
       adminLoaded = false;
       if (adminData) {
@@ -1597,6 +1718,10 @@ body::before {
       panel.hidden = true;
       adminData = null;
       adminLoaded = false;
+      adminReviews = null;
+      adminReviewsLoading = false;
+      adminReviewsError = '';
+      updateAdminReviewsBadge();
       return;
     }
     panel.hidden = false;
@@ -1897,6 +2022,7 @@ body::before {
     btn.addEventListener('click', () => {
       adminTab = btn.dataset.adminTab;
       document.querySelectorAll('[data-admin-tab]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      if (adminTab === 'reviews' && !adminReviews && !adminReviewsLoading) loadAdminReviews();
       renderAdminTable();
     });
   });
@@ -1921,6 +2047,65 @@ body::before {
   const adminTableWrap = $('adminTableWrap');
   if (adminTableWrap) {
     adminTableWrap.addEventListener('click', async e => {
+      // --- Модерация отзывов ---
+      const retryBtn = e.target.closest('[data-review-retry]');
+      if (retryBtn) {
+        adminReviewsError = '';
+        renderAdminTable();
+        await loadAdminReviews();
+        return;
+      }
+      const reviewBtn = e.target.closest('[data-review-action]');
+      if (reviewBtn) {
+        const reviewId = Number(reviewBtn.dataset.reviewId);
+        const reviewAction = reviewBtn.dataset.reviewAction;
+        if (!reviewId || ['approve', 'unpublish', 'reject'].indexOf(reviewAction) < 0) return;
+        if (reviewAction === 'reject' && !confirm('Удалить отзыв? Аккаунт сможет оставить новый отзыв.')) return;
+        clearMsg($('adminMsg'));
+        const old = reviewBtn.textContent;
+        reviewBtn.disabled = true;
+        reviewBtn.textContent = '…';
+        try {
+          const result = await api('/api/admin/reviews', {
+            method: 'POST',
+            body: JSON.stringify({ id: reviewId, action: reviewAction })
+          });
+          const list = adminReviews && Array.isArray(adminReviews.reviews) ? adminReviews.reviews : [];
+          const idx = list.findIndex(r => r && Number(r.id) === reviewId);
+          if (reviewAction === 'reject') {
+            if (idx >= 0) list.splice(idx, 1);
+            if (result && result.deleted !== false) {
+              msg($('adminMsg'), 'Отзыв удалён.', 'ok');
+            }
+          } else {
+            const updated = result && result.review;
+            if (updated && idx >= 0) {
+              list[idx] = updated;
+            } else {
+              adminReviews = null;
+              await loadAdminReviews();
+            }
+            msg($('adminMsg'), reviewAction === 'approve' ? 'Отзыв опубликован.' : 'Отзыв снят с публикации.', 'ok');
+          }
+          adminRecomputeReviews();
+          renderAdminTable();
+        } catch (err) {
+          reviewBtn.disabled = false;
+          reviewBtn.textContent = old;
+          if (err && err.status === 404) {
+            msg($('adminMsg'), 'Отзыв уже удалён — обновите список.', 'err');
+            adminReviews = null;
+            await loadAdminReviews();
+          } else {
+            msg($('adminMsg'), err && err.status === 403
+              ? 'Нет доступа.'
+              : 'Не удалось обновить отзыв. Попробуйте ещё раз.', 'err');
+          }
+        }
+        return;
+      }
+
+      // --- Ключи ---
       const btn = e.target.closest('[data-admin-action]');
       if (!btn) return;
       const key = btn.dataset.key;

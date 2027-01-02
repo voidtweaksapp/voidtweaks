@@ -1,8 +1,12 @@
 /**
- * VOIDTWEAKS API relay.
+ * VOIDTWEAKS API gateway Worker (api.voidtweaks.ru).
  *
  * The Render backend is blocked for some Russian ISPs, so the site talks to
  * this Worker instead. Only the API routes used by the site are exposed.
+ *
+ * Every proxied /api/* request is signed with an ECDSA P-256 key stored in
+ * the VT_SIGNING_KEY secret. The backend checks that signature and trusts
+ * X-VT-Ip instead of client-supplied X-Forwarded-For headers.
  */
 
 const UPSTREAM = 'https://voidtweaks.onrender.com';
@@ -12,10 +16,13 @@ const ALLOWED_ORIGINS = new Set([
 const API_PATHS = new Set([
   '/api/checkout',
   '/api/order',
+  '/api/reviews',
+  '/api/reviews/me',
   '/api/account/keys',
   '/api/account/claim',
   '/api/admin/data',
-  '/api/admin/license'
+  '/api/admin/license',
+  '/api/admin/reviews'
 ]);
 // Пути для десктопного приложения: оно ходит без Origin, поэтому проверка
 // Origin к ним не применяется. Ключи аккаунта защищены Bearer-токеном Supabase,
@@ -30,6 +37,9 @@ const APP_POST_ONLY = new Set([
 ]);
 const ALLOWED_METHODS = new Set(['GET', 'HEAD', 'POST']);
 const MAX_BODY_BYTES = 16 * 1024;
+
+let signingKeyCache = null;
+let signingKeyPem = '';
 
 function isAllowedOrigin(origin) {
   return ALLOWED_ORIGINS.has(origin);
@@ -68,8 +78,58 @@ function json(body, status, cors) {
   });
 }
 
+function toHex(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) {
+    out += bytes[i].toString(16).padStart(2, '0');
+  }
+  return out;
+}
+
+function toBase64Url(bytes) {
+  let raw = '';
+  for (let i = 0; i < bytes.length; i++) {
+    raw += String.fromCharCode(bytes[i]);
+  }
+  return btoa(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function getSigningKey(env) {
+  const pem = (env && env.VT_SIGNING_KEY) || '';
+  if (!pem) throw new Error('signing_key_missing');
+  if (!signingKeyCache || signingKeyPem !== pem) {
+    const b64 = pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+    const der = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    signingKeyCache = crypto.subtle.importKey(
+      'pkcs8',
+      der.buffer,
+      { name: 'ECDSA', namedCurve: 'P-256' },
+      false,
+      ['sign']
+    );
+    signingKeyPem = pem;
+  }
+  return signingKeyCache;
+}
+
+// Формат подписи должен совпадать с voidtweaks-site/request_signing.py:
+// vt1\n<METHOD>\n<PATH>\n<CLIENT_IP>\n<TIMESTAMP>\n<SHA256_HEX(BODY)>
+async function signingHeaders(env, method, path, clientIp, bodyBytes) {
+  const key = await getSigningKey(env);
+  const ts = Math.floor(Date.now() / 1000).toString();
+  const bodyHash = toHex(await crypto.subtle.digest('SHA-256', bodyBytes));
+  const payload = `vt1\n${method}\n${path}\n${clientIp}\n${ts}\n${bodyHash}`;
+  const signature = await crypto.subtle.sign(
+    { name: 'ECDSA', hash: 'SHA-256' },
+    key,
+    new TextEncoder().encode(payload)
+  );
+  return { ts, sig: toBase64Url(new Uint8Array(signature)) };
+}
+
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     const cors = corsHeaders(origin);
@@ -119,9 +179,23 @@ export default {
       }
     }
 
+    const clientIp = (request.headers.get('CF-Connecting-IP') || '').trim();
+    if (!clientIp) {
+      return json({ error: 'missing_client_ip' }, 400, cors);
+    }
+
     const declaredLength = Number(request.headers.get('Content-Length') || 0);
     if (declaredLength > MAX_BODY_BYTES) {
       return json({ error: 'payload_too_large' }, 413, cors);
+    }
+
+    let bodyBytes = new Uint8Array(0);
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      const buffer = await request.arrayBuffer();
+      bodyBytes = new Uint8Array(buffer);
+      if (bodyBytes.byteLength > MAX_BODY_BYTES) {
+        return json({ error: 'payload_too_large' }, 413, cors);
+      }
     }
 
     const headers = new Headers();
@@ -129,20 +203,23 @@ export default {
     if (contentType) headers.set('Content-Type', contentType);
     const authorization = request.headers.get('Authorization');
     if (authorization) headers.set('Authorization', authorization);
-
     // Передаём реальный IP клиента, иначе backend видит только IP Worker
-    // и rate-limit бесполезен. Заголовок перезаписываем, а не дополняем:
-    // подделанный клиентом X-Forwarded-For не должен проходить.
-    const clientIp = request.headers.get('CF-Connecting-IP');
-    if (clientIp) headers.set('X-Forwarded-For', clientIp);
+    // и rate-limit бесполезен.
+    headers.set('X-Forwarded-For', clientIp);
+
+    let signed;
+    try {
+      signed = await signingHeaders(env, request.method, url.pathname, clientIp, bodyBytes);
+    } catch {
+      return json({ error: 'signing_failed' }, 500, cors);
+    }
+    headers.set('X-VT-Ts', signed.ts);
+    headers.set('X-VT-Ip', clientIp);
+    headers.set('X-VT-Sig', signed.sig);
 
     const init = { method: request.method, headers, redirect: 'manual' };
     if (request.method !== 'GET' && request.method !== 'HEAD') {
-      const raw = await request.text();
-      if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
-        return json({ error: 'payload_too_large' }, 413, cors);
-      }
-      init.body = raw;
+      init.body = bodyBytes;
     }
 
     let res;
